@@ -160,7 +160,7 @@
           <a href="#nasil-kurulur">Kurulum</a>
           <a href="#sss">S.S.S.</a>
           <a href="./privacy.html">Gizlilik</a>
-          <a href="mailto:adnan@adnanpyw.dev">İletişim</a>
+          <a href="#iletisim" id="contactLink" data-contact>İletişim</a>
         </nav>
       </div>
       <div class="footer-bottom">
@@ -170,7 +170,25 @@
     </footer>
   </div>
 
+
+  <!-- İletişim kutusu -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
+    <div class="modal-backdrop" data-close-contact></div>
+    <div class="modal-card" role="document">
+      <button class="modal-close" type="button" aria-label="Kapat" data-close-contact>&times;</button>
+      <h2 id="contactTitle">İletişim</h2>
+      <p class="muted">Soru, öneri ve hata bildirimleri için yazabilirsin.</p>
+      <a class="mail-box" href="mailto:bulgueradnan@gmail.com?subject=Adnan%20Devs%20%C4%B0leti%C5%9Fim">
+        <span class="mail-icon" aria-hidden="true">✉</span>
+        <span class="mail-text">bulgueradnan@gmail.com</span>
+      </a>
+      <button class="btn btn-ghost btn-sm mail-copy" type="button" data-copy-mail>Adresi kopyala</button>
+      <p class="muted tiny">Genelde 1–2 iş günü içinde yanıt veririm.</p>
+    </div>
+  </div>
+
   <script src="./app.js?v=6"></script>
+  <script src="./contact.js?v=1"></script>
   <script src="./ads.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
