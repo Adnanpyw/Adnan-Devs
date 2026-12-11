@@ -2,13 +2,15 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Adnan Devs — Tarayıcıda çalışan güvenli PDF, şifre kasası ve dönüştürücü araçları. Veriler cihazında kalır." />
   <meta name="theme-color" content="#090d1a" />
   <title>Adnan Devs — Uygulama Merkezi</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <div class="page-wrap">
@@ -168,8 +170,8 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=5"></script>
-  <script src="./ads.js?v=1"></script>
+  <script src="./app.js?v=6"></script>
+  <script src="./ads.js?v=2"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
