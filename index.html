@@ -41,7 +41,6 @@
       <a href="#araclar" data-i18n="nav.apps">Uygulamalar</a>
       <a href="#nasil" data-i18n="nav.howto">Nasıl çalışır</a>
       <a href="#sss" data-i18n="nav.faq">S.S.S.</a>
-        <a href="#destek" data-i18n="nav.donate" data-tr="Destek ol" data-en="Support">Destek ol</a>
       <a href="#" data-open-contact data-i18n="nav.contact">İletişim</a>
     </nav>
     <div class="topbar-actions">
@@ -179,49 +178,6 @@
           <h3 data-i18n="how.s3.t">Ana ekrana ekle</h3>
           <p data-i18n="how.s3.d">Android'de menüden Ana ekrana ekle, iOS'ta Safari'de Paylaş → Ana Ekrana Ekle.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="destek">
-    <div class="shell">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" data-i18n="don.eyebrow" data-tr="Destek ol" data-en="Support">Destek ol</span>
-          <h2 data-i18n="don.title" data-tr="Bu araçlar hep ücretsiz kalsın" data-en="Keep these tools free for everyone">Bu araçlar hep ücretsiz kalsın</h2>
-        </div>
-      </div>
-
-      <div class="donate-grid">
-        <article class="donate-card">
-          <h3 data-i18n="don.why.title" data-tr="Neden bağış?" data-en="Why donate?">Neden bağış?</h3>
-          <p data-i18n="don.why.body" data-tr="Sitede reklam, abonelik ve kayıt zorunluluğu yok. Alan adı ve geliştirme masrafları benden; istersen bir kahve ısmarlayarak yeni araçların çıkmasını hızlandırabilirsin." data-en="No ads, no subscription, no sign-up. Domain and development costs are mine; if you like, you can buy me a coffee and speed up new tools.">Sitede reklam, abonelik ve kayıt zorunluluğu yok. Alan adı ve geliştirme masrafları benden; istersen bir kahve ısmarlayarak yeni araçların çıkmasını hızlandırabilirsin.</p>
-          <ul class="donate-list">
-            <li data-i18n="don.why.li1" data-tr="Bağış tamamen isteğe bağlıdır — araçlar senin için her durumda ücretsiz kalır." data-en="Donating is completely optional — the tools stay free for you either way.">Bağış tamamen isteğe bağlıdır — araçlar senin için her durumda ücretsiz kalır.</li>
-            <li data-i18n="don.why.li2" data-tr="Para aracı kurumdan doğrudan bana geçer; site hiçbir ödeme almaz, kart bilgisi görmez." data-en="Your money goes straight from the payment provider to me; this site takes no payment and never sees card details.">Bağış yaptığında para aracı kurumdan doğrudan bana geçer; site hiçbir ödeme almaz, kart bilgisi görmez.</li>
-            <li data-i18n="don.why.li3" data-tr="Makbuzu ödeme sağlayıcısı (Paycell) kendi sisteminden gönderir." data-en="The receipt is sent by the payment provider (Paycell) from its own system.">Makbuzu ödeme sağlayıcısı (Paycell) kendi sisteminden gönderir.</li>
-          </ul>
-        </article>
-
-        <article class="donate-card donate-main">
-          <h3 data-i18n="don.how.title" data-tr="Nasıl bağış yapılır?" data-en="How to donate">Nasıl bağış yapılır?</h3>
-          <p data-i18n="don.how.body" data-tr="Aşağıdaki düğmeyle tek seferlik ödeme yaparsın. Karta abonelik başlamaz, istediğin an vazgeçebilirsin." data-en="The button below makes a one-off payment. No subscription starts and you can stop any time.">Aşağıdaki düğmeyle tek seferlik ödeme yaparsın. Karta abonelik başlamaz, istediğin an vazgeçebilirsin.</p>
-
-          <div class="donate-methods">
-            <div class="pay-row pay-row-paysell">
-              <div class="pay-info">
-                <span class="pay-logo">PS</span>
-                <div>
-                  <strong>Paycell</strong>
-                  <span class="tiny muted" data-i18n="don.paysell.note" data-tr="Kart · tek seferlik güvenli ödeme" data-en="Card · one-off secure payment">Kart · tek seferlik güvenli ödeme</span>
-                </div>
-              </div>
-              <a class="btn btn-primary" id="paysellLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="don.go" data-tr="Bağış yap" data-en="Donate">Bağış yap</a>
-            </div>
-          </div>
-
-          <p class="donate-warn" data-i18n="don.warn" data-tr="Paycell ödeme bağlantısı henüz eklenmedi. assets/donate.js içine yazınca düğme gerçek ödeme sayfana gider." data-en="The Paycell payment link is not set yet. Add it in assets/donate.js and the button goes to your real payment page.">Paycell ödeme bağlantısı henüz eklenmedi. <code>assets/donate.js</code> içine yazınca düğme gerçek ödeme sayfana gider.</p>
-        </article>
       </div>
     </div>
   </section>
@@ -436,7 +392,6 @@
 <script src="./assets/apps.js?v=1"></script>
 <script src="./assets/home.js?v=1"></script>
 <script src="./ads.js?v=6"></script>
-<script src="./assets/donate.js?v=5"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
