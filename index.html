@@ -216,7 +216,10 @@
                   <span class="tiny muted" data-i18n="don.stripe.note" data-tr="Kart · Apple Pay · Google Pay" data-en="Card · Apple Pay · Google Pay">Kart · Apple Pay · Google Pay</span>
                 </div>
               </div>
-              <a class="btn btn-primary" id="stripeLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="don.go" data-tr="Bağış yap" data-en="Donate">Bağış yap</a>
+              <stripe-buy-button
+                buy-button-id="buy_btn_1UlWOo8U1X1OaWt1rbSSlxcN"
+                publishable-key="pk_test_51UlW1F8U1X1OaWt1VhGzRCiNV5FJ6YQk7gGYMu6hsjQMASENtpTkBj84vYV4IgsYWq3pLfLOAgRvcegofMgqHCOo00c8rDYtrf"
+              ></stripe-buy-button>
             </div>
 
             <div class="pay-row">
@@ -469,7 +472,8 @@
 <script src="./assets/apps.js?v=1"></script>
 <script src="./assets/home.js?v=1"></script>
 <script src="./ads.js?v=6"></script>
-<script src="./assets/donate.js?v=3"></script>
+<script src="./assets/donate.js?v=4"></script>
+<script async src="https://js.stripe.com/v3/buy-button.js"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(function () {});

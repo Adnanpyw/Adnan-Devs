@@ -61,7 +61,7 @@
     if (!box) return;
 
     /* --- Stripe --- */
-    var stBtn = $("stripeLink");
+    var stBtn = $("stripeLink"); // gömülü buy-button kullanılıyorsa yoktur
     if (stBtn) {
       if (HESAP.stripe) {
         stBtn.href = HESAP.stripe;
@@ -132,7 +132,8 @@
     }
 
     // hepsi boşsa uyarı satırını gizleme, açık bırak (kullanıcı doldurana kadar)
-    var anyConfigured = Boolean(HESAP.stripe || ppUrl || HESAP.iban || HESAP.usdtTrc20);
+    var buyBtn = box.querySelector("stripe-buy-button");
+    var anyConfigured = Boolean(buyBtn || HESAP.stripe || ppUrl || HESAP.iban || HESAP.usdtTrc20);
     var warn = box.querySelector(".donate-warn");
     if (warn && anyConfigured) warn.hidden = true;
   }
