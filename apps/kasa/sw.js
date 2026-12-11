@@ -1,1 +1,43 @@
-Y29uc3QgQ0FDSEVfTkFNRSA9ICdzYWdsYW0ta2FzYS12Myc7CmNvbnN0IEFTU0VUUyA9IFsKICAnLi8nLAogICcuL2luZGV4Lmh0bWwnLAogICcuL3N0eWxlcy5jc3MnLAogICcuL2FwcC5qcycsCiAgJy4vbWFuaWZlc3Qud2VibWFuaWZlc3QnLAogICcuL2ljb24uc3ZnJwpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKGV2ZW50KSA9PiB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfTkFNRSkudGhlbigoY2FjaGUpID0+IGNhY2hlLmFkZEFsbChBU1NFVFMpKQogICk7CiAgc2VsZi5za2lwV2FpdGluZygpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignYWN0aXZhdGUnLCAoZXZlbnQpID0+IHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMua2V5cygpLnRoZW4oKGtleXMpID0+CiAgICAgIFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRV9OQU1FKS5tYXAoKGspID0+IGNhY2hlcy5kZWxldGUoaykpKQogICAgKQogICk7CiAgc2VsZi5jbGllbnRzLmNsYWltKCk7Cn0pOwoKLy8gQcSfIMO2bmNlbGlrbGksIMOnZXZyaW1kxLHFn8SxeWtlbiDDtm5iZWxsZWt0ZW4gc3VuIChnw7xuY2VsbGVtZWxlciBhbsSxbmRhIGdlbHNpbikKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIChldmVudCkgPT4gewogIGNvbnN0IHJlcSA9IGV2ZW50LnJlcXVlc3Q7CiAgaWYgKHJlcS5tZXRob2QgIT09ICdHRVQnIHx8IG5ldyBVUkwocmVxLnVybCkub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGZldGNoKHJlcSkKICAgICAgLnRoZW4oKHJlcykgPT4gewogICAgICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9OQU1FKS50aGVuKChjYWNoZSkgPT4gY2FjaGUucHV0KHJlcSwgY29weSkpLmNhdGNoKCgpID0+IHt9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KQogICAgICAuY2F0Y2goKCkgPT4KICAgICAgICBjYWNoZXMubWF0Y2gocmVxKS50aGVuKChjYWNoZWQpID0+IGNhY2hlZCB8fCBjYWNoZXMubWF0Y2goJy4vaW5kZXguaHRtbCcpKQogICAgICApCiAgKTsKfSk7Cg==
+const CACHE_NAME = 'saglam-kasa-v3';
+const ASSETS = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.webmanifest',
+  './icon.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+// Ağ öncelikli, çevrimdışıyken önbellekten sun (güncellemeler anında gelsin)
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(req)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+        return res;
+      })
+      .catch(() =>
+        caches.match(req).then((cached) => cached || caches.match('./index.html'))
+      )
+  );
+});

@@ -1,1 +1,21 @@
-ewogICJuYW1lIjogIlNhxJ9sYW0gS2FzYSDigJQgR8O8dmVubGkgxZ5pZnJlIFnDtm5ldGljaXNpIiwKICAic2hvcnRfbmFtZSI6ICJTYcSfbGFtIEthc2EiLAogICJkZXNjcmlwdGlvbiI6ICJTdW51Y3VzdXosIGNpaGF6IGnDp2kgQUVTLTI1Ni1HQ00gxZ9pZnJlbGkgxZ9pZnJlIGthc2FzxLEsIHBhcm9sYSDDvHJldGljaSB2ZSBnw7x2ZW5saWsgZGVuZXRpbWkuIiwKICAic3RhcnRfdXJsIjogIi4vaW5kZXguaHRtbCIsCiAgInNjb3BlIjogIi4vIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQtcHJpbWFyeSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzBiMTAyMCIsCiAgInRoZW1lX2NvbG9yIjogIiMwYjEwMjAiLAogICJsYW5nIjogInRyIiwKICAiY2F0ZWdvcmllcyI6IFsicHJvZHVjdGl2aXR5IiwgInV0aWxpdGllcyIsICJzZWN1cml0eSJdLAogICJpY29ucyI6IFsKICAgIHsKICAgICAgInNyYyI6ICJpY29uLnN2ZyIsCiAgICAgICJzaXplcyI6ICJhbnkiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIgogICAgfQogIF0KfQo=
+{
+  "name": "Sağlam Kasa — Güvenli Şifre Yöneticisi",
+  "short_name": "Sağlam Kasa",
+  "description": "Sunucusuz, cihaz içi AES-256-GCM şifreli şifre kasası, parola üretici ve güvenlik denetimi.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "lang": "tr",
+  "categories": ["productivity", "utilities", "security"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

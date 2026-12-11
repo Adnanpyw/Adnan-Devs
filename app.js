@@ -1,1 +1,184 @@
-KCgpID0+IHsNCiAgLy8gWWVuaSBiaXIgdXlndWxhbWEgZWtsZW1layBpw6dpbiBidSBsaXN0ZXllIGJpciBuZXNuZSBla2xlbWVuaXogeWV0ZXJsaWRpci4NCiAgY29uc3QgQVBQUyA9IFsNCiAgICB7DQogICAgICBpZDogJ2thc2EnLA0KICAgICAgbmFtZTogJ1NhxJ9sYW0gS2FzYSDigJQgxZ5pZnJlIFnDtm5ldGljaXNpJywNCiAgICAgIHN0YXR1czogJ2xpdmUnLA0KICAgICAgc3RhdHVzTGFiZWw6ICdZYXnEsW5kYScsDQogICAgICBzaG9ydExhYmVsOiAnU0snLA0KICAgICAgaWNvbjogJy4vYXBwcy9rYXNhL2ljb24uc3ZnJywNCiAgICAgIGRlc2NyaXB0aW9uOg0KICAgICAgICAnQW5hIHBhcm9sYSBpbGUgY2loYXogacOnaW5kZSBBRVMtMjU2LUdDTSDFn2lmcmVsZW1lIHlhcGFuLCBnw7zDp2zDvCBwYXJvbGEgw7xyZXRlbiwgZ8O8dmVubGlrIGRlbmV0aW1pIHlhcGFuIHZlIMWfaWZyZWxpIEpTT04geWVkZWtsZW1lIHN1bmFuIMOnZXZyaW1kxLHFn8SxIGthc2EuJywNCiAgICAgIHRhZ3M6IFsnxZ5pZnJlbGVtZScsICdQYXJvbGEgw5xyZXRpY2knLCAnw4dldnJpbWTEscWfxLEnXSwNCiAgICAgIHdlYlVybDogJy4vYXBwcy9rYXNhL2luZGV4Lmh0bWwnLA0KICAgICAgcGxheVVybDogJycsDQogICAgICBhcGtVcmw6ICcnDQogICAgfSwNCiAgICB7DQogICAgICBpZDogJ3BkZi1hcmFjbGFyaScsDQogICAgICBuYW1lOiAnUERGIEFyYcOnbGFyxLEg4oCUIEJpcmxlxZ90aXIgJiBBecSxcicsDQogICAgICBzdGF0dXM6ICdsaXZlJywNCiAgICAgIHN0YXR1c0xhYmVsOiAnWWF5xLFuZGEnLA0KICAgICAgc2hvcnRMYWJlbDogJ1BERicsDQogICAgICBpY29uOiAnLi9hcHBzL3BkZi9pY29uLnN2ZycsDQogICAgICBkZXNjcmlwdGlvbjoNCiAgICAgICAgJ0JpcmRlbiBmYXpsYSBQREbigJlpIHRlayBkb3N5YWRhIGJpcmxlxZ90aXIsIHNheWZhIGFyYWzEscSfxLEgc2XDp2VyZWsgYXnEsXIsIHNheWZhbGFyxLEgZMO2bmTDvHIgdmV5YSBmaWxpZ3JhbiBla2xlLiBEb3N5YSBzdW51Y3V5YSB5w7xrbGVubWV6LicsDQogICAgICB0YWdzOiBbJ0JpcmxlxZ90aXInLCAnQXnEsXInLCAnRmlsaWdyYW4nXSwNCiAgICAgIHdlYlVybDogJy4vYXBwcy9wZGYvaW5kZXguaHRtbCcsDQogICAgICBwbGF5VXJsOiAnJywNCiAgICAgIGFwa1VybDogJycNCiAgICB9LA0KICAgIHsNCiAgICAgIGlkOiAnYmlyaW0tZG9udXN0dXJ1Y3UnLA0KICAgICAgbmFtZTogJ0FrxLFsbMSxIEJpcmltICYgS3VyIETDtm7DvMWfdMO8csO8Y8O8JywNCiAgICAgIHN0YXR1czogJ2xpdmUnLA0KICAgICAgc3RhdHVzTGFiZWw6ICdZYXnEsW5kYScsDQogICAgICBzaG9ydExhYmVsOiAnQkQnLA0KICAgICAgaWNvbjogJy4vYXBwcy9iaXJpbS9pY29uLnN2ZycsDQogICAgICBkZXNjcmlwdGlvbjoNCiAgICAgICAgJ1V6dW5sdWssIGHEn8SxcmzEsWssIHPEsWNha2zEsWssIGFsYW4sIGhhY2ltLCBoxLF6IHZlIHZlcmkgZMO2bsO8xZ/DvG3DvDsgZMO2dml6IMOnZXZpcmljaSB2ZSB5b2zigJN5YWvEsXQgbWFsaXlldGkgaGVzYWLEsSB0ZWsgZWtyYW5kYS4nLA0KICAgICAgdGFnczogWyc5IEthdGVnb3JpJywgJ0TDtnZpeicsICdZYWvEsXQgTWFsaXlldGknXSwNCiAgICAgIHdlYlVybDogJy4vYXBwcy9iaXJpbS9pbmRleC5odG1sJywNCiAgICAgIHBsYXlVcmw6ICcnLA0KICAgICAgYXBrVXJsOiAnJw0KICAgIH0NCiAgXTsNCg0KICBjb25zdCBncmlkID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2FwcHNHcmlkJyk7DQogIGNvbnN0IHNlYXJjaElucHV0ID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoJ2FwcFNlYXJjaCcpOw0KICBjb25zdCBwbGF0Zm9ybUZpbHRlciA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdwbGF0Zm9ybUZpbHRlcicpOw0KICBjb25zdCB5ZWFyRWwgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgneWVhck5vdycpOw0KDQogIGlmICh5ZWFyRWwpIHsNCiAgICB5ZWFyRWwudGV4dENvbnRlbnQgPSBTdHJpbmcobmV3IERhdGUoKS5nZXRGdWxsWWVhcigpKTsNCiAgfQ0KDQogIGZ1bmN0aW9uIHJlbmRlckhlcm9TdGF0cygpIHsNCiAgICBjb25zdCBib3ggPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnaGVyb1N0YXRzJyk7DQogICAgaWYgKCFib3gpIHJldHVybjsNCiAgICBjb25zdCBsaXZlID0gQVBQUy5maWx0ZXIoKGEpID0+IGEuc3RhdHVzID09PSAnbGl2ZScpLmxlbmd0aDsNCiAgICBjb25zdCB0YWdzID0gbmV3IFNldChBUFBTLmZsYXRNYXAoKGEpID0+IGEudGFncykpLnNpemU7DQogICAgYm94LmlubmVySFRNTCA9IGANCiAgICAgIDxzcGFuIGNsYXNzPSJoZXJvLXN0YXQiPjxzdHJvbmc+JHtsaXZlfTwvc3Ryb25nPiB5YXnEsW5kYSB1eWd1bGFtYTwvc3Bhbj4NCiAgICAgIDxzcGFuIGNsYXNzPSJoZXJvLXN0YXQiPjxzdHJvbmc+JHt0YWdzfTwvc3Ryb25nPiBhcmHDpyAmYW1wOyDDtnplbGxpazwvc3Bhbj4NCiAgICAgIDxzcGFuIGNsYXNzPSJoZXJvLXN0YXQiPjxzdHJvbmc+MDwvc3Ryb25nPiBrYXnEsXQgLyBlLXBvc3RhIGdlcmVrbWV6PC9zcGFuPmA7DQogIH0NCg0KICBmdW5jdGlvbiByZW5kZXJBcHBzKCkgew0KICAgIGlmICghZ3JpZCkgcmV0dXJuOw0KICAgIGNvbnN0IHF1ZXJ5ID0gKHNlYXJjaElucHV0Py52YWx1ZSB8fCAnJykudHJpbSgpLnRvTG93ZXJDYXNlKCk7DQogICAgY29uc3QgZmlsdGVyID0gcGxhdGZvcm1GaWx0ZXI/LnZhbHVlIHx8ICdhbGwnOw0KDQogICAgY29uc3QgaXRlbXMgPSBBUFBTLmZpbHRlcigoYXBwKSA9PiB7DQogICAgICBjb25zdCBtYXRjaGVzU3RhdHVzID0gZmlsdGVyID09PSAnYWxsJyB8fCBhcHAuc3RhdHVzID09PSBmaWx0ZXI7DQogICAgICBjb25zdCBtYXRjaGVzUXVlcnkgPQ0KICAgICAgICAhcXVlcnkgfHwNCiAgICAgICAgYXBwLm5hbWUudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxdWVyeSkgfHwNCiAgICAgICAgYXBwLmRlc2NyaXB0aW9uLnRvTG93ZXJDYXNlKCkuaW5jbHVkZXMocXVlcnkpIHx8DQogICAgICAgIGFwcC50YWdzLnNvbWUoKHQpID0+IHQudG9Mb3dlckNhc2UoKS5pbmNsdWRlcyhxdWVyeSkpOw0KICAgICAgcmV0dXJuIG1hdGNoZXNTdGF0dXMgJiYgbWF0Y2hlc1F1ZXJ5Ow0KICAgIH0pOw0KDQogICAgZ3JpZC5pbm5lckhUTUwgPSAnJzsNCg0KICAgIGlmICghaXRlbXMubGVuZ3RoKSB7DQogICAgICBjb25zdCBlbXB0eSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3AnKTsNCiAgICAgIGVtcHR5LmNsYXNzTmFtZSA9ICdlbXB0eS1ub3RlJzsNCiAgICAgIGVtcHR5LnRleHRDb250ZW50ID0gJ0FyYW1hbmEgdXlhbiB1eWd1bGFtYSB5b2suIEZhcmtsxLEgYmlyIGtlbGltZSBkZW5lLic7DQogICAgICBncmlkLmFwcGVuZENoaWxkKGVtcHR5KTsNCiAgICAgIHJldHVybjsNCiAgICB9DQoNCiAgICBpdGVtcy5mb3JFYWNoKChhcHApID0+IHsNCiAgICAgIGNvbnN0IGNhcmQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdhcnRpY2xlJyk7DQogICAgICBjYXJkLmNsYXNzTmFtZSA9ICdhcHAtY2FyZCc7DQoNCiAgICAgIGNvbnN0IHRvcCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpOw0KICAgICAgdG9wLmNsYXNzTmFtZSA9ICdhcHAtY2FyZC10b3AnOw0KDQogICAgICBjb25zdCBpY29uQm94ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7DQogICAgICBpY29uQm94LmNsYXNzTmFtZSA9ICdhcHAtaWNvbi1ib3gnOw0KICAgICAgaWYgKGFwcC5pY29uKSB7DQogICAgICAgIGNvbnN0IGltZyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2ltZycpOw0KICAgICAgICBpbWcuc3JjID0gYXBwLmljb247DQogICAgICAgIGltZy5hbHQgPSBgJHthcHAubmFtZX0gc2ltZ2VzaWA7DQogICAgICAgIGljb25Cb3guYXBwZW5kQ2hpbGQoaW1nKTsNCiAgICAgIH0gZWxzZSB7DQogICAgICAgIGljb25Cb3gudGV4dENvbnRlbnQgPSBhcHAuc2hvcnRMYWJlbDsNCiAgICAgIH0NCg0KICAgICAgY29uc3QgcGlsbCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NwYW4nKTsNCiAgICAgIHBpbGwuY2xhc3NOYW1lID0gYHN0YXR1cy1waWxsICR7YXBwLnN0YXR1cyA9PT0gJ2xpdmUnID8gJ3N0YXR1cy1saXZlJyA6ICdzdGF0dXMtc29vbid9YDsNCiAgICAgIHBpbGwudGV4dENvbnRlbnQgPSBhcHAuc3RhdHVzTGFiZWw7DQogICAgICB0b3AuYXBwZW5kKGljb25Cb3gsIHBpbGwpOw0KDQogICAgICBjb25zdCB0aXRsZSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2gzJyk7DQogICAgICBpZiAoYXBwLndlYlVybCkgew0KICAgICAgICBjb25zdCBsaW5rID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYScpOw0KICAgICAgICBsaW5rLmhyZWYgPSBhcHAud2ViVXJsOw0KICAgICAgICBsaW5rLnRleHRDb250ZW50ID0gYXBwLm5hbWU7DQogICAgICAgIHRpdGxlLmFwcGVuZENoaWxkKGxpbmspOw0KICAgICAgfSBlbHNlIHsNCiAgICAgICAgdGl0bGUudGV4dENvbnRlbnQgPSBhcHAubmFtZTsNCiAgICAgIH0NCg0KICAgICAgY29uc3QgZGVzYyA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3AnKTsNCiAgICAgIGRlc2MudGV4dENvbnRlbnQgPSBhcHAuZGVzY3JpcHRpb247DQoNCiAgICAgIGNvbnN0IHRhZ3MgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsNCiAgICAgIHRhZ3MuY2xhc3NOYW1lID0gJ3RhZy1saXN0JzsNCiAgICAgIGFwcC50YWdzLmZvckVhY2goKHQpID0+IHsNCiAgICAgICAgY29uc3QgY2hpcCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ3NwYW4nKTsNCiAgICAgICAgY2hpcC5jbGFzc05hbWUgPSAndGFnLWNoaXAnOw0KICAgICAgICBjaGlwLnRleHRDb250ZW50ID0gdDsNCiAgICAgICAgdGFncy5hcHBlbmRDaGlsZChjaGlwKTsNCiAgICAgIH0pOw0KDQogICAgICBjb25zdCBhY3Rpb25zID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7DQogICAgICBhY3Rpb25zLmNsYXNzTmFtZSA9ICdjYXJkLWFjdGlvbnMnOw0KDQogICAgICBpZiAoYXBwLndlYlVybCkgew0KICAgICAgICBjb25zdCBvcGVuQnRuID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYScpOw0KICAgICAgICBvcGVuQnRuLmNsYXNzTmFtZSA9ICdidG4gYnRuLXByaW1hcnknOw0KICAgICAgICBvcGVuQnRuLmhyZWYgPSBhcHAud2ViVXJsOw0KICAgICAgICBvcGVuQnRuLnRleHRDb250ZW50ID0gIldlYidkZSBBw6cgLyBLdXIiOw0KICAgICAgICBhY3Rpb25zLmFwcGVuZENoaWxkKG9wZW5CdG4pOw0KICAgICAgfQ0KDQogICAgICBpZiAoYXBwLnBsYXlVcmwpIHsNCiAgICAgICAgY29uc3QgcGxheUJ0biA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2EnKTsNCiAgICAgICAgcGxheUJ0bi5jbGFzc05hbWUgPSAnYnRuIGJ0bi1zZWNvbmRhcnknOw0KICAgICAgICBwbGF5QnRuLmhyZWYgPSBhcHAucGxheVVybDsNCiAgICAgICAgcGxheUJ0bi50YXJnZXQgPSAnX2JsYW5rJzsNCiAgICAgICAgcGxheUJ0bi5yZWwgPSAnbm9vcGVuZXIgbm9yZWZlcnJlcic7DQogICAgICAgIHBsYXlCdG4udGV4dENvbnRlbnQgPSAnR29vZ2xlIFBsYXknOw0KICAgICAgICBhY3Rpb25zLmFwcGVuZENoaWxkKHBsYXlCdG4pOw0KICAgICAgfQ0KDQogICAgICBpZiAoYXBwLmFwa1VybCkgew0KICAgICAgICBjb25zdCBhcGtCdG4gPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdhJyk7DQogICAgICAgIGFwa0J0bi5jbGFzc05hbWUgPSAnYnRuIGJ0bi1zZWNvbmRhcnknOw0KICAgICAgICBhcGtCdG4uaHJlZiA9IGFwcC5hcGtVcmw7DQogICAgICAgIGFwa0J0bi5kb3dubG9hZCA9ICcnOw0KICAgICAgICBhcGtCdG4udGV4dENvbnRlbnQgPSAnQVBLIMSwbmRpcic7DQogICAgICAgIGFjdGlvbnMuYXBwZW5kQ2hpbGQoYXBrQnRuKTsNCiAgICAgIH0NCg0KICAgICAgaWYgKCFhcHAud2ViVXJsICYmICFhcHAucGxheVVybCAmJiAhYXBwLmFwa1VybCkgew0KICAgICAgICBjb25zdCBzb29uQnRuID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnc3BhbicpOw0KICAgICAgICBzb29uQnRuLmNsYXNzTmFtZSA9ICdidG4gYnRuLWRpc2FibGVkJzsNCiAgICAgICAgc29vbkJ0bi50ZXh0Q29udGVudCA9ICdHZWxpxZ90aXJtZSBTxLFyYXPEsW5kYSc7DQogICAgICAgIGFjdGlvbnMuYXBwZW5kQ2hpbGQoc29vbkJ0bik7DQogICAgICB9DQoNCiAgICAgIGNhcmQuYXBwZW5kKHRvcCwgdGl0bGUsIGRlc2MsIHRhZ3MsIGFjdGlvbnMpOw0KICAgICAgZ3JpZC5hcHBlbmRDaGlsZChjYXJkKTsNCiAgICB9KTsNCiAgfQ0KDQogIHNlYXJjaElucHV0Py5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsIHJlbmRlckFwcHMpOw0KICBwbGF0Zm9ybUZpbHRlcj8uYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJywgcmVuZGVyQXBwcyk7DQogIHJlbmRlckhlcm9TdGF0cygpOw0KICByZW5kZXJBcHBzKCk7DQp9KSgpOw0K
+(() => {
+  // Yeni bir uygulama eklemek için bu listeye bir nesne eklemeniz yeterlidir.
+  const APPS = [
+    {
+      id: 'kasa',
+      name: 'Sağlam Kasa — Şifre Yöneticisi',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'SK',
+      icon: './apps/kasa/icon.svg',
+      description:
+        'Ana parola ile cihaz içinde AES-256-GCM şifreleme yapan, güçlü parola üreten, güvenlik denetimi yapan ve şifreli JSON yedekleme sunan çevrimdışı kasa.',
+      tags: ['Şifreleme', 'Parola Üretici', 'Çevrimdışı'],
+      webUrl: './apps/kasa/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'pdf-araclari',
+      name: 'PDF Araçları — Birleştir & Ayır',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'PDF',
+      icon: './apps/pdf/icon.svg',
+      description:
+        'Birden fazla PDF’i tek dosyada birleştir, sayfa aralığı seçerek ayır, sayfaları döndür veya filigran ekle. Dosya sunucuya yüklenmez.',
+      tags: ['Birleştir', 'Ayır', 'Filigran'],
+      webUrl: './apps/pdf/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'birim-donusturucu',
+      name: 'Akıllı Birim & Kur Dönüştürücü',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'BD',
+      icon: './apps/birim/icon.svg',
+      description:
+        'Uzunluk, ağırlık, sıcaklık, alan, hacim, hız ve veri dönüşümü; döviz çevirici ve yol–yakıt maliyeti hesabı tek ekranda.',
+      tags: ['9 Kategori', 'Döviz', 'Yakıt Maliyeti'],
+      webUrl: './apps/birim/index.html',
+      playUrl: '',
+      apkUrl: ''
+    }
+  ];
+
+  const grid = document.getElementById('appsGrid');
+  const searchInput = document.getElementById('appSearch');
+  const platformFilter = document.getElementById('platformFilter');
+  const yearEl = document.getElementById('yearNow');
+
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  function renderHeroStats() {
+    const box = document.getElementById('heroStats');
+    if (!box) return;
+    const live = APPS.filter((a) => a.status === 'live').length;
+    const tags = new Set(APPS.flatMap((a) => a.tags)).size;
+    box.innerHTML = `
+      <span class="hero-stat"><strong>${live}</strong> yayında uygulama</span>
+      <span class="hero-stat"><strong>${tags}</strong> araç &amp; özellik</span>
+      <span class="hero-stat"><strong>0</strong> kayıt / e-posta gerekmez</span>`;
+  }
+
+  function renderApps() {
+    if (!grid) return;
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const filter = platformFilter?.value || 'all';
+
+    const items = APPS.filter((app) => {
+      const matchesStatus = filter === 'all' || app.status === filter;
+      const matchesQuery =
+        !query ||
+        app.name.toLowerCase().includes(query) ||
+        app.description.toLowerCase().includes(query) ||
+        app.tags.some((t) => t.toLowerCase().includes(query));
+      return matchesStatus && matchesQuery;
+    });
+
+    grid.innerHTML = '';
+
+    if (!items.length) {
+      const empty = document.createElement('p');
+      empty.className = 'empty-note';
+      empty.textContent = 'Aramana uyan uygulama yok. Farklı bir kelime dene.';
+      grid.appendChild(empty);
+      return;
+    }
+
+    items.forEach((app) => {
+      const card = document.createElement('article');
+      card.className = 'app-card';
+
+      const top = document.createElement('div');
+      top.className = 'app-card-top';
+
+      const iconBox = document.createElement('div');
+      iconBox.className = 'app-icon-box';
+      if (app.icon) {
+        const img = document.createElement('img');
+        img.src = app.icon;
+        img.alt = `${app.name} simgesi`;
+        iconBox.appendChild(img);
+      } else {
+        iconBox.textContent = app.shortLabel;
+      }
+
+      const pill = document.createElement('span');
+      pill.className = `status-pill ${app.status === 'live' ? 'status-live' : 'status-soon'}`;
+      pill.textContent = app.statusLabel;
+      top.append(iconBox, pill);
+
+      const title = document.createElement('h3');
+      if (app.webUrl) {
+        const link = document.createElement('a');
+        link.href = app.webUrl;
+        link.textContent = app.name;
+        title.appendChild(link);
+      } else {
+        title.textContent = app.name;
+      }
+
+      const desc = document.createElement('p');
+      desc.textContent = app.description;
+
+      const tags = document.createElement('div');
+      tags.className = 'tag-list';
+      app.tags.forEach((t) => {
+        const chip = document.createElement('span');
+        chip.className = 'tag-chip';
+        chip.textContent = t;
+        tags.appendChild(chip);
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+
+      if (app.webUrl) {
+        const openBtn = document.createElement('a');
+        openBtn.className = 'btn btn-primary';
+        openBtn.href = app.webUrl;
+        openBtn.textContent = "Web'de Aç / Kur";
+        actions.appendChild(openBtn);
+      }
+
+      if (app.playUrl) {
+        const playBtn = document.createElement('a');
+        playBtn.className = 'btn btn-secondary';
+        playBtn.href = app.playUrl;
+        playBtn.target = '_blank';
+        playBtn.rel = 'noopener noreferrer';
+        playBtn.textContent = 'Google Play';
+        actions.appendChild(playBtn);
+      }
+
+      if (app.apkUrl) {
+        const apkBtn = document.createElement('a');
+        apkBtn.className = 'btn btn-secondary';
+        apkBtn.href = app.apkUrl;
+        apkBtn.download = '';
+        apkBtn.textContent = 'APK İndir';
+        actions.appendChild(apkBtn);
+      }
+
+      if (!app.webUrl && !app.playUrl && !app.apkUrl) {
+        const soonBtn = document.createElement('span');
+        soonBtn.className = 'btn btn-disabled';
+        soonBtn.textContent = 'Geliştirme Sırasında';
+        actions.appendChild(soonBtn);
+      }
+
+      card.append(top, title, desc, tags, actions);
+      grid.appendChild(card);
+    });
+  }
+
+  searchInput?.addEventListener('input', renderApps);
+  platformFilter?.addEventListener('change', renderApps);
+  renderHeroStats();
+  renderApps();
+})();

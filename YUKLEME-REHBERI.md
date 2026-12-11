@@ -1,1 +1,58 @@
-IyBBZG5hbiBEZXZzIHNpdGVzaSDigJQgdjMgecO8a2xlbWUgcmVoYmVyaQoKU2l0ZTogaHR0cHM6Ly9hZG5hbnB5dy5naXRodWIuaW8vQWRuYW4tRGV2cy9pbmRleC5odG1sCkRlcG86IGBBZG5hbnB5dy9BZG5hbi1EZXZzYCAoZGFsbGFyOiBgbWFpbmApCgpCdSBrbGFzw7ZyZGVraSBoZXIgxZ9leSBkZXBvbnVuICoqa8O2a8O8bmUqKiB5YXDEscWfdMSxcsSxbMSxci4gS2xhc8O2ciB5YXDEsXPEsSBkZXBveWxhIGJpcmViaXIgYXluxLE6CgpgYGAKaW5kZXguaHRtbCAgICAgICAg4oaQIGFuYSBzYXlmYSAoeWVuaWxlbmRpKQpzdHlsZXMuY3NzICAgICAgICDihpAgc2l0ZSBzdGlsbGVyaSAoeWVuaWxlbmRpKQphcHAuanMgICAgICAgICAgICDihpAgdXlndWxhbWEga2FydGxhcsSxICgzIHV5Z3VsYW1hKQpzdy5qcyAgICAgICAgICAgICDihpAgc2l0ZSBzZXJ2aWNlIHdvcmtlciAow6dldnJpbWTEscWfxLEpCnByaXZhY3kuaHRtbCAgICAgIOKGkCBnaXpsaWxpayBtZXRuaSAoZ8O8bmNlbGxlbmRpKQphcHBzL2thc2EvICAgICAgICDihpAgU2HEn2xhbSBLYXNhIHYyICg2IGRvc3lhKQphcHBzL3BkZi8gICAgICAgICDihpAgUERGIEFyYcOnbGFyxLEgKFlFTsSwOiA3IGRvc3lhKQphcHBzL2JpcmltLyAgICAgICDihpAgQWvEsWxsxLEgRMO2bsO8xZ90w7xyw7xjw7wgKFlFTsSwOiA1IGRvc3lhKQpgYGAKCiMjIE5lbGVyIGRlxJ9pxZ90aQoKMS4gKioiMCBUTCBTdW51Y3VzdXogTWltYXJpIiBrYWxkxLFyxLFsZMSxLioqIFllcmluZSAiQW5kcm9pZCDigKIgV2ViIOKAoiBNYXNhw7xzdMO8IOKAoiBSZWtsYW1sYSBkZXN0ZWtsZW5pciIgZ2VsZGk7IG1ldGlubGVyZGVraSAic8SxZsSxciBzdW51Y3UgLyBzdW51Y3VzdXoiIGlmYWRlbGVyaSBkZSB0ZW1pemxlbmRpLgoyLiAqKlBERiBBcmHDp2xhcsSxIGVrbGVuZGkqKiAoYGFwcHMvcGRmL2ApOiBiaXJsZcWfdGlyIChzw7xyw7xrbGUtYsSxcmFrLCBzxLFyYWxhbWEpLCBhecSxciAoYXJhbMSxayBzZcOnaW1pLCBaSVAgw6fEsWt0xLFzxLEpLCBkw7ZuZMO8ciwgZmlsaWdyYW4uIERvc3lhbGFyIHN1bnVjdXlhIGdpdG1lei4KMy4gKipTYcSfbGFtIEthc2EgdjIqKiBzaXRleWUgdGHFn8SxbmTEsTogMzEwLjAwMCB0dXIgUEJLREYyLCBhbmEgcGFyb2xhIGRlxJ9pxZ90aXJtZSwgb3RvbWF0aWsga2lsaXQsIHBhbm8gdGVtaXpsZW1lLCBnw7x2ZW5saWsgZGVuZXRpbWksIG9uYXlsxLEgc2lsbWUuCjQuICoqQWvEsWxsxLEgRMO2bsO8xZ90w7xyw7xjw7wgZWtsZW5kaSoqIChgYXBwcy9iaXJpbS9gKTogNyBiaXJpbSBrYXRlZ29yaXNpICsgZMO2dml6IChkw7x6ZW5sZW5lYmlsaXIga3VybGFyKSArIHlha8SxdCBtYWxpeWV0aS4KNS4gKipBbmEgc2F5ZmEgeWVuaWxlbmRpOioqIGhlcm8gaXN0YXRpc3Rpa2xlcmksIMO8w6cgdXlndWxhbWEga2FydMSxLCBob3ZlciBhbmltYXN5b25sYXLEsSwgUy5TLlMuIGLDtmzDvG3DvCwgYm/FnyBhcmFtYSBkdXJ1bXUsIG1vYmlsIGl5aWxlxZ90aXJtZWxlci4KNi4gKipTaXRlIHNlcnZpY2Ugd29ya2VyJ8SxKiogZWtsZW5kaTogc2l0ZSDDp2V2cmltZMSxxZ/EsSBhw6fEsWzEsXIsIGfDvG5jZWxsZW1lbGVyIGFuxLFuZGEgZ2VsaXIgKGVza2kgImtlbmRpbmkgc2lsZW4iIFNXIGthbGTEsXLEsWxkxLEpLgoKIyMgWcO8a2xlbWUgYWTEsW1sYXLEsQoKKipBKSBHaXRIdWIgd2ViIGFyYXnDvHrDvHlsZSAoZW4ga29sYXkpKioKMS4gaHR0cHM6Ly9naXRodWIuY29tL0FkbmFucHl3L0FkbmFuLURldnMg4oaSICoqQWRkIGZpbGUg4oaSIFVwbG9hZCBmaWxlcyoqCjIuIEJ1IGtsYXPDtnJkZWtpIGBpbmRleC5odG1sYCwgYHN0eWxlcy5jc3NgLCBgYXBwLmpzYCwgYHN3LmpzYCwgYHByaXZhY3kuaHRtbGAgZG9zeWFsYXLEsW7EsSBzw7xyw7xrbGUgKGF5bsSxIGlzaW1saSBkb3N5YWxhcsSxbiDDvHplcmluZSB5YXphcikuCjMuIFNvbnJhIGBhcHBzL3BkZmAgdmUgYGFwcHMvYmlyaW1gIGtsYXPDtnJsZXJpbmkgc8O8csO8a2xlIChrbGFzw7ZyIHPDvHLDvGtsZXJrZW4gacOnaW5kZWtpIGRvc3lhbGFyIGtvcnVudXIpLgo0LiBgYXBwcy9rYXNhYCBpw6dpbmRla2kgNiBkb3N5YXnEsSBkYSB5w7xrbGUgKMO8emVyaW5lIHlheikuCjUuICoqQ29tbWl0IGNoYW5nZXMqKiDihpIgMS0yIGRha2lrYSBpw6dpbmRlIGh0dHBzOi8vYWRuYW5weXcuZ2l0aHViLmlvL0FkbmFuLURldnMvIGFkcmVzaW5kZSBnw7Zyw7xuw7xyLgoKKipCKSBLb211dCBzYXTEsXLEsXlsYSoqCmBgYGJhc2gKZ2l0IGNsb25lIGh0dHBzOi8vZ2l0aHViLmNvbS9BZG5hbnB5dy9BZG5hbi1EZXZzLmdpdAojIGJ1IGtsYXPDtnLDvG4gacOnZXJpxJ9pbmkgZGVwbyBrw7Zrw7xuZSBrb3B5YWxhIChhcHBzLyBkYWhpbCkKY2QgQWRuYW4tRGV2cwpnaXQgYWRkIC1BCmdpdCBjb21taXQgLW0gIlNpdGUgdjM6IFBERiBhcmHDp2xhcsSxLCBkw7Zuw7zFn3TDvHLDvGPDvCwga2FzYSB2MiwgdGFzYXLEsW0geWVuaWxlbmRpIgpnaXQgcHVzaApgYGAKCiMjIFlhecSxbmEgYWxkxLFrdGFuIHNvbnJhCgotIFRhcmF5xLFjxLFkYSAqKkN0cmwrRjUqKiBpbGUgZXNraSBzZXJ2aWNlIHdvcmtlciDDtm5iZWxsZcSfaW5pIHRlbWl6bGUuCi0gR2l0SHViIFBhZ2VzIGF5YXLEsTogU2V0dGluZ3Mg4oaSIFBhZ2VzIOKGkiBCcmFuY2g6IGBtYWluYCAvIHJvb3QuCi0gUmVrbGFtIGFsYW5sYXLEsSBow6Jsw6IgeWVyIHR1dHVjdTsgQWRTZW5zZSBrb2R1IGVrbGVuaW5jZSBjYW5sxLEgcmVrbGFtIGfDtnLDvG7DvHIuCgojIyBUZXN0IGR1cnVtdSAoYnUga2xhc8O2cmRlIHlhcMSxbGTEsSkKCi0gQW5hIHNheWZhOiAzIGthcnQsIGFyYW1hLCBmaWx0cmUsIGhlcm8gaXN0YXRpc3Rpa2xlcmksICIwIFRMIiB5b2sg4pyUCi0gUERGOiBiaXJsZcWfdGlybWUgKDUgc2F5ZmEpLCBzxLFyYWxhbWEsIGF5xLFybWEgKDIgc2F5ZmEpLCBnZcOnZXJzaXogYXJhbMSxayB1eWFyxLFzxLEsIDkwwrAgZMO2bmTDvHJtZSwgZmlsaWdyYW4g4pyUCi0gS2FzYTogb2x1xZ90dXJtYSwga2F5xLF0IGVrbGVtZSwgZ8O8w6cgdXlhcsSxc8SxLCAiaU9TIiBpZmFkZXNpIHlvayDinJQKLSBEw7Zuw7zFn3TDvHLDvGPDvDoga23ihpJtaWwsIMKwQ+KGksKwRiAo4oiSNDAgZGFoaWwpLCBrZ+KGkmxiLCBkw7Z2aXosIGt1ciBrYXlkxLEsIHlha8SxdCBtYWxpeWV0aSDinJQK
+# Adnan Devs sitesi — v3 yükleme rehberi
+
+Site: https://adnanpyw.github.io/Adnan-Devs/index.html
+Depo: `Adnanpyw/Adnan-Devs` (dallar: `main`)
+
+Bu klasördeki her şey deponun **köküne** yapıştırılır. Klasör yapısı depoyla birebir aynı:
+
+```
+index.html        ← ana sayfa (yenilendi)
+styles.css        ← site stilleri (yenilendi)
+app.js            ← uygulama kartları (3 uygulama)
+sw.js             ← site service worker (çevrimdışı)
+privacy.html      ← gizlilik metni (güncellendi)
+apps/kasa/        ← Sağlam Kasa v2 (6 dosya)
+apps/pdf/         ← PDF Araçları (YENİ: 7 dosya)
+apps/birim/       ← Akıllı Dönüştürücü (YENİ: 5 dosya)
+```
+
+## Neler değişti
+
+1. **"0 TL Sunucusuz Mimari" kaldırıldı.** Yerine "Android • Web • Masaüstü • Reklamla desteklenir" geldi; metinlerdeki "sıfır sunucu / sunucusuz" ifadeleri de temizlendi.
+2. **PDF Araçları eklendi** (`apps/pdf/`): birleştir (sürükle-bırak, sıralama), ayır (aralık seçimi, ZIP çıktısı), döndür, filigran. Dosyalar sunucuya gitmez.
+3. **Sağlam Kasa v2** siteye taşındı: 310.000 tur PBKDF2, ana parola değiştirme, otomatik kilit, pano temizleme, güvenlik denetimi, onaylı silme.
+4. **Akıllı Dönüştürücü eklendi** (`apps/birim/`): 7 birim kategorisi + döviz (düzenlenebilir kurlar) + yakıt maliyeti.
+5. **Ana sayfa yenilendi:** hero istatistikleri, üç uygulama kartı, hover animasyonları, S.S.S. bölümü, boş arama durumu, mobil iyileştirmeler.
+6. **Site service worker'ı** eklendi: site çevrimdışı açılır, güncellemeler anında gelir (eski "kendini silen" SW kaldırıldı).
+
+## Yükleme adımları
+
+**A) GitHub web arayüzüyle (en kolay)**
+1. https://github.com/Adnanpyw/Adnan-Devs → **Add file → Upload files**
+2. Bu klasördeki `index.html`, `styles.css`, `app.js`, `sw.js`, `privacy.html` dosyalarını sürükle (aynı isimli dosyaların üzerine yazar).
+3. Sonra `apps/pdf` ve `apps/birim` klasörlerini sürükle (klasör sürüklerken içindeki dosyalar korunur).
+4. `apps/kasa` içindeki 6 dosyayı da yükle (üzerine yaz).
+5. **Commit changes** → 1-2 dakika içinde https://adnanpyw.github.io/Adnan-Devs/ adresinde görünür.
+
+**B) Komut satırıyla**
+```bash
+git clone https://github.com/Adnanpyw/Adnan-Devs.git
+# bu klasörün içeriğini depo köküne kopyala (apps/ dahil)
+cd Adnan-Devs
+git add -A
+git commit -m "Site v3: PDF araçları, dönüştürücü, kasa v2, tasarım yenilendi"
+git push
+```
+
+## Yayına aldıktan sonra
+
+- Tarayıcıda **Ctrl+F5** ile eski service worker önbelleğini temizle.
+- GitHub Pages ayarı: Settings → Pages → Branch: `main` / root.
+- Reklam alanları hâlâ yer tutucu; AdSense kodu eklenince canlı reklam görünür.
+
+## Test durumu (bu klasörde yapıldı)
+
+- Ana sayfa: 3 kart, arama, filtre, hero istatistikleri, "0 TL" yok ✔
+- PDF: birleştirme (5 sayfa), sıralama, ayırma (2 sayfa), geçersiz aralık uyarısı, 90° döndürme, filigran ✔
+- Kasa: oluşturma, kayıt ekleme, güç uyarısı, "iOS" ifadesi yok ✔
+- Dönüştürücü: km→mil, °C→°F (−40 dahil), kg→lb, döviz, kur kaydı, yakıt maliyeti ✔

@@ -1,1 +1,12 @@
-PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzYzNjZmMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzBiMTAyMCIvPgogIDxwYXRoIGQ9Ik0zNCAyMmg0MGwyMCAyMHY2NGE4IDggMCAwIDEtOCA4SDM0YTggOCAwIDAgMS04LThWMzBhOCA4IDAgMCAxIDgtOHoiIGZpbGw9InVybCgjZykiLz4KICA8cGF0aCBkPSJNNzQgMjJsMjAgMjBINzR6IiBmaWxsPSIjMGIxMDIwIiBvcGFjaXR5PSIuNDUiLz4KICA8dGV4dCB4PSI2NCIgeT0iOTIiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwYjEwMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBERjwvdGV4dD4KPC9zdmc+Cg==
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#0b1020"/>
+  <path d="M34 22h40l20 20v64a8 8 0 0 1-8 8H34a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="url(#g)"/>
+  <path d="M74 22l20 20H74z" fill="#0b1020" opacity=".45"/>
+  <text x="64" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700" fill="#0b1020" text-anchor="middle">PDF</text>
+</svg>
