@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Sağlam Kasa — Güvenli &amp; Maliyetsiz Şifre Yöneticisi</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="Sağlam Kasa logosu" class="brand-icon" />
+        <div>
+          <span class="brand-name">Sağlam Kasa</span>
+          <span class="brand-tag">AES-256 Yerel Şifre Yöneticisi</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a>
+        <button id="installBtn" class="btn btn-ghost hidden" type="button">Uygulamayı Kur</button>
+        <button id="lockBtn" class="btn btn-danger hidden" type="button">Kasayı Kilitle</button>
+      </div>
+    </header>
+
+    <!-- Tanıtım ve Kilit Ekranı -->
+    <main id="authSection" class="auth-layout">
+      <section class="hero-card">
+        <div class="pill">Android • Web • Masaüstü (iOS Hariç Tüm Platformlar)</div>
+        <h1>Şifrelerin yalnızca senin cihazında, tamamen güvende.</h1>
+        <p class="hero-desc">
+          Sunucuya veri göndermez, abonelik ücreti istemez. Ana parolan ile oluşturulan
+          <strong>AES-256-GCM</strong> anahtarı sayesinde tüm hesapların tarayıcında ve Android cihazında
+          çevrimdışı olarak şifrelenir.
+        </p>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <strong>%100 Yerel Şifreleme</strong>
+            <span>PBKDF2 (200.000 tur) + AES-256-GCM</span>
+          </div>
+          <div class="feature-item">
+            <strong>Parola Üretici</strong>
+            <span>Kırılması zor rastgele şifreler</span>
+          </div>
+          <div class="feature-item">
+            <strong>Şifreli Yedekleme</strong>
+            <span>Tek tıkla şifreli dosya dışa/içe aktar</span>
+          </div>
+          <div class="feature-item">
+            <strong>Play Store &amp; Web Hazır</strong>
+            <span>Reklam dostu hafif mimari</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="vault-auth-card">
+        <h2 id="authTitle">Yeni Şifre Kasası Oluştur</h2>
+        <p id="authSubtitle" class="muted">
+          Ana parolanı unutma; sunucu olmadığı için sıfırlanamaz.
+        </p>
+
+        <form id="authForm" class="stack-form">
+          <label class="field">
+            <span>Ana Parola</span>
+            <input id="masterPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="En az 6 karakter" />
+          </label>
+
+          <label id="confirmField" class="field">
+            <span>Ana Parola (Tekrar)</span>
+            <input id="masterPasswordConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="Parolayı tekrar gir" />
+          </label>
+
+          <div id="authError" class="alert-error hidden"></div>
+
+          <button id="authSubmitBtn" class="btn btn-primary btn-full" type="submit">
+            Kasayı Oluştur ve Aç
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <label class="btn btn-ghost btn-full file-btn">
+            Şifreli Yedek Yükle (.json)
+            <input id="restoreBackupInput" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <!-- Açık Kasa Ekranı -->
+    <main id="vaultSection" class="vault-layout hidden">
+      <section class="toolbar card">
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Hesap, kullanıcı adı veya site ara..." />
+          <select id="categoryFilter" aria-label="Kategori filtresi">
+            <option value="Tümü">Tüm Kategoriler</option>
+            <option value="Sosyal">Sosyal</option>
+            <option value="Banka">Banka</option>
+            <option value="İş">İş</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+        <div class="action-row">
+          <button id="openAddModalBtn" class="btn btn-primary" type="button">+ Yeni Şifre Ekle</button>
+          <button id="toggleGenBtn" class="btn btn-secondary" type="button">Parola Üretici</button>
+          <button id="exportBackupBtn" class="btn btn-ghost" type="button">Şifreli Yedek İndir</button>
+        </div>
+      </section>
+
+      <!-- Parola Üretici Paneli -->
+      <section id="generatorPanel" class="card hidden">
+        <div class="panel-header">
+          <h3>Güçlü Parola Üretici</h3>
+          <span id="strengthBadge" class="strength-badge">Güçlü</span>
+        </div>
+        <div class="generated-box">
+          <code id="generatedOutput">••••••••••••</code>
+          <div class="generated-actions">
+            <button id="copyGenBtn" class="btn btn-secondary" type="button">Kopyala</button>
+            <button id="regenBtn" class="btn btn-primary" type="button">Yenile</button>
+          </div>
+        </div>
+        <div class="gen-controls">
+          <label class="range-label">
+            <span>Uzunluk: <strong id="lenValue">16</strong></span>
+            <input id="genLength" type="range" min="8" max="32" value="16" />
+          </label>
+          <div class="checkbox-row">
+            <label><input id="optUpper" type="checkbox" checked /> Büyük Harf</label>
+            <label><input id="optLower" type="checkbox" checked /> Küçük Harf</label>
+            <label><input id="optDigits" type="checkbox" checked /> Rakam</label>
+            <label><input id="optSymbols" type="checkbox" checked /> Sembol</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kayıt Formu -->
+      <section id="entryFormPanel" class="card hidden">
+        <div class="panel-header">
+          <h3 id="entryFormTitle">Yeni Hesap Ekle</h3>
+          <button id="cancelEntryBtn" class="btn btn-ghost" type="button">Kapat</button>
+        </div>
+        <form id="entryForm" class="entry-grid">
+          <input id="entryId" type="hidden" />
+          <label class="field">
+            <span>Platform / Başlık</span>
+            <input id="entryTitle" type="text" required placeholder="Örn: Gmail, Instagram, Garanti" />
+          </label>
+          <label class="field">
+            <span>Kategori</span>
+            <select id="entryCategory">
+              <option value="Sosyal">Sosyal</option>
+              <option value="Banka">Banka</option>
+              <option value="İş">İş</option>
+              <option value="Diğer">Diğer</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Kullanıcı Adı / E-posta</span>
+            <input id="entryUsername" type="text" required placeholder="ornek@eposta.com" />
+          </label>
+          <label class="field">
+            <span>Şifre</span>
+            <div class="inline-input">
+              <input id="entryPassword" type="text" required placeholder="Şifre gir veya üret" />
+              <button id="fillGeneratedBtn" class="btn btn-secondary" type="button">Üret</button>
+            </div>
+          </label>
+          <label class="field full-span">
+            <span>Web Sitesi / Not (İsteğe bağlı)</span>
+            <input id="entryNote" type="text" placeholder="https://... veya ek not" />
+          </label>
+          <div class="full-span form-actions">
+            <button class="btn btn-primary" type="submit">Şifreleyip Kaydet</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Kayıt Listesi -->
+      <section id="entriesList" class="entries-grid"></section>
+      <div id="emptyState" class="card empty-state hidden">
+        <p>Henüz kayıtlı şifre yok. Yukarıdan ilk hesabını ekleyebilirsin.</p>
+      </div>
+    </main>
+
+    <!-- Reklam Alanı (AdSense / Android AdMob Banner Yerleşimi) -->
+    <aside class="ad-slot" aria-label="Reklam Alanı">
+      <div class="ad-slot-inner">
+        <span class="ad-badge">REKLAM ALANI</span>
+        <span class="ad-text">Google AdSense / Android AdMob Banner Yerleşimi (320×50 / Duyarlı)</span>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adnan Devs — Ücretsiz, sunucusuz ve güvenli web ve Android uygulamaları merkezi." />
+  <meta name="theme-color" content="#090d1a" />
+  <title>Adnan Devs — Uygulama Merkezi</title>
+  <link rel="icon" type="image/svg+xml" href="./apps/kasa/icon.svg" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">AD</span>
+        <div>
+          <strong class="brand-title">Adnan Devs</strong>
+          <span class="brand-sub">Ücretsiz Web &amp; Android Uygulamaları</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#uygulamalar">Uygulamalar</a>
+        <a href="#nasil-kurulur">Kurulum</a>
+        <a href="./privacy.html">Gizlilik Politikası</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-badge">0 TL Sunucusuz Mimari • Android • Web • Masaüstü</div>
+      <h1>Günlük işlerini kolaylaştıran hızlı ve güvenli araçlar tek merkezde.</h1>
+      <p>
+        <strong>Adnan Devs</strong> altındaki tüm uygulamalar tarayıcıda anında açılır,
+        Android ve masaüstüne uygulama olarak kurulabilir ve kişisel verilerini kendi cihazında tutar.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./apps/kasa/index.html">Sağlam Kasa'yı Aç</a>
+        <a class="btn btn-secondary" href="#uygulamalar">Tüm Uygulamaları Gör</a>
+      </div>
+    </section>
+
+    <!-- Üst Reklam Alanı (Google AdSense) -->
+    <aside class="ad-banner" aria-label="Üst Reklam Alanı">
+      <span class="ad-tag">REKLAM ALANI</span>
+      <span>Google AdSense Üst Banner Yerleşimi (728×90 / Duyarlı)</span>
+    </aside>
+
+    <section id="uygulamalar" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Uygulamalar</h2>
+          <p class="muted">Doğrudan tarayıcıdan kullan veya cihazına uygulama olarak kur.</p>
+        </div>
+        <div class="filter-bar">
+          <input id="appSearch" type="search" placeholder="Uygulama ara..." aria-label="Uygulama ara" />
+          <select id="platformFilter" aria-label="Durum filtresi">
+            <option value="all">Tümü</option>
+            <option value="live">Yayında</option>
+            <option value="soon">Yakında</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="appsGrid" class="apps-grid"></div>
+    </section>
+
+    <!-- Orta Reklam Alanı (Google AdSense) -->
+    <aside class="ad-banner" aria-label="Orta Reklam Alanı">
+      <span class="ad-tag">REKLAM ALANI</span>
+      <span>Google AdSense İçerik Arası Reklam Yerleşimi</span>
+    </aside>
+
+    <section id="nasil-kurulur" class="section info-grid">
+      <article class="info-card">
+        <h3>Web ve Masaüstünde Kullanım</h3>
+        <p>
+          Herhangi bir indirme gerekmeden doğrudan <strong>Web'de Aç</strong> butonuna tıkla.
+          Chrome veya Edge adres çubuğundaki <em>Yükle</em> simgesiyle masaüstüne uygulama gibi kurabilirsin.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Android Cihazlara Kurulum</h3>
+        <p>
+          Android Chrome'da uygulamayı açıp menüden <strong>Ana ekrana ekle / Uygulamayı yükle</strong>
+          seçeneğiyle çevrimdışı çalışan yerel uygulama gibi kullanabilirsin. Google Play Store ve APK
+          bağlantıları yayınlandıkça kartlara eklenecektir.
+        </p>
+      </article>
+      <article class="info-card">
+        <h3>Gizlilik ve Sıfır Sunucu</h3>
+        <p>
+          Hiçbir şifre veya kişisel not sunucuya gönderilmez. Şifreleme işlemleri tamamen cihazının
+          tarayıcısı veya Android cihazı içinde gerçekleşir.
+        </p>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <span>© <span id="yearNow"></span> Adnan Devs</span>
+      <div class="footer-links">
+        <a href="./apps/kasa/index.html">Sağlam Kasa</a>
+        <a href="./privacy.html">Gizlilik Politikası</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => {
+          if (new URL(reg.scope).pathname === '/') {
+            reg.unregister();
+          }
+        });
+      }).catch(() => {});
+    }
+  </script>
+  <script src="./app.js?v=2"></script>
+</body>
+</html>
