@@ -73,14 +73,14 @@
     },
     {
       id: 'gorsel-sikistirici',
-      name: 'Görsel Sıkıştırıcı',
+      name: 'Görsel Dönüştürücü ve Sıkıştırıcı',
       status: 'live',
       statusLabel: 'Yayında',
       shortLabel: 'GS',
       icon: './apps/gorsel/icon.svg',
       description:
-        'Fotoğrafları yeniden boyutlandır, kalitesini ayarla ve WebP/JPEG’e çevir. Toplu ZIP indirme; dosya cihazından çıkmaz.',
-      tags: ['WebP', 'Toplu ZIP', 'Boyutlandır'],
+        'PNG’yi JPEG’e, JPEG’i PNG’ye, hepsini WebP’ye çevir. Birden fazla fotoğrafı tek seferde dönüştür, boyutlandır, ZIP olarak indir.',
+      tags: ['PNG ⇄ JPEG', 'Toplu Dönüştürme', 'WebP'],
       webUrl: './apps/gorsel/index.html',
       playUrl: '',
       apkUrl: ''

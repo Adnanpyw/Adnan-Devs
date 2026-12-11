@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b1020" />
-  <meta name="description" content="Fotoğrafları cihazında küçült, yeniden boyutlandır ve WebP/JPEG'e çevir. Yükleme yok, tamamen yerel." />
-  <title>Görsel Sıkıştırıcı | Adnan Devs</title>
+  <meta name="description" content="PNG'yi JPEG'e, JPEG'i PNG'ye, WebP'ye çevir; toplu fotoğraf dönüştür, küçült, boyutlandır. Yükleme yok, tamamen cihazında." />
+  <title>Görsel Dönüştürücü &amp; Sıkıştırıcı | Adnan Devs</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="stylesheet" href="../qr/styles.css" />
 </head>
@@ -13,10 +13,10 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <img src="icon.svg" alt="Görsel Sıkıştırıcı simgesi" class="brand-icon" />
+        <img src="icon.svg" alt="Görsel Dönüştürücü simgesi" class="brand-icon" />
         <div>
-          <span class="brand-name">Görsel Sıkıştırıcı</span>
-          <span class="brand-tag">Küçült · Boyutlandır · WebP'e çevir</span>
+          <span class="brand-name">Görsel Dönüştürücü &amp; Sıkıştırıcı</span>
+          <span class="brand-tag">PNG ⇄ JPEG ⇄ WebP · Toplu dönüştürme</span>
         </div>
       </div>
       <div class="topbar-actions"><a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a></div>
@@ -25,35 +25,44 @@
     <section class="card">
       <div id="dropZone" class="drop-zone">
         <strong>Görselleri buraya bırak</strong>
-        <span class="muted tiny">veya tıklayıp seç · PNG, JPG, WebP · birden fazla dosya</span>
+        <span class="muted tiny">veya tıklayıp seç · PNG, JPG, JPEG, WebP, GIF, BMP, AVIF, SVG · birden fazla dosya</span>
         <input id="fileInput" type="file" accept="image/*" multiple hidden />
       </div>
+
       <div class="entry-grid">
+        <label class="field">
+          <span>Hedef biçim</span>
+          <select id="format">
+            <option value="image/jpeg">JPEG (.jpg) — en uyumlu</option>
+            <option value="image/png">PNG (.png) — saydamlık korunur</option>
+            <option value="image/webp" selected>WebP (.webp) — en küçük</option>
+            <option value="keep">Kaynak biçimi korunsun</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Kalite: <strong id="qualityLabel">80</strong>%</span>
+          <input id="quality" type="range" min="40" max="100" step="5" value="80" />
+        </label>
         <label class="field">
           <span>En uzun kenar (px)</span>
           <select id="maxSide">
-            <option value="0">Orijinal boyut</option>
+            <option value="0" selected>Orijinal boyut</option>
+            <option value="2560">2560</option>
             <option value="1920">1920</option>
-            <option value="1280" selected>1280</option>
+            <option value="1280">1280</option>
             <option value="800">800</option>
             <option value="400">400</option>
           </select>
         </label>
-        <label class="field">
-          <span>Kalite: <strong id="qualityLabel">80</strong></span>
-          <input id="quality" type="range" min="40" max="95" step="5" value="80" />
-        </label>
-        <label class="field">
-          <span>Biçim</span>
-          <select id="format">
-            <option value="image/webp" selected>WebP (en küçük)</option>
-            <option value="image/jpeg">JPEG</option>
-            <option value="image/png">PNG (kayıpsız)</option>
-          </select>
-        </label>
       </div>
+
+      <div class="opt-grid">
+        <label class="check"><input id="transparentWhite" type="checkbox" checked /> Saydam alanlar beyaz olsun (JPEG için)</label>
+        <label class="check"><input id="stripExif" type="checkbox" checked /> EXIF/GPS bilgisini at (gizlilik)</label>
+      </div>
+
       <div class="action-row">
-        <button id="processBtn" class="btn btn-primary" type="button">Sıkıştır</button>
+        <button id="processBtn" class="btn btn-primary" type="button">Dönüştür</button>
         <button id="downloadAllBtn" class="btn btn-secondary" type="button" disabled>Hepsini İndir (ZIP)</button>
         <button id="clearBtn" class="btn btn-ghost" type="button">Temizle</button>
       </div>
@@ -63,6 +72,27 @@
     <section id="listCard" class="card hidden">
       <div class="panel-header"><h3>Sonuçlar</h3><span id="totalSaved" class="muted tiny"></span></div>
       <div id="results" class="result-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="panel-header"><h3>Hızlı dönüşümler</h3><span class="muted tiny">Tek tıkla hedef biçimi seç</span></div>
+      <div class="btn-grid">
+        <button class="btn btn-secondary preset" data-to="image/jpeg" type="button">PNG → JPEG</button>
+        <button class="btn btn-secondary preset" data-to="image/png" type="button">JPEG → PNG</button>
+        <button class="btn btn-secondary preset" data-to="image/webp" type="button">WebP'ye çevir</button>
+        <button class="btn btn-secondary preset" data-to="image/png" data-side="0" type="button">PNG (saydamlık korunur)</button>
+      </div>
+      <div id="presetNote" class="status-line"></div>
+    </section>
+
+    <section class="card">
+      <div class="panel-header"><h3>Bilgi</h3></div>
+      <ul class="tips">
+        <li><strong>PNG → JPEG:</strong> fotoğraflarda dosya boyutu çok düşer; ama saydamlık kaybolur.</li>
+        <li><strong>JPEG → PNG:</strong> boyut büyür; kayıpsız düzenleme veya saydamlık gerekiyorsa kullan.</li>
+        <li><strong>WebP:</strong> aynı kalitede en küçük dosya; tüm modern tarayıcılar destekler.</li>
+        <li>Dönüşüm cihazında yapılır; hiçbir fotoğraf internete yüklenmez.</li>
+      </ul>
     </section>
   </div>
   <div id="toast" class="toast hidden"></div>
