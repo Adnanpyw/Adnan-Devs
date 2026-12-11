@@ -5,6 +5,7 @@
   const RATES_KEY = 'birim_fx_rates_v1';
   const LIVE_KEY = 'birim_fx_live_v1';
   const HISTORY_KEY = 'birim_fx_history_v1';
+  const APP_VERSION = '2026-12-11-canli-kur-2';
   const REFRESH_MS = 10000;
   const HISTORY_MAX_AGE = 24 * 60 * 60 * 1000;
   // 24 saatten yeni kayıt yoksa değişim, o günkü Frankfurter kuruyla hesaplanır.
@@ -107,7 +108,9 @@
     }
   };
 
-  const DEFAULT_RATES = { TRY: 1, USD: 42.5, EUR: 49.8, GBP: 57.4, CHF: 52.9, JPY: 0.28, AED: 11.6, SAR: 11.3 };
+  // Yedek (çevrimdışı) kurlar: 11 Aralık 2026, open.er-api.com. Canlı veri gelince
+  // bunların yerine gerçek kurlar kullanılır; bayat sabit değer gösterme.
+  const DEFAULT_RATES = { TRY: 1, USD: 51.17, EUR: 55.25, GBP: 66.26, CHF: 59.29, JPY: 0.317, AED: 13.94, SAR: 13.65 };
   const CURRENCY_NAMES = { TRY: 'Türk Lirası', USD: 'ABD Doları', EUR: 'Euro', GBP: 'İngiliz Sterlini', CHF: 'İsviçre Frangı', JPY: 'Japon Yeni', AED: 'BAE Dirhemi', SAR: 'Suudi Riyali' };
 
   let activeCat = 'uzunluk';
@@ -381,7 +384,11 @@
       $('unitPanel').classList.toggle('hidden', isFx || isFuel);
       $('fxPanel').classList.toggle('hidden', !isFx);
       $('fuelPanel').classList.toggle('hidden', !isFuel);
-      if (isFx) renderFx();
+      if (isFx) {
+        renderFx();
+        // Sekme ilk kez açıldığında elde canlı veri yoksa hemen çek
+        if (!liveState) fetchLiveRates();
+      }
       if (!isFx && !isFuel) {
         fillUnitSelects(activeCat);
         updateConversion();
@@ -471,7 +478,7 @@
     const badge = $('fxBadge');
     if (!badge) return;
     if (!liveState) {
-      badge.textContent = 'Kur verisi: referans (canlı bağlantı yok)';
+      badge.textContent = 'Yedek kurlar — canlı veri yükleniyor…';
       badge.className = 'muted tiny';
       return;
     }
@@ -524,6 +531,10 @@
 
     fxInFlight = false;
     renderFxBadge();
+    const note = $('fxNote');
+    if (note && !liveState) {
+      note.textContent = 'Canlı kura ulaşılamadı; yedek kurlar gösteriliyor. İnternet bağlantısını kontrol et.';
+    }
     return false;
   }
 
@@ -548,7 +559,10 @@
     const tryAmount = amount * rates[from];
     const result = tryAmount / rates[to];
     $('fxResult').textContent = `${fmt(result, 2)} ${to}`;
-    $('fxNote').textContent = `1 ${from} = ${fmt(rates[from] / rates[to], 4)} ${to}`;
+    const stamp = liveState
+      ? ` · canlı kur ${new Date(liveState.updatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+      : ' · yedek kur (canlı veri bekleniyor)';
+    $('fxNote').textContent = `1 ${from} = ${fmt(rates[from] / rates[to], 4)} ${to}${stamp}`;
   }
 
   $('fxAmount').addEventListener('input', updateFx);
@@ -640,4 +654,5 @@
   renderFxBadge();
   updateFx();
   startLiveLoop();
+  window.__BIRIM_SURUM__ = APP_VERSION;
 })();

@@ -31,6 +31,9 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Uygulama klasörleri kendi başına çalışır: ana site SW'si onları önbelleğe almasın,
+  // yoksa güncellemeler kullanıcıya eski sürümle ulaşır.
+  if (url.pathname.includes('/apps/')) return;
 
   event.respondWith(
     fetch(req)
