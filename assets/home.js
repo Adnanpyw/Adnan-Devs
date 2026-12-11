@@ -325,6 +325,10 @@
       renderAuth();
       closeModal(m);
       toast(T(authMode === "signup" ? "auth.ok.signup" : "auth.ok.login"), "ok");
+      if (pendingInstall && authMode === "login") {
+        pendingInstall = false;
+        setTimeout(function () { var ib2 = $("#installSiteBtn"); if (ib2) ib2.click(); }, 420);
+      }
       if (authMode === "signup" && pendingContact) {
         pendingContact = false;
         setTimeout(function () { openContact(); }, 320);
@@ -342,8 +346,10 @@
     });
   }
 
+
   /* ---------------- iletişim ---------------- */
   var pendingContact = false;
+  var pendingInstall = false;
 
   function openContact(view) {
     var m = els.contactModal;
@@ -491,7 +497,16 @@
       showManualHelp();
     }
 
-    btn.addEventListener("click", tryInstall);
+    btn.addEventListener("click", function () {
+      // Siteyi uygulama olarak indirmek için hesap gerekir
+      if (!state.user) {
+        pendingInstall = true;
+        openAuth("signup");
+        toast(T("install.gate"), "info", 6000);
+        return;
+      }
+      tryInstall();
+    });
     window.addEventListener("appinstalled", function () {
       btn.hidden = true;
       toast("Uygulama kuruldu. Masaüstündeki 'Adnan Devs' simgesinden tüm araçlar açılır.", "ok", 7000);
