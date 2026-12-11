@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0b1020" />
   <meta name="description" content="Güçlü parola ve hatırlanabilir cümle-parola üret. Kriptografik rastgelelik, tamamen cihazında." />
   <title>Güçlü Parola Üretici | Adnan Devs</title>
+  <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="stylesheet" href="../qr/styles.css" />
 </head>
@@ -19,7 +20,10 @@
           <span class="brand-tag">Rastgele · Cümle-parola · Kopyala</span>
         </div>
       </div>
-      <div class="topbar-actions"><a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a></div>
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="installAppBtn" type="button" hidden>Uygulamayı İndir</button>
+        <a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a>
+      </div>
     </header>
 
     <section class="card">
@@ -67,5 +71,44 @@
   </div>
   <div id="toast" class="toast hidden"></div>
   <script src="app.js"></script>
+
+  <script>
+    // Uygulamayı cihaza kur (çevrimdışı çalışır)
+    (function () {
+      var btn = document.getElementById('installAppBtn');
+      if (!btn) return;
+      var prompt = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        prompt = e;
+        btn.hidden = false;
+      });
+      btn.addEventListener('click', async function () {
+        if (!prompt) {
+          alert('Tarayıcı menüsünden "Uygulamayı yükle" / "Ana ekrana ekle" seçeneğini kullanabilirsin.');
+          return;
+        }
+        prompt.prompt();
+        var res = await prompt.userChoice;
+        if (res.outcome === 'accepted') btn.hidden = true;
+        prompt = null;
+      });
+      window.addEventListener('appinstalled', function () { btn.hidden = true; });
+      // Ana sayfadaki "İndir / Kur" düğmesinden gelindiyse ya da tarayıcı
+      // kurulum istemini vermiyorsa düğmeyi görünür tut ve yol göster.
+      var wantInstall = location.search.indexOf('kur=1') !== -1;
+      if (wantInstall) {
+        btn.hidden = false;
+        btn.textContent = 'Tarayıcı menüsünden yükle';
+        btn.addEventListener('click', function () {
+          alert('Bu uygulamayı kurmak için:\n\n• Chrome/Edge (masaüstü): adres çubuğunun sağındaki ⊕ / ekran simgesine bas\n• Android Chrome: ⋮ menü → "Uygulamayı yükle"\n• iPhone Safari: Paylaş → "Ana Ekrana Ekle"\n\nKurulduktan sonra internet olmadan da açılır.');
+        });
+      }
+      if (window.matchMedia('(display-mode: standalone)').matches) btn.hidden = true;
+      if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    })();
+  </script>
 </body>
 </html>

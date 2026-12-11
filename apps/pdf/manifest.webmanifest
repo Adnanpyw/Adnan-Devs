@@ -1,15 +1,30 @@
 {
-  "name": "PDF Araçları — Birleştir, Ayır, Döndür",
-  "short_name": "PDF Araçları",
-  "description": "PDF birleştirme, sayfa ayırma, döndürme ve filigran araçları. Dosyalar cihazda kalır.",
+  "name": "PDF Araçları",
+  "short_name": "PDF",
+  "description": "PDF birleştir, ayır, döndür ve filigran ekle. Dosyalar cihazından çıkmaz.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
   "lang": "tr",
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }

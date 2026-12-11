@@ -6,8 +6,9 @@
   <meta name="description" content="Adnan Devs — Tarayıcıda çalışan güvenli PDF, şifre kasası ve dönüştürücü araçları. Veriler cihazında kalır." />
   <meta name="theme-color" content="#090d1a" />
   <title>Adnan Devs — Uygulama Merkezi</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <div class="page-wrap">
@@ -36,17 +37,15 @@
         Dosyaların ve şifrelerin cihazından çıkmaz, hesap açman gerekmez.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./apps/kasa/index.html">Sağlam Kasa'yı Aç</a>
-        <a class="btn btn-secondary" href="#uygulamalar">9 uygulamayı gör</a>
-        <a class="btn btn-secondary" href="./apps/pdf/index.html">PDF Aracını Aç</a>
+        <a class="btn btn-primary" href="#uygulamalar">9 uygulamayı gör</a>
+        <button class="btn btn-secondary" id="installSiteBtn" type="button" hidden>Siteyi uygulama olarak kur</button>
+        <a class="btn btn-ghost" href="./apps/kasa/index.html">Sağlam Kasa</a>
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </section>
 
     <!-- Üst reklam yuvası: AdSense kodu eklenince otomatik dolar -->
-    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="ust">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </aside>
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="ust"></aside>
 
     <section id="uygulamalar" class="section">
       <div class="section-head">
@@ -68,9 +67,7 @@
     </section>
 
     <!-- Orta reklam yuvası -->
-    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="orta">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </aside>
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="orta"></aside>
 
     <section id="sss" class="section">
       <div class="section-head">
@@ -83,6 +80,10 @@
         <details class="faq-item">
           <summary>Dosyalarım bir sunucuya yükleniyor mu?</summary>
           <p>Hayır. PDF işlemleri, şifreleme ve hesaplamalar tarayıcının içinde yapılır. Dosya yükleme diye bir adım yok.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Uygulamaları cihazıma nasıl kurarım?</summary>
+          <p>Uygulama sayfasında <strong>Uygulamayı İndir</strong> düğmesine bas. Tarayıcı kurulum istemini göstermezse adres çubuğundaki ⊕ simgesini ya da menüdeki "Uygulamayı yükle" seçeneğini kullan. Kurulum ücretsizdir ve çevrimdışı çalışır.</p>
         </details>
         <details class="faq-item">
           <summary>Uygulamaları telefona kurabilir miyim?</summary>
@@ -100,16 +101,15 @@
     </section>
 
     <!-- Alt reklam yuvası -->
-    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="alt">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </aside>
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="alt"></aside>
 
     <section id="nasil-kurulur" class="section info-grid">
       <article class="info-card">
         <h3>Web ve Masaüstünde Kullanım</h3>
         <p>
-          Herhangi bir indirme gerekmeden doğrudan <strong>Web'de Aç</strong> butonuna tıkla.
-          Chrome veya Edge adres çubuğundaki <em>Yükle</em> simgesiyle masaüstüne uygulama gibi kurabilirsin.
+          Uygulama sayfasındaki <strong>Uygulamayı İndir</strong> düğmesine bas. Chrome veya Edge
+          adres çubuğunun sağındaki <em>⊕ / ekran</em> simgesiyle de kurabilirsin. Kurulduktan
+          sonra uygulama kendi penceresinde açılır ve internetsiz çalışır.
         </p>
       </article>
       <article class="info-card">
@@ -130,36 +130,46 @@
     </section>
 
     <footer class="site-footer">
-      <span>© <span id="yearNow"></span> Adnan Devs</span>
-      <div class="footer-links">
-        <a href="./apps/kasa/index.html">Sağlam Kasa</a>
-        <a href="./apps/pdf/index.html">PDF Araçları</a>
-        <a href="./apps/birim/index.html">Dönüştürücü</a>
-        <a href="./privacy.html">Gizlilik</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-mark">AD</span>
+          <div>
+            <strong>Adnan Devs</strong>
+            <p class="muted">Cihazında çalışan, ücretsiz günlük araçlar.</p>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Uygulamalar">
+          <span class="footer-title">Uygulamalar</span>
+          <a href="./apps/kasa/index.html">Sağlam Kasa</a>
+          <a href="./apps/pdf/index.html">PDF Araçları</a>
+          <a href="./apps/birim/index.html">Birim &amp; Kur</a>
+          <a href="./apps/qr/index.html">QR Kod Stüdyosu</a>
+          <a href="./apps/parola/index.html">Parola Üretici</a>
+        </nav>
+        <nav class="footer-col" aria-label="Diğer araçlar">
+          <span class="footer-title">Diğer araçlar</span>
+          <a href="./apps/gorsel/index.html">Görsel Dönüştürücü</a>
+          <a href="./apps/metin/index.html">Metin Araçları</a>
+          <a href="./apps/renk/index.html">Renk &amp; Kontrast</a>
+          <a href="./apps/zaman/index.html">Gün &amp; Zaman</a>
+        </nav>
+        <nav class="footer-col" aria-label="Site">
+          <span class="footer-title">Site</span>
+          <a href="#nasil-kurulur">Kurulum</a>
+          <a href="#sss">S.S.S.</a>
+          <a href="./privacy.html">Gizlilik</a>
+          <a href="mailto:adnan@adnanpyw.dev">İletişim</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="yearNow"></span> Adnan Devs — Tüm hakları saklıdır.</span>
+        <span class="muted tiny">Reklamlarla desteklenir · Ücretsiz</span>
       </div>
     </footer>
   </div>
 
-  <script src="./app.js?v=4"></script>
-  <script>
-    // Google AdSense: ca-pub-XXXXXXXXXXXXXXXX yerine kendi yayıncı kimliğini yazınca
-    // reklamlar otomatik yüklenir. Kimlik girilmeden hiçbir istek atılmaz.
-    (function () {
-      var slots = Array.prototype.slice.call(document.querySelectorAll('.ad-slot ins.adsbygoogle'));
-      var ready = slots.filter(function (el) { return el.dataset.adClient && el.dataset.adClient.indexOf('XXXX') === -1; });
-      if (!ready.length) {
-        // Kimlik yok: yuvaları gizle
-        document.querySelectorAll('.ad-slot').forEach(function (b) { b.style.display = 'none'; });
-        return;
-      }
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ready[0].dataset.adClient;
-      s.crossOrigin = 'anonymous';
-      document.head.appendChild(s);
-      ready.forEach(function (el) { (window.adsbygoogle = window.adsbygoogle || []).push({}); });
-    })();
-  </script>
+  <script src="./app.js?v=5"></script>
+  <script src="./ads.js?v=1"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

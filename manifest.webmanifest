@@ -1,0 +1,17 @@
+{
+  "name": "Adnan Devs — Günlük Araçlar",
+  "short_name": "Adnan Devs",
+  "description": "Cihazında çalışan 9 ücretsiz araç: PDF, şifre kasası, dönüştürücü, QR, görsel, metin, renk ve zaman.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d1a",
+  "theme_color": "#090d1a",
+  "lang": "tr",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

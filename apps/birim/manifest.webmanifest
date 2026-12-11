@@ -1,15 +1,30 @@
 {
-  "name": "Akıllı Birim & Kur Dönüştürücü",
+  "name": "Akıllı Birim ve Kur Dönüştürücü",
   "short_name": "Dönüştürücü",
-  "description": "Uzunluk, ağırlık, sıcaklık, alan, hacim, hız, veri, döviz ve yakıt maliyeti hesapları.",
+  "description": "Birim, sıcaklık, veri ve canlı döviz kuru dönüşümü; yakıt maliyeti hesabı.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
   "lang": "tr",
-  "categories": ["productivity", "utilities"],
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
   ]
 }

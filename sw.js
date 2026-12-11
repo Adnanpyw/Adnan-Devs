@@ -1,45 +1,36 @@
-// Adnan Devs ana sitesi service worker: sayfaları ağ-öncelikli önbelleğe alır,
-// böylece site çevrimdışıyken de açılır ve güncellemeler anında gelir.
-const CACHE_NAME = 'adnan-devs-v3';
+/*! Adnan Devs · site çevrimdışı önbelleği · dağıtım dosyası */
+'use strict';
+const CACHE = 'adnan-devs-v4';
 const SHELL = [
-  './',
-  './index.html',
-  './styles.css',
-  './app.js',
-  './privacy.html',
-  './apps/kasa/icon.svg'
+  './', './index.html', './styles.css', './app.js', './ads.js',
+  './privacy.html', './manifest.webmanifest', './favicon.svg'
 ];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(SHELL.map((u) => cache.add(u))))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(SHELL.map((u) => c.add(u)))).then(() => self.skipWaiting()));
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', (event) => {
-  const req = event.request;
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  // Uygulama klasörleri kendi başına çalışır: ana site SW'si onları önbelleğe almasın,
-  // yoksa güncellemeler kullanıcıya eski sürümle ulaşır.
-  if (url.pathname.includes('/apps/')) return;
+  // Uygulama klasörlerinin kendi service worker'ı var; burada karışma
+  if (url.pathname.indexOf('/apps/') !== -1) return;
 
-  event.respondWith(
+  e.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))

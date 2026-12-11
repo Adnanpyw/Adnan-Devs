@@ -1,29 +1,4 @@
-(() => {
-  'use strict';
-  const $ = (id) => document.getElementById(id);
-  let kind = 'text';
-  let lastPayload = '';
-
-  // Türkçe karakterler için UTF-8 bayt dönüştürücü
-  if (typeof qrcode === 'function' && qrcode.stringToBytesFuncs) {
-    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'] || function (s) {
-      const out = [];
-      const enc = new TextEncoder().encode(s);
-      for (let i = 0; i < enc.length; i++) out.push(enc[i]);
-      return out;
-    };
-  }
-
-  function toast(msg) {
-    const t = $('toast');
-    t.textContent = msg;
-    t.classList.remove('hidden');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(() => t.classList.add('hidden'), 2200);
-  }
-
-  function esc(s) {
-    return String(s).replace(/([\\;,":])/g, '\\$1');
+(()=>{'use strict';const $=(id)=>document.getElementById(id);let kind='text';let lastPayload='';if(typeof qrcode==='function'&&qrcode.stringToBytesFuncs){qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8']||function(s){const out=[];const enc=new TextEncoder().encode(s);for(let i=0;i<enc.length;i++)out.push(enc[i]);return out;};}function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.add('hidden'),2200);}function esc(s){return String(s).replace(/([\\;,":])/g, '\\$1');
   }
 
   function buildPayload() {
