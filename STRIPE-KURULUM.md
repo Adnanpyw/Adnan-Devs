@@ -1,3 +1,24 @@
+# Stripe ile bağış — kurulum durumu
+
+> **DURUM: TEST MODUNDA.** Siteye Stripe Buy Button gömüldü
+> (`buy_btn_1UlWOo8U1X1OaWt1rbSSlxcN`, `pk_test_...`). Şu an gerçek kartla para
+> **gelmez**; Stripe düğmede "Sandbox" yazar. Gerçek bağış almak için en alttaki
+> "Canlıya geçiş" bölümünü uygula.
+
+## Canlıya geçiş (gerçek para) — en kısa yol
+
+1. Stripe Dashboard'da sağ üstteki **Test mode** anahtarını **kapat**.
+2. **Payment Links → + New → "Customers choose what to pay"** ile canlı modda bağlantı oluştur
+   (TRY, minimum 10).
+3. Aynı sayfada **Buy button** seçeneğiyle gömme kodunu al.
+4. Bana iki değeri gönder: `buy-button-id` (`buy_btn_...`) ve `publishable-key` (`pk_live_...`).
+   Ben `index.html` içindeki iki değeri değiştirip yüklerim.
+
+> Canlı anahtar çalışsın diye Stripe hesabı **aktive** olmalı
+> (Dashboard → *Activate account*: kimlik + IBAN).
+
+---
+
 # Stripe ile bağış — 3 dakikalık kurulum (para doğrudan sana)
 
 Site hiçbir ödeme almaz. Stripe hesabın parayı toplar, **senin banka hesabına** yatırır.
@@ -52,3 +73,19 @@ Stripe, ödeme yapan kişiye otomatik makbuz e-postası gönderir
 - "Bu hesap ödeme kabul edemiyor" diyorsa Stripe'ta işletme bilgileri eksiktir
   (Dashboard → **Activate account**).
 - Stripe Türkiye'de kişi olarak kullanılabilir; düzenli gelir olursa vergi için mali müşavir.
+
+---
+
+## Canlıya geçiş (gerçek para)
+
+1. Stripe Dashboard'da sağ üstteki **Test mode** anahtarını **kapat**.
+2. **Payment Links → + New → Customers choose what to pay** ile **canlı** modda
+   yeni bir bağlantı oluştur (para birimi TRY, minimum 10).
+3. Canlı modda **Buy Button** oluştur (Payment Links → oluşturduğun link → ⋯ → *Buy button* / *Copy code*).
+4. Çıkan iki değeri bana gönder:
+   - `buy-button-id` (`buy_btn_...`)
+   - `publishable-key` (`pk_live_...`)
+   Ben `index.html` içindeki iki değeri değiştirip yüklerim.
+
+> Not: Canlı anahtarla birlikte Stripe **hesabını aktive** etmiş olmalı
+> (Dashboard → *Activate account*: kimlik + IBAN). Aktive değilse ödeme sayfası açılmaz.
