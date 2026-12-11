@@ -473,23 +473,34 @@
         ? "Safari'de alttaki Paylaş düğmesine bas, \"Ana Ekrana Ekle\" seç. Uygulama simgesi telefonuna eklenir ve tüm araçlar çevrimdışı açılır."
         : android
           ? "Chrome menüsünden (⋮) \"Uygulamayı yükle\" ya da \"Ana ekrana ekle\" seç. Tüm araçlar uygulama gibi açılır."
-          : "Adres çubuğunun sağındaki kurulum simgesine bas ya da tarayıcı menüsünden \"Yükle / Install\" seç. Uygulama masaüstüne simge olarak eklenir.";
+          : "Bu tarayıcı kurulum penceresini açmıyor. Chrome ya da Edge'de adres çubuğunun sağındaki kur simgesine bas; uygulama masaüstüne simge olarak eklenir.";
       toast(msg, "info", 9000);
     }
 
-    btn.addEventListener("click", function () {
+    function tryInstall() {
       if (prompt) {
-        prompt.prompt();
-        prompt.userChoice.then(function (r) {
-          if (r.outcome === "accepted") btn.hidden = true;
-          prompt = null;
-        });
+        try {
+          prompt.prompt();
+          prompt.userChoice.then(function (r) {
+            if (r && r.outcome === "accepted") btn.hidden = true;
+            prompt = null;
+          }).catch(function () { prompt = null; });
+        } catch (e) { prompt = null; showManualHelp(); }
         return;
       }
       showManualHelp();
+    }
+
+    btn.addEventListener("click", tryInstall);
+    window.addEventListener("appinstalled", function () {
+      btn.hidden = true;
+      toast("Uygulama kuruldu. Masaüstündeki 'Adnan Devs' simgesinden tüm araçlar açılır.", "ok", 7000);
     });
-    window.addEventListener("appinstalled", function () { btn.hidden = true; });
-    if (window.matchMedia("(display-mode: standalone)").matches) btn.hidden = true;
+
+    // ?kur=1 ile gelindiyse: istem varsa doğrudan kurulum penceresini aç
+    if (location.search.indexOf("kur=1") !== -1) {
+      setTimeout(function () { if (prompt) tryInstall(); }, 600);
+    }
   }
 
   /* ---------------- başlat ---------------- */

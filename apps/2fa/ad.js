@@ -166,37 +166,62 @@
   };
 
   /* ---------- kurulum düğmesi (tüm araçlarda) ---------- */
-  AD.initInstall = function () {
+  /* Uygulama, ANA SİTEYİ kurar: tek simge, 32 araç birden.
+     Araç sayfasından basılırsa ana siteye yönlendirir. */
+  AD.initInstall = function (opts) {
+    var o = opts || {};
     var btn = AD.$("installAppBtn");
-    if (!btn) return;
     var prompt = null;
+    var installed = false;
+
+    try { installed = window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      navigator.standalone === true; } catch (e) { installed = false; }
+
+    var root = o.root || "../../";
+    var inSubApp = !!o.subApp;
+
+    function hide() { if (btn) btn.hidden = true; }
+    function show() { if (btn) btn.hidden = false; }
+
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       prompt = e;
-      btn.hidden = false;
+      show();
     });
-    btn.addEventListener("click", function () {
-      if (!prompt) {
-        try { alert(
-          "Bu uygulamayı kurmak için:\n\n" +
-          "• Chrome/Edge (masaüstü): adres çubuğunun sağındaki ⊕ simgesine bas\n" +
-          "• Android Chrome: ⋮ menü → \"Uygulamayı yükle\"\n" +
-          "• iPhone Safari: Paylaş → \"Ana Ekrana Ekle\"\n\n" +
-          "Kurulduktan sonra internet olmadan da açılır."
-        ); } catch (err) { /* tarayıcı alert'i engelledi */ }
+
+    window.addEventListener("appinstalled", function () {
+      installed = true;
+      hide();
+      AD.toast("Uygulama kuruldu. Masaüstünde 'Adnan Devs' simgesiyle açılır.", "ok");
+    });
+
+    if (installed) hide(); else show();
+
+    if (btn) btn.addEventListener("click", function () {
+      // araç sayfasındayız: kurulumu ana site üzerinden yap
+      if (inSubApp && !prompt) {
+        location.href = root + "index.html?kur=1";
         return;
       }
-      try {
-        prompt.prompt();
-        prompt.userChoice.then(function (res) {
-          if (res.outcome === "accepted") btn.hidden = true;
-          prompt = null;
-        }).catch(function () { prompt = null; });
-      } catch (err) { prompt = null; }
+      if (prompt) {
+        try {
+          prompt.prompt();
+          prompt.userChoice.then(function (res) {
+            if (res && res.outcome === "accepted") { installed = true; hide(); }
+            prompt = null;
+          }).catch(function () { prompt = null; });
+        } catch (e) { prompt = null; }
+        return;
+      }
+      AD.toast("Kurulum penceresi bu tarayıcıda açılmıyor. Ana sayfaya gidip adres çubuğundaki kur simgesine bas.", "bad");
+      setTimeout(function () { location.href = root + "index.html?kur=1"; }, 900);
     });
-    window.addEventListener("appinstalled", function () { btn.hidden = true; });
-    if (location.search.indexOf("kur=1") !== -1) btn.hidden = false;
-    if (window.matchMedia("(display-mode: standalone)").matches) btn.hidden = true;
+
+    // araç sayfalarında ?kur=1 ile gelindiyse kurulumu burada dene
+    if (location.search.indexOf("kur=1") !== -1) show();
+
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
       navigator.serviceWorker.register("./sw.js").catch(function () {});
     }
