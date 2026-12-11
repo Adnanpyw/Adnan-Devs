@@ -451,22 +451,37 @@
     var btn = $("#installSiteBtn");
     if (!btn) return;
     var prompt = null;
+
+    // Kurulum düğmesi her zaman görünür: tarayıcı istemi vermese de yol gösterir
+    btn.hidden = false;
+
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       prompt = e;
       btn.hidden = false;
     });
+
+    function showManualHelp() {
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      var android = /Android/i.test(navigator.userAgent);
+      var msg = ios
+        ? "Safari'de alttaki Paylaş düğmesine bas, \"Ana Ekrana Ekle\" seç. Uygulama simgesi telefonuna eklenir ve tüm araçlar çevrimdışı açılır."
+        : android
+          ? "Chrome menüsünden (⋮) \"Uygulamayı yükle\" ya da \"Ana ekrana ekle\" seç. Tüm araçlar uygulama gibi açılır."
+          : "Adres çubuğunun sağındaki kurulum simgesine bas ya da tarayıcı menüsünden \"Yükle / Install\" seç. Uygulama masaüstüne simge olarak eklenir.";
+      toast(msg, "info", 9000);
+    }
+
     btn.addEventListener("click", function () {
-      if (!prompt) {
-        var ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        toast(T(ios ? "toast.install.ios" : "toast.install.manual"), "info", 5200);
+      if (prompt) {
+        prompt.prompt();
+        prompt.userChoice.then(function (r) {
+          if (r.outcome === "accepted") btn.hidden = true;
+          prompt = null;
+        });
         return;
       }
-      prompt.prompt();
-      prompt.userChoice.then(function (r) {
-        if (r.outcome === "accepted") btn.hidden = true;
-        prompt = null;
-      });
+      showManualHelp();
     });
     window.addEventListener("appinstalled", function () { btn.hidden = true; });
     if (window.matchMedia("(display-mode: standalone)").matches) btn.hidden = true;

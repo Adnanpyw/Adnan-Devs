@@ -1,6 +1,6 @@
 /*! Adnan Devs · çevrimdışı önbellek · vade */
 'use strict';
-const C = 'adnan-vade-v1';
+const C = 'adnan-vade-v2';
 const F = ['./', './index.html', './ad.js', './app.js', '../qr/styles.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.allSettled(F.map((u) => c.add(u)))).then(() => self.skipWaiting()));
@@ -10,6 +10,11 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const req = e.request;
+  // gezinme isteği: uygulama modunda sayfa her zaman açılsın
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).catch(() => caches.match(req).then((h) => h || caches.match('./index.html'))));
+    return;
+  }
   if (req.method !== 'GET') return;
   if (new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(fetch(req).then((r) => {

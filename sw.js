@@ -1,6 +1,6 @@
 'use strict';
 /* Adnan Devs — site service worker (ağ öncelikli, çevrimdışı yedek) */
-const CACHE = 'adnan-devs-v19';
+const CACHE = 'adnan-devs-v20';
 const SHELL = [
   './', './index.html', './assets/design.css', './assets/i18n.js', './assets/theme.js',
   './assets/auth.js', './assets/apps.js', './assets/home.js', './ads.js',
@@ -24,8 +24,25 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+/* uygulama olarak kurulunca tüm araçlar açılsın: gezinme isteklerinde
+   ağ önce, çevrimdışıyken önbellek, en son kabuk sayfası */
 self.addEventListener('fetch', (e) => {
   const req = e.request;
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
