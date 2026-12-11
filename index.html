@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <div class="page-wrap">
@@ -68,6 +68,24 @@
       </div>
 
       <div id="appsGrid" class="apps-grid"></div>
+
+      <!-- Uygulama özeti: arama motorları ve AdSense için statik metin -->
+      <div class="app-summary">
+        <h3>Dokuz araç, tek yerde</h3>
+        <p>Hepsi tarayıcında çalışır; dosyaların ve şifrelerin cihazından çıkmaz. Her uygulama ayrıca
+        cihazına kurulabilir ve internetsiz çalışır.</p>
+        <ul class="noscript-list">
+          <li><a href="./apps/kasa/index.html">Sağlam Kasa</a> — AES-256-GCM şifreli şifre yöneticisi, parola üretici ve şifreli yedekleme.</li>
+          <li><a href="./apps/pdf/index.html">PDF Araçları</a> — PDF birleştirme, sayfa ayırma, döndürme, filigran ekleme ve form doldurma.</li>
+          <li><a href="./apps/birim/index.html">Birim &amp; Kur</a> — Uzunluk, ağırlık, sıcaklık birimleri ve canlı döviz kuru dönüştürücü.</li>
+          <li><a href="./apps/qr/index.html">QR Kod Stüdyosu</a> — Link, Wi-Fi, e-posta ve telefon için QR kod üretme ve indirme.</li>
+          <li><a href="./apps/parola/index.html">Parola Üretici</a> — Kriptografik güvenli rastgele parola, entropi hesabı ve cümle-parola.</li>
+          <li><a href="./apps/gorsel/index.html">Görsel Dönüştürücü</a> — PNG, JPEG ve WebP arasında toplu dönüştürme, boyutlandırma ve sıkıştırma.</li>
+          <li><a href="./apps/metin/index.html">Metin Araçları</a> — Büyük/küçük harf, slug, JSON biçimlendirme dahil 16 metin dönüşümü.</li>
+          <li><a href="./apps/renk/index.html">Renk &amp; Kontrast</a> — HEX, RGB, HSL dönüşümü, palet üretimi ve WCAG kontrast denetimi.</li>
+          <li><a href="./apps/zaman/index.html">Gün &amp; Zaman</a> — Tarih farkı, yaş hesabı, iş günü sayımı, geri sayım ve tatil günleri.</li>
+        </ul>
+      </div>
     </section>
 
     <!-- Orta reklam yuvası -->
@@ -100,6 +118,35 @@
         <details class="faq-item">
           <summary>Döviz kurları güncel mi?</summary>
           <p>Dönüştürücüdeki kurlar referanstır ve senin girebileceğin şekilde düzenlenebilir. İşlem yapmadan önce bankanın kuru geçerlidir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Adnan Devs nedir?</summary>
+          <p>Adnan Devs, tarayıcıda çalışan ücretsiz günlük araçlardan oluşan bir koleksiyondur:
+          şifre yöneticisi, PDF araçları, birim ve döviz dönüştürücü, QR kod üretici, parola üretici,
+          görsel dönüştürücü, metin araçları, renk aracı ve zaman hesaplayıcı. Hepsi tek bir sitede
+          toplanmıştır; üyelik, e-posta veya kurulum gerekmez.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Ücretli sürüm var mı, neden ücretsiz?</summary>
+          <p>Tüm araçlar ücretsizdir. Site, sayfalarda gösterilen reklamlar sayesinde ayakta kalıyor;
+          reklamlar sayfa içeriğini engellemez ve takip eden bir hesap açman gerekmez.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Verilerim nerede saklanıyor?</summary>
+          <p>Kasa kayıtları, ayarlar ve dönüştürücü tercihleri tarayıcının yerel depolamasında
+          (<em>localStorage</em>) tutulur. Bu veriler yalnızca senin cihazında kalır; tarayıcı verilerini
+          temizlersen silinir, bu yüzden kasadan düzenli şifreli yedek alman önerilir.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Hangi tarayıcılarda çalışır?</summary>
+          <p>Chrome, Edge, Firefox, Safari ve Samsung Internet'in güncel sürümlerinde çalışır.
+          Kurulum özelliği (PWA) Chrome, Edge ve Android tarayıcılarında desteklenir; iOS'ta
+          Safari'de <strong>Paylaş → Ana Ekrana Ekle</strong> ile aynı sonucu alırsın.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bir hata bulursam ne yapmalıyım?</summary>
+          <p>Alt bilgideki <strong>İletişim</strong> bağlantısından e-posta gönderebilirsin.
+          Hangi araç, hangi tarayıcı ve ne olduğunu yazarsan düzeltmesi hızlı olur.</p>
         </details>
       </div>
     </section>
