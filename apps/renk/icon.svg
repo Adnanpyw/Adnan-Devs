@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b1020"/>
-  <circle cx="24" cy="26" r="12" fill="#38bdf8" opacity=".9"/>
-  <circle cx="40" cy="26" r="12" fill="#6366f1" opacity=".85"/>
-  <circle cx="32" cy="42" r="12" fill="#4ade80" opacity=".8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b0d10"/><stop offset="100%" stop-color="#2a1013"/></linearGradient><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f2812f"/><stop offset="100%" stop-color="#e0402e"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#bg)"/><rect x=".6" y=".6" width="62.8" height="62.8" rx="14.4" fill="none" stroke="#ffffff" stroke-opacity=".07"/><path d="M32 10c8 9 13 14 13 21a13 13 0 0 1-26 0c0-7 5-12 13-21z" fill="url(#br)"/><circle cx="32" cy="33" r="5" fill="#ffffff" opacity=".85"/><circle cx="18" cy="49" r="3.4" fill="#f2812f" opacity=".8"/><circle cx="46" cy="49" r="3.4" fill="#e0402e" opacity=".8"/></svg>
