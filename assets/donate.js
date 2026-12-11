@@ -7,6 +7,11 @@
   "use strict";
 
   var HESAP = {
+    // Stripe Payment Link (en hızlı yol): dashboard.stripe.com → Ödeme Bağlantıları →
+    // Yeni → "Müşteri tutarı kendisi seçsin" → oluşan https://buy.stripe.com/... bağlantısı.
+    // Stripe parayı doğrudan senin Stripe bakiyene alır, haftalık banka hesabına yatırır.
+    stripe: "",
+
     // PayPal: paypal.me adresin ya da PayPal.me kullanıcı adın.
     // Örnek: "https://paypal.me/adnanpyw" veya "adnanpyw"
     // Boş bırakırsan düğme gizlenir.
@@ -54,6 +59,41 @@
   function init() {
     var box = $("destek");
     if (!box) return;
+
+    /* --- Stripe --- */
+    if (stBtn) {
+      if (HESAP.stripe) {
+        stBtn.href = HESAP.stripe;
+        stBtn.removeAttribute("aria-disabled");
+        stBtn.removeAttribute("data-placeholder");
+      } else {
+        stBtn.setAttribute("href", "#");
+        stBtn.setAttribute("aria-disabled", "true");
+        stBtn.setAttribute("data-placeholder", "1");
+        stBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          toast("Stripe bağlantısı henüz eklenmedi.", "warn");
+        });
+      }
+    }
+
+    /* --- Stripe --- */
+    var stBtn = $("stripeLink");
+    if (stBtn) {
+      if (HESAP.stripe) {
+        stBtn.href = HESAP.stripe;
+        stBtn.removeAttribute("aria-disabled");
+        stBtn.removeAttribute("data-placeholder");
+      } else {
+        stBtn.setAttribute("href", "#");
+        stBtn.setAttribute("aria-disabled", "true");
+        stBtn.setAttribute("data-placeholder", "1");
+        stBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          toast("Stripe bağlantısı henüz eklenmedi.", "warn");
+        });
+      }
+    }
 
     /* --- PayPal --- */
     var ppBtn = $("paypalLink");
@@ -109,7 +149,7 @@
     }
 
     // hepsi boşsa uyarı satırını gizleme, açık bırak (kullanıcı doldurana kadar)
-    var anyConfigured = Boolean(ppUrl || HESAP.iban || HESAP.usdtTrc20);
+    var anyConfigured = Boolean(HESAP.stripe || ppUrl || HESAP.iban || HESAP.usdtTrc20);
     var warn = box.querySelector(".donate-warn");
     if (warn && anyConfigured) warn.hidden = true;
   }
