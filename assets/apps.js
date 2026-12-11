@@ -1,7 +1,7 @@
 /* ============================================================
    Uygulama kayıt defteri — Adnan Devs
    30 araca kadar genişlemeye hazır.
-   status: "live" | "soon"   ·   cat: doc|security|dev|image|calc|text
+   status: "live"   ·   cat: doc|security|dev|image|calc|text
    ============================================================ */
 window.AD_APPS = [
   /* ---------- BELGE & PDF ---------- */
@@ -140,14 +140,14 @@ window.AD_APPS = [
     tags: { tr: ["Gün farkı", "İş günü", "Geri sayım"], en: ["Day diff", "Business days", "Countdown"] }
   },
 
-  /* ---------- YAKINDA (yol haritası) ---------- */
+  /* ---------- BELGE, GÜVENLİK, GELİŞTİRİCİ, GÖRSEL, HESAPLAMA, METİN ---------- */
   {
     id: "imza",
     cat: "doc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/imza/icon-192.png",
     short: "İM",
-    url: "",
+    url: "./apps/imza/index.html",
     name: { tr: "PDF İmza & Damga", en: "PDF Sign & Stamp" },
     desc: {
       tr: "PDF'e el yazısı imza çiz, tarih damgası bas ve sayfa numarası ekle.",
@@ -158,10 +158,10 @@ window.AD_APPS = [
   {
     id: "ocr",
     cat: "doc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/ocr/icon-192.png",
     short: "OCR",
-    url: "",
+    url: "./apps/ocr/index.html",
     name: { tr: "PDF Metin Çıkarma", en: "PDF Text Extraction" },
     desc: {
       tr: "Taranmış PDF ve fotoğraflardan metin çıkar, kopyala veya TXT olarak indir.",
@@ -172,10 +172,10 @@ window.AD_APPS = [
   {
     id: "zip",
     cat: "doc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/zip/icon-192.png",
     short: "ZIP",
-    url: "",
+    url: "./apps/zip/index.html",
     name: { tr: "Arşiv Aç & Sıkıştır", en: "Archive & Unzip" },
     desc: {
       tr: "ZIP dosyalarını aç, seçtiğin dosyaları ZIP veya TAR olarak paketle.",
@@ -186,10 +186,10 @@ window.AD_APPS = [
   {
     id: "sozlesme",
     cat: "doc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/sozlesme/icon-192.png",
     short: "SZ",
-    url: "",
+    url: "./apps/sozlesme/index.html",
     name: { tr: "Sözleşme Şablonları", en: "Contract Templates" },
     desc: {
       tr: "Kira, hizmet ve gizlilik sözleşmesi şablonlarını doldur, PDF olarak indir.",
@@ -200,10 +200,10 @@ window.AD_APPS = [
   {
     id: "2fa",
     cat: "security",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/2fa/icon-192.png",
     short: "2FA",
-    url: "",
+    url: "./apps/2fa/index.html",
     name: { tr: "İki Adımlı Doğrulama", en: "Two-Factor Codes" },
     desc: {
       tr: "TOTP kodları üret; hesaplarını QR ile ekle, kodlar cihazında kalsın.",
@@ -214,10 +214,10 @@ window.AD_APPS = [
   {
     id: "guvenlik",
     cat: "security",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/guvenlik/icon-192.png",
     short: "GH",
-    url: "",
+    url: "./apps/guvenlik/index.html",
     name: { tr: "Parola Sağlık Taraması", en: "Password Health Scan" },
     desc: {
       tr: "Parolalarını cihazda tarayarak tekrar eden, zayıf ve eski olanları işaretle.",
@@ -228,10 +228,10 @@ window.AD_APPS = [
   {
     id: "hash",
     cat: "security",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/hash/icon-192.png",
     short: "#",
-    url: "",
+    url: "./apps/hash/index.html",
     name: { tr: "Hash & Şifreleme", en: "Hash & Encrypt" },
     desc: {
       tr: "SHA-256/512 ve MD5 özeti al; metni AES ile şifrele ve tekrar çöz.",
@@ -242,10 +242,10 @@ window.AD_APPS = [
   {
     id: "jwt",
     cat: "dev",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/jwt/icon-192.png",
     short: "JWT",
-    url: "",
+    url: "./apps/jwt/index.html",
     name: { tr: "JWT Çözümleyici", en: "JWT Decoder" },
     desc: {
       tr: "Token'ı çöz, header ve payload alanlarını süreleriyle birlikte oku.",
@@ -256,10 +256,10 @@ window.AD_APPS = [
   {
     id: "regex",
     cat: "dev",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/regex/icon-192.png",
     short: ".*",
-    url: "",
+    url: "./apps/regex/index.html",
     name: { tr: "Regex Test Aracı", en: "Regex Tester" },
     desc: {
       tr: "Düzenli ifadeyi canlı test et, eşleşmeleri vurgula ve açıklamasını gör.",
@@ -270,10 +270,10 @@ window.AD_APPS = [
   {
     id: "json",
     cat: "dev",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/json/icon-192.png",
     short: "{}",
-    url: "",
+    url: "./apps/json/index.html",
     name: { tr: "JSON Biçimlendirici", en: "JSON Formatter" },
     desc: {
       tr: "JSON'u güzelleştir, küçült, doğrula ve YAML'a çevir.",
@@ -284,10 +284,10 @@ window.AD_APPS = [
   {
     id: "base64",
     cat: "dev",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/base64/icon-192.png",
     short: "B64",
-    url: "",
+    url: "./apps/base64/index.html",
     name: { tr: "Base64 & URL Kodlayıcı", en: "Base64 & URL Encoder" },
     desc: {
       tr: "Metin ve dosyaları Base64'e çevir, URL kodla veya çöz.",
@@ -298,10 +298,10 @@ window.AD_APPS = [
   {
     id: "favicon",
     cat: "dev",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/favicon/icon-192.png",
     short: "ICO",
-    url: "",
+    url: "./apps/favicon/index.html",
     name: { tr: "Favicon Üretici", en: "Favicon Generator" },
     desc: {
       tr: "Bir görselden 16–512 px favicon ve apple-touch-icon seti üret.",
@@ -312,10 +312,10 @@ window.AD_APPS = [
   {
     id: "ekran",
     cat: "image",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/ekran/icon-192.png",
     short: "SCR",
-    url: "",
+    url: "./apps/ekran/index.html",
     name: { tr: "Ekran Görüntüsü Aracı", en: "Screenshot Tool" },
     desc: {
       tr: "Ekran görüntüsünü kırp, oklarla işaretle, bulanıklaştır ve indir.",
@@ -326,10 +326,10 @@ window.AD_APPS = [
   {
     id: "arkaplan",
     cat: "image",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/arkaplan/icon-192.png",
     short: "BG",
-    url: "",
+    url: "./apps/arkaplan/index.html",
     name: { tr: "Arkaplan Silici", en: "Background Remover" },
     desc: {
       tr: "Ürün ve portre fotoğraflarının arkaplanını cihazında temizle.",
@@ -340,10 +340,10 @@ window.AD_APPS = [
   {
     id: "kucult",
     cat: "image",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/kucult/icon-192.png",
     short: "PX",
-    url: "",
+    url: "./apps/kucult/index.html",
     name: { tr: "Boyutlandırıcı", en: "Image Resizer" },
     desc: {
       tr: "Fotoğrafları tam piksel ölçüsüne getir; kırp, döndür, oranı kilitle.",
@@ -354,10 +354,10 @@ window.AD_APPS = [
   {
     id: "kredi",
     cat: "calc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/kredi/icon-192.png",
     short: "KR",
-    url: "",
+    url: "./apps/kredi/index.html",
     name: { tr: "Kredi & Faiz", en: "Loan & Interest" },
     desc: {
       tr: "Kredi taksiti, toplam faiz ve ödeme planını hesapla; BSMV ve KKDF dahil.",
@@ -368,10 +368,10 @@ window.AD_APPS = [
   {
     id: "yuzde",
     cat: "calc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/yuzde/icon-192.png",
     short: "%",
-    url: "",
+    url: "./apps/yuzde/index.html",
     name: { tr: "Yüzde & İndirim", en: "Percent & Discount" },
     desc: {
       tr: "Yüzde artış/azalış, indirimli fiyat, KDV dahil/hariç ve bahşiş hesabı.",
@@ -382,10 +382,10 @@ window.AD_APPS = [
   {
     id: "bmi",
     cat: "calc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/bmi/icon-192.png",
     short: "BMI",
-    url: "",
+    url: "./apps/bmi/index.html",
     name: { tr: "Beden & Kalori", en: "Body & Calories" },
     desc: {
       tr: "VKİ, ideal kilo aralığı, bazal metabolizma ve günlük kalori ihtiyacı.",
@@ -396,10 +396,10 @@ window.AD_APPS = [
   {
     id: "vade",
     cat: "calc",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/vade/icon-192.png",
     short: "VD",
-    url: "",
+    url: "./apps/vade/index.html",
     name: { tr: "Vade & Mevduat", en: "Deposit & Maturity" },
     desc: {
       tr: "Mevduat getirisini, stopaj kesintisini ve vade sonu tutarını hesapla.",
@@ -410,10 +410,10 @@ window.AD_APPS = [
   {
     id: "karakter",
     cat: "text",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/karakter/icon-192.png",
     short: "Aa",
-    url: "",
+    url: "./apps/karakter/index.html",
     name: { tr: "Karakter & Sembol", en: "Characters & Symbols" },
     desc: {
       tr: "Ok, para, matematik ve emoji sembollerini kopyala; HTML kodlarını gör.",
@@ -424,10 +424,10 @@ window.AD_APPS = [
   {
     id: "lorem",
     cat: "text",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/lorem/icon-192.png",
     short: "Lr",
-    url: "",
+    url: "./apps/lorem/index.html",
     name: { tr: "Lorem & Metin Üretici", en: "Lorem & Text Generator" },
     desc: {
       tr: "Türkçe veya Latince dolgu metni, cümle ve paragraf sayısı seçerek üret.",
@@ -438,10 +438,10 @@ window.AD_APPS = [
   {
     id: "ceviri",
     cat: "text",
-    status: "soon",
-    icon: "",
+    status: "live",
+    icon: "./apps/ceviri/icon-192.png",
     short: "TR",
-    url: "",
+    url: "./apps/ceviri/index.html",
     name: { tr: "Yazım & Düzeltme", en: "Spelling & Cleanup" },
     desc: {
       tr: "Fazla boşlukları, yinelenen satırları ve karışık harfleri tek tıkla temizle.",

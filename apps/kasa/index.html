@@ -322,10 +322,12 @@
         e.preventDefault(); prompt = e; btn.hidden = false;
       });
       btn.addEventListener('click', async function () {
-        if (!prompt) { alert('Tarayıcı menüsünden "Uygulamayı yükle" seçeneğini kullanabilirsin.'); return; }
-        prompt.prompt();
-        var res = await prompt.userChoice;
-        if (res.outcome === 'accepted') btn.hidden = true;
+        if (!prompt) { try { alert('Tarayıcı menüsünden "Uygulamayı yükle" seçeneğini kullanabilirsin.'); } catch (err1) {} return; }
+        try {
+          await prompt.prompt();
+          var res = await prompt.userChoice;
+          if (res && res.outcome === 'accepted') btn.hidden = true;
+        } catch (err2) { /* tarayıcı istemi reddetti */ }
         prompt = null;
       });
       window.addEventListener('appinstalled', function () { btn.hidden = true; });
