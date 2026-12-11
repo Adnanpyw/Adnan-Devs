@@ -1,7 +1,7 @@
 /*! Adnan Devs · çevrimdışı önbellek · sozlesme */
 'use strict';
 const C = 'adnan-sozlesme-v1';
-const F = ['./', './index.html', '../_ortak/ad.js', './app.js', '../qr/styles.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const F = ['./', './index.html', './ad.js', './app.js', '../qr/styles.css', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.allSettled(F.map((u) => c.add(u)))).then(() => self.skipWaiting()));
 });
