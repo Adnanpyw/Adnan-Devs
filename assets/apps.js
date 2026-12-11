@@ -4,7 +4,7 @@
    status: "live"   ·   cat: doc|security|dev|image|calc|text
    ============================================================ */
 window.AD_APPS = [
-  /* ---------- GÜVENLİK / ANALİZ ---------- */
+  /* ---------- ÖNE ÇIKANLAR ---------- */
   {
     id: "link",
     cat: "security",
@@ -20,7 +20,22 @@ window.AD_APPS = [
     },
     tags: { tr: ["Güvenlik puanı", "Sahte link", "Oltalama"], en: ["Safety score", "Fake link", "Phishing"] }
   },
-  /* ---------- BELGE & PDF ---------- */
+  {
+    id: "kasa",
+    cat: "security",
+    status: "live",
+    icon: "./apps/kasa/icon-192.png",
+    featured: true,
+    short: "SK",
+    url: "./apps/kasa/index.html",
+    name: { tr: "Sağlam Kasa", en: "Solid Vault" },
+    desc: {
+      tr: "AES-256-GCM şifreli şifre yöneticisi: güçlü parola üret, güvenlik denetimi yap, şifreli yedek al.",
+      en: "AES-256-GCM password manager: generate strong passwords, run a security audit, keep encrypted backups."
+    },
+    tags: { tr: ["AES-256", "Şifreli", "Çevrimdışı"], en: ["AES-256", "Encrypted", "Offline"] }
+  },
+
   {
     id: "pdf",
     cat: "doc",
@@ -50,26 +65,10 @@ window.AD_APPS = [
     tags: { tr: ["Toplu", "WebP", "ZIP"], en: ["Batch", "WebP", "ZIP"] }
   },
 
-  /* ---------- GÜVENLİK ---------- */
-  {
-    id: "kasa",
-    cat: "security",
-    status: "live",
-    icon: "./apps/kasa/icon-192.png",
-    short: "SK",
-    url: "./apps/kasa/index.html",
-    name: { tr: "Sağlam Kasa", en: "Solid Vault" },
-    desc: {
-      tr: "AES-256-GCM şifreli şifre yöneticisi: güçlü parola üret, güvenlik denetimi yap, şifreli yedek al.",
-      en: "AES-256-GCM password manager: generate strong passwords, run a security audit, keep encrypted backups."
-    },
-    tags: { tr: ["AES-256", "Şifreli", "Çevrimdışı"], en: ["AES-256", "Encrypted", "Offline"] }
-  },
   {
     id: "parola",
     cat: "security",
     status: "live",
-    icon: "./apps/parola/icon-192.png",
     short: "PW",
     url: "./apps/parola/index.html",
     name: { tr: "Parola Üretici", en: "Password Generator" },
