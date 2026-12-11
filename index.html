@@ -199,64 +199,28 @@
           <ul class="donate-list">
             <li data-i18n="don.why.li1" data-tr="Bağış tamamen isteğe bağlıdır — araçlar senin için her durumda ücretsiz kalır." data-en="Donating is completely optional — the tools stay free for you either way.">Bağış tamamen isteğe bağlıdır — araçlar senin için her durumda ücretsiz kalır.</li>
             <li data-i18n="don.why.li2" data-tr="Para aracı kurumdan doğrudan bana geçer; site hiçbir ödeme almaz, kart bilgisi görmez." data-en="Your money goes straight from the payment provider to me; this site takes no payment and never sees card details.">Bağış yaptığında para aracı kurumdan doğrudan bana geçer; site hiçbir ödeme almaz, kart bilgisi görmez.</li>
-            <li data-i18n="don.why.li3" data-tr="Makbuzu ödeme sağlayıcısı (PayPal, Papara, IBAN) kendi sisteminden gönderir." data-en="The receipt is sent by the payment provider (PayPal, Papara, IBAN) from its own system.">Makbuzu ödeme sağlayıcısı (PayPal, Papara, IBAN) kendi sisteminden gönderir.</li>
+            <li data-i18n="don.why.li3" data-tr="Makbuzu ödeme sağlayıcısı (Paycell) kendi sisteminden gönderir." data-en="The receipt is sent by the payment provider (Paycell) from its own system.">Makbuzu ödeme sağlayıcısı (Paycell) kendi sisteminden gönderir.</li>
           </ul>
         </article>
 
         <article class="donate-card donate-main">
           <h3 data-i18n="don.how.title" data-tr="Nasıl bağış yapılır?" data-en="How to donate">Nasıl bağış yapılır?</h3>
-          <p data-i18n="don.how.body" data-tr="Aşağıdaki yöntemlerden birini seç. Karta para kesilmez, abonelik başlamaz; tek seferlik gönderim yaparsın." data-en="Pick one method below. Nothing is charged to a card and no subscription starts; it is a one-off transfer.">Aşağıdaki yöntemlerden birini seç. Karta para kesilmez, abonelik başlamaz; tek seferlik gönderim yaparsın.</p>
+          <p data-i18n="don.how.body" data-tr="Aşağıdaki düğmeyle tek seferlik ödeme yaparsın. Karta abonelik başlamaz, istediğin an vazgeçebilirsin." data-en="The button below makes a one-off payment. No subscription starts and you can stop any time.">Aşağıdaki düğmeyle tek seferlik ödeme yaparsın. Karta abonelik başlamaz, istediğin an vazgeçebilirsin.</p>
 
           <div class="donate-methods">
-            <div class="pay-row">
+            <div class="pay-row pay-row-paysell">
               <div class="pay-info">
-                <span class="pay-logo">S</span>
+                <span class="pay-logo">PS</span>
                 <div>
-                  <strong>Stripe</strong>
-                  <span class="tiny muted" data-i18n="don.stripe.note" data-tr="Kart · Apple Pay · Google Pay" data-en="Card · Apple Pay · Google Pay">Kart · Apple Pay · Google Pay</span>
+                  <strong>Paycell</strong>
+                  <span class="tiny muted" data-i18n="don.paysell.note" data-tr="Kart · tek seferlik güvenli ödeme" data-en="Card · one-off secure payment">Kart · tek seferlik güvenli ödeme</span>
                 </div>
               </div>
-              <stripe-buy-button
-                buy-button-id="buy_btn_1UlWOo8U1X1OaWt1rbSSlxcN"
-                publishable-key="pk_test_51UlW1F8U1X1OaWt1VhGzRCiNV5FJ6YQk7gGYMu6hsjQMASENtpTkBj84vYV4IgsYWq3pLfLOAgRvcegofMgqHCOo00c8rDYtrf"
-              ></stripe-buy-button>
-            </div>
-
-            <div class="pay-row">
-              <div class="pay-info">
-                <span class="pay-logo">P</span>
-                <div>
-                  <strong>PayPal</strong>
-                  <span class="tiny muted" data-i18n="don.paypal.note" data-tr="Kart veya PayPal bakiyesi · uluslararası" data-en="Card or PayPal balance · international">Kart veya PayPal bakiyesi · uluslararası</span>
-                </div>
-              </div>
-              <a class="btn btn-primary" id="paypalLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="don.go" data-tr="Bağış yap" data-en="Donate">Bağış yap</a>
-            </div>
-
-            <div class="pay-row">
-              <div class="pay-info">
-                <span class="pay-logo">₺</span>
-                <div>
-                  <strong>Papara / Havale (IBAN)</strong>
-                  <span class="tiny muted" data-i18n="don.iban.note" data-tr="Türkiye içi, komisyonsuz" data-en="Within Turkey, no fee">Türkiye içi, komisyonsuz</span>
-                </div>
-              </div>
-              <button class="btn btn-secondary" type="button" id="ibanCopyBtn" data-i18n="don.copy.iban" data-tr="IBAN kopyala" data-en="Copy IBAN">IBAN kopyala</button>
-            </div>
-
-            <div class="pay-row">
-              <div class="pay-info">
-                <span class="pay-logo">₿</span>
-                <div>
-                  <strong data-i18n="don.crypto.title" data-tr="Kripto (USDT · TRC20)" data-en="Crypto (USDT · TRC20)">Kripto (USDT · TRC20)</strong>
-                  <span class="tiny muted" data-i18n="don.crypto.note" data-tr="Uluslararası, düşük komisyon" data-en="International, low fee">Uluslararası, düşük komisyon</span>
-                </div>
-              </div>
-              <button class="btn btn-secondary" type="button" id="cryptoCopyBtn" data-i18n="don.copy.crypto" data-tr="Adres kopyala" data-en="Copy address">Adres kopyala</button>
+              <a class="btn btn-primary" id="paysellLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="don.go" data-tr="Bağış yap" data-en="Donate">Bağış yap</a>
             </div>
           </div>
 
-          <p class="donate-warn" data-i18n="don.warn" data-tr="Bilgiler henüz örnek. Kendi PayPal bağlantını, IBAN'ını ve kripto adresini assets/donate.js dosyasındaki tek yere yazınca düğmeler gerçek hesabına bağlanır." data-en="Still a placeholder. Put your own PayPal link, IBAN and crypto address in the single spot in assets/donate.js and the buttons connect to your real account.">Bilgiler henüz örnek: kendi PayPal bağlantını, IBAN'ını ve kripto adresini <code>assets/donate.js</code> dosyasındaki tek yere yazınca düğmeler gerçek hesabına bağlanır.</p>
+          <p class="donate-warn" data-i18n="don.warn" data-tr="Paycell ödeme bağlantısı henüz eklenmedi. assets/donate.js içine yazınca düğme gerçek ödeme sayfana gider." data-en="The Paycell payment link is not set yet. Add it in assets/donate.js and the button goes to your real payment page.">Paycell ödeme bağlantısı henüz eklenmedi. <code>assets/donate.js</code> içine yazınca düğme gerçek ödeme sayfana gider.</p>
         </article>
       </div>
     </div>
@@ -472,8 +436,7 @@
 <script src="./assets/apps.js?v=1"></script>
 <script src="./assets/home.js?v=1"></script>
 <script src="./ads.js?v=6"></script>
-<script src="./assets/donate.js?v=4"></script>
-<script async src="https://js.stripe.com/v3/buy-button.js"></script>
+<script src="./assets/donate.js?v=5"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(function () {});
