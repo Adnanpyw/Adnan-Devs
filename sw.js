@@ -1,6 +1,6 @@
 'use strict';
 /* Adnan Devs — site service worker (ağ öncelikli, çevrimdışı yedek) */
-const CACHE = 'adnan-devs-v16';
+const CACHE = 'adnan-devs-v18';
 const SHELL = [
   './', './index.html', './assets/design.css', './assets/i18n.js', './assets/theme.js',
   './assets/auth.js', './assets/apps.js', './assets/home.js', './ads.js',

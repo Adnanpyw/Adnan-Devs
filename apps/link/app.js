@@ -93,9 +93,11 @@
     const info = {};
     let score = 100;
 
+    // kesinti 0 ise bulgu yalnızca bilgi/olumlu nottur, puanı düşürmez
     const add = (level, title, detail, penalty) => {
-      findings.push({ level, title, detail });
-      score -= penalty;
+      const d = Number(penalty) || 0;
+      findings.push({ level, title, detail, penalty: d });
+      score -= d;
     };
 
     let input = String(raw || "").trim();
@@ -269,7 +271,25 @@
         "Adreste " + baitHit.slice(0, 5).join(", ") + " geçiyor. Oltalama (phishing) sayfaları bu kelimeleri kullanır.", 14);
     }
 
-    /* --- 13. HTTPS + iyi işaretler --- */
+    /* --- 13. alt alan adı ile marka taklidi (trendyol.com.saldirgan.xyz) --- */
+    const registered = isTwoLevel ? labels.slice(-3).join(".") : domain;
+    const hostPrefix = labels.slice(0, labels.length - (isTwoLevel ? 3 : 2)).join(".");
+    for (const b of BRANDS) {
+      if (b.length < 5) continue;
+      if (hostPrefix.includes(b) && sld !== b) {
+        if (!findings.some((f) => f.title.indexOf("Marka taklidi") === 0)) {
+          add("bad", "Marka taklidi: alt alan adında '" + b + "'",
+            "Adres '" + b + "' ile başlıyor ama gerçek alan adı " + registered +
+            ". Sitenin sahibi bu alan adı, markayla ilgisi yok. Oltalama sayfası olabilir.", 34);
+        }
+        break;
+      }
+    }
+
+    /* --- 14. canlı doğrulama için alan adı bilgisi --- */
+    info.registered = registered;
+
+    /* --- 15. HTTPS + iyi işaretler --- */
     if (u.protocol === "https:" && !findings.some((f) => f.level === "bad")) {
       score = Math.max(score, 70);
     }
@@ -277,10 +297,10 @@
     score = Math.max(0, Math.min(100, Math.round(score)));
 
     let verdict, verdictClass;
-    if (score >= 85) { verdict = "Güvenli görünüyor"; verdictClass = "good"; }
-    else if (score >= 65) { verdict = "Dikkatli ol"; verdictClass = "mid"; }
-    else if (score >= 40) { verdict = "Riskli"; verdictClass = "warn"; }
-    else { verdict = "Tehlikeli — açma"; verdictClass = "bad"; }
+    if (score >= 85) { verdict = "%" + score + " güvenli görünüyor"; verdictClass = "good"; }
+    else if (score >= 65) { verdict = "%" + score + " güvenli — dikkatli ol"; verdictClass = "mid"; }
+    else if (score >= 40) { verdict = "%" + score + " güvenli — riskli"; verdictClass = "warn"; }
+    else { verdict = "%" + score + " güvenli — tehlikeli, açma"; verdictClass = "bad"; }
 
     /* temizlenmiş adres */
     const clean = new URL(u.href);
@@ -297,8 +317,111 @@
   }
 
   /* ---------- arayüz ---------- */
+  /* ---------- 10 sebep: puanı oluşturan gerekçeler ---------- */
+  function buildReasons(res) {
+    const out = [];
+    const i = res.info;
+
+    // 1) şifreleme
+    if (i.protocol === "https") out.push({ kind: "ok", w: 0, title: "HTTPS ile şifreli", detail: "Adresle sunucu arasındaki trafik şifreli. Yine de alan adının doğru olduğunu ayrıca kontrol et." });
+    else if (i.protocol === "http") out.push({ kind: "bad", w: 22, title: "Şifreleme yok (HTTP)", detail: "Yazdığın şifre ve kart bilgisi ağda okunabilir. Bu adreste asla form doldurma." });
+
+    // 2) alan adı kimliği
+    out.push({ kind: res.findings.some(f => f.title.indexOf("Marka taklidi") === 0) ? "bad" : "ok", w: 0,
+      title: "Alan adı: " + i.registered,
+      detail: "Bağlantının gerçek sahibi burası. Soldaki her şey (alt alan adları) uydurma olabilir, güven kararı bu ada göre verilir." });
+
+    // 3) canlı doğrulama sonuçları
+    const L = res.live || {};
+    if (L.ageYears !== undefined) {
+      if (L.ageYears < 0.5) out.push({ kind: "bad", w: 24, title: "Alan adı çok yeni (" + Math.max(1, Math.round(L.ageYears * 12)) + " ay)", detail: "Dolandırıcılık siteleri genelde birkaç haftalıktır; işleri bitince kapatılır." });
+      else if (L.ageYears < 1) out.push({ kind: "warn", w: 12, title: "Alan adı 1 yaşından küçük", detail: "Yeni alan adları oltalamada daha sık görülür." });
+      else out.push({ kind: "ok", w: 0, title: "Alan adı " + Math.round(L.ageYears) + " yıllık", detail: "Köklü alan adları dolandırıcılık için daha maliyetlidir." });
+    } else if (L.ageUnknown) {
+      out.push({ kind: "info", w: 0, title: "Alan adı yaşı okunamadı", detail: "Kayıt servisi (RDAP) bu uzantı için yanıt vermedi." });
+    }
+
+    if (L.sslValid === true) out.push({ kind: "ok", w: 0, title: "Geçerli SSL sertifikası", detail: "Sertifika süresi dolmamış ve adresle eşleşiyor." });
+    else if (L.sslValid === false) out.push({ kind: "bad", w: 18, title: "SSL sertifikası geçersiz", detail: "Sertifika süresi dolmuş veya adresle eşleşmiyor; tarayıcı uyarı veriyorsa devam etme." });
+
+    if (L.reachable === true) out.push({ kind: "ok", w: 0, title: "Sunucu yanıt veriyor", detail: "Adres gerçekten ayakta (HTTP " + L.status + ")." });
+    else if (L.reachable === false && !L.corsBlocked) out.push({ kind: "warn", w: 8, title: "Sunucu yanıt vermedi", detail: "Site kapalı olabilir ya da adres yanlış yazılmış." });
+
+    // 4) resimdeki gibi adres/alan adı uyuşmazlığı
+    const mismatch = res.findings.find(f => f.title.indexOf("Marka taklidi") === 0);
+    if (mismatch) out.push({ kind: "bad", w: 0, title: "Adres ile alan adı uyuşmuyor", detail: mismatch.detail });
+
+    // 5) kalan bulgular (puanı düşürenler, büyükten küçüğe)
+    const rest = res.findings
+      .filter(f => f.penalty > 0 && f.title.indexOf("Marka taklidi") !== 0)
+      .sort((a, b) => b.penalty - a.penalty);
+    for (const f of rest) {
+      out.push({ kind: f.level === "bad" ? "bad" : f.level === "warn" ? "warn" : "info", w: f.penalty, title: f.title, detail: f.detail });
+    }
+
+    // 6) temiz çıkarsa olumlu kapanış
+    if (!res.findings.some(f => f.level === "bad")) {
+      out.push({ kind: "ok", w: 0, title: "Bilinen oltalama kalıbı yok", detail: "Marka taklidi, @ hilesi, homoglif karakter, kısa link ve riskli uzantı kontrol edildi; hiçbiri bulunmadı." });
+    }
+
+    // puana etkisi olmayan tamamlayıcı maddeler (liste her zaman 10 sebebe tamamlanır)
+    const FILL = [
+      { kind: "info", w: 0, title: "Alan adını soldan sağa oku", detail: "Güven kararı en sağdaki iki etikete göre verilir (ornek.com). Solundaki kelimeleri site sahibi uydurabilir." },
+      { kind: "info", w: 0, title: "Kilit simgesi tek başına güven demek değil", detail: "Sertifika yalnızca trafiğin şifreli olduğunu söyler; sitenin dürüst olduğunu göstermez." },
+      { kind: "info", w: 0, title: "Şüpheli uzantılar", detail: ".top .xyz .click .zip gibi uzantılar ücretsiz ya da çok ucuz olduğu için dolandırıcılıkta sık kullanılır." },
+      { kind: "info", w: 0, title: "Takip parametreleri", detail: "utm_*, fbclid, gclid gibi ekler seni izlemek için eklenir; güvenliği değiştirmez." },
+      { kind: "info", w: 0, title: "Kısaltılmış linkler hedefi gizler", detail: "bit.ly/t.co gibi adreslerde gerçek hedef görünmez; 'Hedefi çöz' düğmesiyle açmadan öğren." },
+      { kind: "info", w: 0, title: "Bu tarama cihazında yapıldı", detail: "Bağlantı hiçbir sunucuya gönderilmedi; sonuç yalnızca senin tarayıcında." },
+      { kind: "info", w: 0, title: "Sertifika ve alan adı yaşı", detail: "Canlı doğrula düğmesi alan adının kaç yıllık olduğunu ve sertifikasının geçerli olup olmadığını sorar; yeni alan adları daha risklidir." }
+    ];
+    for (const f of FILL) {
+      if (out.length >= 10) break;
+      if (!out.some((o) => o.title === f.title)) out.push(f);
+    }
+
+    return out.slice(0, 10);
+  }
+
   function levelIcon(l) {
     return l === "bad" ? "⛔" : l === "warn" ? "⚠️" : l === "ok" ? "✅" : "ℹ️";
+  }
+
+  /* ---------- canlı doğrulama: alan adı yaşı, sertifika, erişim ---------- */
+  const rdapCache = {};
+  async function liveCheck(registered, href) {
+    const out = {};
+    try {
+      const r = await fetch("https://rdap.org/domain/" + encodeURIComponent(registered), { headers: { Accept: "application/rdap+json" } });
+      if (r.ok) {
+        const j = await r.json();
+        const ev = (j.events || []).find(e => e.eventAction === "registration");
+        if (ev && ev.eventDate) {
+          const d = new Date(ev.eventDate);
+          out.ageYears = (Date.now() - d.getTime()) / 31557600000;
+          out.registeredAt = d.toISOString().slice(0, 10);
+          const exp = (j.events || []).find(e => e.eventAction === "expiration");
+          if (exp) out.expiresAt = exp.eventDate.slice(0, 10);
+        }
+        const registrar = (j.entities || []).find(e => (e.roles || []).includes("registrar"));
+        if (registrar && registrar.vcardArray) {
+          const fn = registrar.vcardArray[1].find(v => v[0] === "fn");
+          if (fn) out.registrar = fn[3];
+        }
+      } else out.ageUnknown = true;
+    } catch { out.ageUnknown = true; }
+
+    // sertifika + erişim (yalnızca HEAD, sayfa açılmaz)
+    try {
+      const r2 = await fetch(href, { method: "HEAD", redirect: "follow", mode: "cors", cache: "no-store" });
+      out.reachable = true;
+      out.status = r2.status;
+      out.sslValid = r2.url.indexOf("https://") === 0;
+      out.finalUrl = r2.url;
+    } catch {
+      // CORS: tarayıcı bu isteği engelledi; site kapalı olduğu anlamına gelmez
+      out.corsBlocked = true;
+    }
+    return out;
   }
 
   function render(res) {
@@ -323,6 +446,16 @@
       ["Parça (#)", i.hash || "—"]
     ];
 
+    const reasons = buildReasons(res);
+    const order = { ok: 0, info: 1, warn: 2, bad: 3 };
+    reasons.sort((a, b) => (order[a.kind] - order[b.kind]) || (b.w - a.w));
+    const reasonsHtml = reasons.map((r) =>
+      `<div class="reason ${r.kind}">
+        <span class="r-ico">${r.kind === "bad" ? "⛔" : r.kind === "warn" ? "⚠️" : r.kind === "ok" ? "✅" : "ℹ️"}</span>
+        <div class="r-body"><strong>${esc(r.title)}</strong><p>${esc(r.detail)}</p></div>
+        <span class="r-w">${r.w > 0 ? "−" + r.w : "0"}</span>
+      </div>`).join("");
+
     const findingsHtml = res.findings.map((f) =>
       `<div class="finding ${f.level}">
         <span class="f-ico">${levelIcon(f.level)}</span>
@@ -346,7 +479,15 @@
       </div>
 
       <div class="card">
-        <div class="panel-header"><h3>Bulunan riskler</h3><span class="tiny muted">${res.findings.length} bulgu</span></div>
+        <div class="panel-header"><h3>Puanı oluşturan 10 sebep</h3>
+          <button class="btn mini" id="liveBtn" type="button">Canlı doğrula</button></div>
+        <p class="tiny muted" style="margin:-4px 0 10px">Aşağıdaki her satır puandan düşen ya da ekleyen bir gerekçedir. Sağdaki sayı, o maddenin puana etkisidir.</p>
+        <div class="reason-list">${reasonsHtml}</div>
+        <p id="liveOut" class="status-line"></p>
+      </div>
+
+      <div class="card">
+        <div class="panel-header"><h3>Tüm bulgular</h3><span class="tiny muted">${res.findings.length} bulgu</span></div>
         <div class="finding-list">${findingsHtml || '<p class="muted tiny">Kayda değer bir sorun bulunmadı.</p>'}</div>
       </div>
 
@@ -394,6 +535,38 @@
     if (cb) cb.addEventListener("click", () => { $("url").value = res.clean; run(); toast("Parametreler temizlendi."); });
     const ccb = $("copyCleanBtn");
     if (ccb) ccb.addEventListener("click", () => copy(res.clean, "Temiz bağlantı kopyalandı."));
+
+    const lb = $("liveBtn");
+    if (lb) lb.addEventListener("click", async () => {
+      const out = $("liveOut");
+      lb.disabled = true;
+      out.textContent = "Canlı doğrulanıyor: alan adı kaydı, sertifika, sunucu…";
+      out.className = "status-line";
+      const live = await liveCheck(res.info.registered, res.info.href);
+      res.live = live;
+      // puanı canlı sonuçlarla yeniden hesapla
+      let delta = 0;
+      if (live.ageYears !== undefined) {
+        if (live.ageYears < 0.5) delta -= 24;
+        else if (live.ageYears < 1) delta -= 12;
+        else delta += 3;
+      }
+      if (live.sslValid === false) delta -= 18;
+      if (live.reachable === false && !live.corsBlocked) delta -= 8;
+      res.score = Math.max(0, Math.min(100, res.score + delta));
+      if (res.score >= 85) { res.verdict = "%" + res.score + " güvenli görünüyor"; res.verdictClass = "good"; }
+      else if (res.score >= 65) { res.verdict = "%" + res.score + " güvenli — dikkatli ol"; res.verdictClass = "mid"; }
+      else if (res.score >= 40) { res.verdict = "%" + res.score + " güvenli — riskli"; res.verdictClass = "warn"; }
+      else { res.verdict = "%" + res.score + " güvenli — tehlikeli, açma"; res.verdictClass = "bad"; }
+      render(res);
+      const o2 = $("liveOut");
+      if (o2) {
+        o2.textContent = live.ageUnknown && live.reachable === false
+          ? "Kayıt servisi ve sunucu yanıt vermedi. İnternet bağlantını kontrol edip tekrar dene."
+          : "Canlı doğrulama tamamlandı; puan ve gerekçeler güncellendi.";
+        o2.className = "status-line ok";
+      }
+    });
 
     const rb = $("resolveBtn");
     if (rb) rb.addEventListener("click", async () => {

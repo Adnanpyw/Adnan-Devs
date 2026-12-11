@@ -16,7 +16,7 @@
       '<div class="opt-grid" style="margin-top:14px">' +
         '<label class="field"><span>Arka plan</span><select id="bg">' +
           '<option value="transparent" selected>Şeffaf</option><option value="#ffffff">Beyaz</option>' +
-          '<option value="#0b1020">Koyu lacivert</option><option value="#d92b1f">Kırmızı</option><option value="#f97316">Turuncu</option>' +
+          '<option value="#120a0c">Koyu lacivert</option><option value="#d92b1f">Kırmızı</option><option value="#f97316">Turuncu</option>' +
         '</select></label>' +
         '<label class="field"><span>Kenar yuvarlama (%)</span><input type="number" id="radius" value="0" min="0" max="50" /></label>' +
         '<label class="field"><span>Kenar boşluğu (%)</span><input type="number" id="pad" value="0" min="0" max="40" /></label>' +
