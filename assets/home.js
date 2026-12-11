@@ -76,6 +76,11 @@
       return;
     }
 
+    // öne çıkanlar her zaman en başta (süzme sırasını bozmadan)
+    items = items.slice().sort(function (x, y) {
+      return (y.featured ? 1 : 0) - (x.featured ? 1 : 0);
+    });
+
     grid.innerHTML = items.map(function (a) {
       var live = a.status === "live";
       var pill = live

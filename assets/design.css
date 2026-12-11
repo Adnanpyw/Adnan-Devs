@@ -1360,7 +1360,7 @@ html[data-theme="dark"] .app-icon {
   position: relative;
 }
 .app-card-featured::before {
-  content: ;
+  content: "";
   position: absolute; inset: 0;
   border-radius: inherit;
   background: radial-gradient(420px 160px at 100% 0%, hsl(var(--brand-h) var(--brand-s) 55% / .12), transparent 70%);
@@ -1370,6 +1370,112 @@ html[data-theme="dark"] .app-icon {
   background: linear-gradient(135deg, hsl(22 92% 54%), hsl(var(--brand-h) var(--brand-s) 48%));
   color: #fff; border: none; font-weight: 700;
 }
-@media (min-width: 900px) {
-  .app-card-featured { grid-column: span 2; }
+
+
+/* ============================================================
+   ÖNE ÇIKANLAR — tam genişlik, alt alta, yatay (3 satırlık) düzen
+   Sonra normal kartlar 3'lü ızgarada gelir.
+   ============================================================ */
+.apps-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-card-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon head  pill"
+    "icon desc  desc"
+    "icon tags  actions";
+  column-gap: 20px;
+  row-gap: 12px;
+  align-items: start;
+  padding: 22px 24px;
+  min-height: 168px;
+}
+
+.app-card-featured .app-card-top { display: contents; }
+
+.app-card-featured .app-icon {
+  grid-area: icon;
+  width: 64px;
+  height: 64px;
+  align-self: start;
+}
+.app-card-featured .app-icon img {
+  width: 64px;
+  height: 64px;
+}
+.app-card-featured .app-card-top .pill { grid-area: pill; justify-self: end; align-self: start; }
+
+.app-card-featured h3 {
+  grid-area: head;
+  font-size: 1.32rem;
+  letter-spacing: -.02em;
+  margin: 0;
+  align-self: center;
+}
+.app-card-featured .app-desc {
+  grid-area: desc;
+  max-width: 78ch;
+  font-size: .92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.app-card-featured .chips { grid-area: tags; }
+.app-card-featured .app-actions {
+  grid-area: actions;
+  justify-self: end;
+  align-self: end;
+  display: flex;
+  gap: 10px;
+  margin: 0;
+}
+.app-card-featured .app-actions .btn { padding: 11px 22px; white-space: nowrap; }
+
+/* 3'lü ızgara: orta ekranlarda 2'li, mobilde tek sütun */
+@media (max-width: 1080px) {
+  .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-card-featured { grid-template-columns: auto minmax(0, 1fr); grid-template-areas:
+    "icon head"
+    "icon desc"
+    "icon tags"
+    "actions actions"; }
+  .app-card-featured .app-card-top .pill { grid-column: 2; justify-self: start; }
+  .app-card-featured .app-actions { justify-self: stretch; }
+  .app-card-featured .app-actions .btn { flex: 1; }
+}
+@media (max-width: 640px) {
+  .apps-grid { grid-template-columns: 1fr; }
+  .app-card-featured {
+    grid-template-columns: 1fr;
+    grid-template-areas: "head" "desc" "tags" "actions";
+    padding: 18px;
+  }
+  .app-card-featured .app-icon { width: 52px; height: 52px; }
+  .app-card-featured .app-icon img { width: 52px; height: 52px; }
+  .app-card-featured .app-card-top .pill { justify-self: start; }
+}
+
+/* mobil: öne çıkan kartta rozet en üste, simge başlığın yanına */
+@media (max-width: 640px) {
+  .app-card-featured {
+    grid-template-columns: 46px minmax(0, 1fr);
+    grid-template-areas:
+      "pill pill"
+      "icon head"
+      "desc desc"
+      "tags tags"
+      "actions actions";
+    row-gap: 10px;
+    column-gap: 12px;
+  }
+  .app-card-featured .app-card-top .pill { justify-self: start; }
+  .app-card-featured .app-icon { width: 46px; height: 46px; }
+  .app-card-featured .app-icon img { width: 46px; height: 46px; }
+  .app-card-featured h3 { font-size: 1.1rem; align-self: center; }
+  .app-card-featured .app-desc {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
 }
