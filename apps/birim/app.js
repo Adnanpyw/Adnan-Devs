@@ -5,7 +5,7 @@
   const RATES_KEY = 'birim_fx_rates_v1';
   const LIVE_KEY = 'birim_fx_live_v1';
   const HISTORY_KEY = 'birim_fx_history_v1';
-  const APP_VERSION = '2026-12-11-canli-kur-4';
+  const APP_VERSION = '2026-12-11-piyasa-kur-1';
   const REFRESH_MS = 10000;
   const HISTORY_MAX_AGE = 24 * 60 * 60 * 1000;
   // 24 saatten yeni kayıt yoksa değişim, o günkü Frankfurter kuruyla hesaplanır.
@@ -14,6 +14,31 @@
   //   1. currency-api (fawazahmed0) — her gün güncellenir, 200+ para birimi
   //   2. open.er-api.com — günlük referans
   //   3. frankfurter.dev (ECB) — yedek
+  // Piyasa (serbest piyasa) kurları: Google'ın gösterdiği kurla aynı sınıf.
+  // TCMB/banka gişe kurları değil, gerçek alım-satım piyasası.
+  const MARKET_SOURCES = [
+    {
+      name: 'piyasa (truncgil)',
+      url: 'https://finance.truncgil.com/api/today.json',
+      parse(data) {
+        const r = data && data.Rates;
+        if (!r || !r.USD) return null;
+        const val = (o) => {
+          if (!o) return NaN;
+          const v = Number(String(o.Selling ?? o.Sell ?? '').replace(',', '.'));
+          return Number.isFinite(v) && v > 0 ? v : NaN;
+        };
+        const out = {};
+        Object.keys(DEFAULT_RATES).forEach((code) => {
+          if (code === 'TRY') return;
+          const v = val(r[code]);
+          if (Number.isFinite(v)) out[code] = v;
+        });
+        return Object.keys(out).length >= 2 ? out : null;
+      }
+    }
+  ];
+
   const FX_SOURCES = [
     {
       name: 'currency-api',
@@ -143,7 +168,7 @@
 
   // Yedek (çevrimdışı) kurlar: 11 Aralık 2026, open.er-api.com. Canlı veri gelince
   // bunların yerine gerçek kurlar kullanılır; bayat sabit değer gösterme.
-  const DEFAULT_RATES = { TRY: 1, USD: 51.09, EUR: 55.40, GBP: 66.45, CHF: 59.45, JPY: 0.317, AED: 13.91, SAR: 13.63 };
+  const DEFAULT_RATES = { TRY: 1, USD: 51.21, EUR: 55.50, GBP: 66.42, CHF: 59.67, JPY: 0.318, AED: 13.95, SAR: 13.64 };
   const CURRENCY_NAMES = { TRY: 'Türk Lirası', USD: 'ABD Doları', EUR: 'Euro', GBP: 'İngiliz Sterlini', CHF: 'İsviçre Frangı', JPY: 'Japon Yeni', AED: 'BAE Dirhemi', SAR: 'Suudi Riyali' };
 
   let activeCat = 'uzunluk';
@@ -538,7 +563,7 @@
     fxInFlight = true;
     const timeout = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error('zaman aşımı')), ms));
 
-    for (const src of FX_SOURCES) {
+    for (const src of [...MARKET_SOURCES, ...FX_SOURCES]) {
       try {
         const res = await Promise.race([fetch(src.url, { cache: 'no-store' }), timeout(8000)]);
         if (!res.ok) continue;
@@ -548,8 +573,11 @@
         const next = { TRY: 1 };
         Object.keys(DEFAULT_RATES).forEach((code) => {
           if (code === 'TRY') return;
-          const v = Number(parsed[code]);
-          if (Number.isFinite(v) && v > 0) next[code] = v;
+          let v = Number(parsed[code]);
+          if (!Number.isFinite(v) || v <= 0) return;
+          // Bazı kaynaklar JPY'yi 100 birim üzerinden verir; 1 birime indir
+          if (code === 'JPY' && v < 0.05) v *= 100;
+          next[code] = v;
         });
         if (Object.keys(next).length < 3) continue;
 
