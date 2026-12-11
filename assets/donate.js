@@ -10,7 +10,7 @@
     // Stripe Payment Link (en hızlı yol): dashboard.stripe.com → Ödeme Bağlantıları →
     // Yeni → "Müşteri tutarı kendisi seçsin" → oluşan https://buy.stripe.com/... bağlantısı.
     // Stripe parayı doğrudan senin Stripe bakiyene alır, haftalık banka hesabına yatırır.
-    stripe: "",
+    stripe: "https://buy.stripe.com/test_aFa14h9VKeW30LR1c0eQM00",
 
     // PayPal: paypal.me adresin ya da PayPal.me kullanıcı adın.
     // Örnek: "https://paypal.me/adnanpyw" veya "adnanpyw"
@@ -59,23 +59,6 @@
   function init() {
     var box = $("destek");
     if (!box) return;
-
-    /* --- Stripe --- */
-    if (stBtn) {
-      if (HESAP.stripe) {
-        stBtn.href = HESAP.stripe;
-        stBtn.removeAttribute("aria-disabled");
-        stBtn.removeAttribute("data-placeholder");
-      } else {
-        stBtn.setAttribute("href", "#");
-        stBtn.setAttribute("aria-disabled", "true");
-        stBtn.setAttribute("data-placeholder", "1");
-        stBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          toast("Stripe bağlantısı henüz eklenmedi.", "warn");
-        });
-      }
-    }
 
     /* --- Stripe --- */
     var stBtn = $("stripeLink");
