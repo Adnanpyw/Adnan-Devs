@@ -1,6 +1,6 @@
 {
   "name": "PDF Metin Çıkarma — Adnan Devs",
-  "short_name": "PDF",
+  "short_name": "PDF Metin Çı",
   "description": "PDF sayfalarındaki metni çıkar, kopyala veya indir. Tamamen cihazında çalışır.",
   "start_url": "./index.html",
   "scope": "./",

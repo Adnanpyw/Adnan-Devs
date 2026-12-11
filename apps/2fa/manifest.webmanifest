@@ -1,6 +1,6 @@
 {
   "name": "İki Adımlı Doğrulama — Adnan Devs",
-  "short_name": "İki",
+  "short_name": "İki Adımlı D",
   "description": "TOTP kodları üret; hesaplarını QR ile ekle, kodlar cihazında kalsın.",
   "start_url": "./index.html",
   "scope": "./",

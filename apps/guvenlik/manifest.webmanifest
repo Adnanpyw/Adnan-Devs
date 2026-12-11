@@ -1,6 +1,6 @@
 {
   "name": "Parola Sağlık Taraması — Adnan Devs",
-  "short_name": "Parola",
+  "short_name": "Parola Sağlı",
   "description": "Parolalarını cihazda tarayarak tekrar eden, zayıf ve eski olanları bul.",
   "start_url": "./index.html",
   "scope": "./",

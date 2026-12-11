@@ -1,6 +1,6 @@
 {
   "name": "Favicon Üretici — Adnan Devs",
-  "short_name": "Favicon",
+  "short_name": "Favicon Üret",
   "description": "Bir görselden 16–512 px favicon ve apple-touch-icon seti üret, ZIP indir.",
   "start_url": "./index.html",
   "scope": "./",

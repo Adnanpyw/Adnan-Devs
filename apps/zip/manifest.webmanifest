@@ -1,6 +1,6 @@
 {
   "name": "Arşiv Aç & Sıkıştır — Adnan Devs",
-  "short_name": "Arşiv",
+  "short_name": "Arşiv Aç & S",
   "description": "ZIP dosyalarını aç, seçtiğin dosyaları ZIP olarak indir. Dosyalar cihazından çıkmaz.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,6 +1,6 @@
 {
   "name": "Lorem & Metin Üretici — Adnan Devs",
-  "short_name": "Lorem",
+  "short_name": "Lorem & Meti",
   "description": "Türkçe veya Latince dolgu metni, cümle ve paragraf sayısı seçerek üret.",
   "start_url": "./index.html",
   "scope": "./",

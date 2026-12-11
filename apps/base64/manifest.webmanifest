@@ -1,6 +1,6 @@
 {
   "name": "Base64 & URL Kodlayıcı — Adnan Devs",
-  "short_name": "Base64",
+  "short_name": "Base64 & URL",
   "description": "Metin ve dosyaları Base64'e çevir, URL kodla veya çöz.",
   "start_url": "./index.html",
   "scope": "./",

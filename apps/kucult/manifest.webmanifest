@@ -1,6 +1,6 @@
 {
   "name": "Boyutlandırıcı — Adnan Devs",
-  "short_name": "Boyutlandırıcı",
+  "short_name": "Boyutlandırı",
   "description": "Fotoğrafları tam piksel ölçüsüne getir; kırp, döndür, oranla ve indir.",
   "start_url": "./index.html",
   "scope": "./",

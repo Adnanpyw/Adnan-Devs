@@ -1,6 +1,6 @@
 {
   "name": "Hash & Şifreleme — Adnan Devs",
-  "short_name": "Hash",
+  "short_name": "Hash & Şifre",
   "description": "SHA-256/512 ve MD5 özeti al; metni AES-256 ile şifrele ve geri çöz.",
   "start_url": "./index.html",
   "scope": "./",

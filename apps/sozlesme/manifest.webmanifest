@@ -1,6 +1,6 @@
 {
   "name": "Sözleşme Şablonları — Adnan Devs",
-  "short_name": "Sözleşme",
+  "short_name": "Sözleşme Şab",
   "description": "Kira, hizmet ve gizlilik sözleşmesi şablonlarını doldur, yazdır veya PDF al.",
   "start_url": "./index.html",
   "scope": "./",

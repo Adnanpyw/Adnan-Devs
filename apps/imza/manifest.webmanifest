@@ -1,6 +1,6 @@
 {
   "name": "PDF İmza & Damga — Adnan Devs",
-  "short_name": "PDF",
+  "short_name": "PDF İmza & D",
   "description": "PDF'e el yazısı imza çiz, tarih damgası bas ve indir. Dosya sunucuya gitmez.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,6 +1,6 @@
 {
   "name": "JWT Çözümleyici — Adnan Devs",
-  "short_name": "JWT",
+  "short_name": "JWT Çözümley",
   "description": "Token'ı çöz, header ve payload alanlarını süreleriyle birlikte incele.",
   "start_url": "./index.html",
   "scope": "./",

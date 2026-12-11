@@ -1,6 +1,6 @@
 {
   "name": "Regex Test Aracı — Adnan Devs",
-  "short_name": "Regex",
+  "short_name": "Regex Test A",
   "description": "Düzenli ifadeyi canlı test et, eşleşmeleri vurgula ve açıklamasını al.",
   "start_url": "./index.html",
   "scope": "./",

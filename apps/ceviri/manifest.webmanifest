@@ -1,6 +1,6 @@
 {
   "name": "Yazım & Düzeltme — Adnan Devs",
-  "short_name": "Yazım",
+  "short_name": "Yazım & Düze",
   "description": "Fazla boşlukları, yinelenen satırları ve karışık harfleri tek tıkla düzelt.",
   "start_url": "./index.html",
   "scope": "./",

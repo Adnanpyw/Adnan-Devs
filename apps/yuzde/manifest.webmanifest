@@ -1,6 +1,6 @@
 {
   "name": "Yüzde & İndirim — Adnan Devs",
-  "short_name": "Yüzde",
+  "short_name": "Yüzde & İndi",
   "description": "Yüzde artış/azalış, indirimli fiyat, KDV dahil/hariç hesapla.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,6 +1,6 @@
 {
   "name": "Vade & Mevduat — Adnan Devs",
-  "short_name": "Vade",
+  "short_name": "Vade & Mevdu",
   "description": "Mevduat getirisini, stopaj kesintisini ve vade sonu tutarı hesapla.",
   "start_url": "./index.html",
   "scope": "./",

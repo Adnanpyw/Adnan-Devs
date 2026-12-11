@@ -1,6 +1,6 @@
 {
   "name": "JSON Biçimlendirici — Adnan Devs",
-  "short_name": "JSON",
+  "short_name": "JSON Biçimle",
   "description": "JSON'u güzelleştir, küçült, doğrula ve alan ağacını incele.",
   "start_url": "./index.html",
   "scope": "./",

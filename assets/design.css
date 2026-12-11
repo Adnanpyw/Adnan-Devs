@@ -1307,3 +1307,47 @@ html[data-theme="dark"] .app-icon {
   .doc-card { padding: 24px 18px; border-radius: var(--r-md); }
   .legal { padding: 18px 14px 60px; }
 }
+
+/* ---------- Bağış / destek ---------- */
+.donate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 18px;
+  align-items: start;
+}
+.donate-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px;
+}
+.donate-card h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.donate-card p { margin: 0 0 12px; color: var(--muted); line-height: 1.65; font-size: .93rem; }
+.donate-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+.donate-list li { margin-bottom: 6px; }
+.donate-main { border-color: var(--brand-soft, var(--line)); box-shadow: 0 12px 40px -22px var(--ring); }
+.donate-methods { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 12px; }
+.pay-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--bg-soft, rgba(255,255,255,.02));
+}
+.pay-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pay-info strong { display: block; font-size: .93rem; }
+.pay-info .tiny { display: block; margin-top: 2px; }
+.pay-logo {
+  width: 34px; height: 34px; border-radius: 10px; flex: 0 0 34px;
+  display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--brand), var(--brand-dark));
+  color: #fff; font-weight: 700; font-size: 15px;
+}
+.donate-warn {
+  margin: 0; font-size: .8rem; color: var(--muted);
+  border-left: 3px solid var(--brand); padding-left: 10px;
+}
+.donate-warn code { font-size: .78rem; }
+@media (max-width: 860px) {
+  .donate-grid { grid-template-columns: 1fr; }
+  .pay-row { flex-direction: column; align-items: stretch; }
+  .pay-row .btn { width: 100%; }
+}

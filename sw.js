@@ -1,9 +1,9 @@
 'use strict';
 /* Adnan Devs — site service worker (ağ öncelikli, çevrimdışı yedek) */
-const CACHE = 'adnan-devs-v11';
+const CACHE = 'adnan-devs-v12';
 const SHELL = [
   './', './index.html', './assets/design.css', './assets/i18n.js', './assets/theme.js',
-  './assets/auth.js', './assets/apps.js', './assets/home.js', './ads.js',
+  './assets/auth.js', './assets/apps.js', './assets/home.js', './assets/donate.js', './ads.js',
   './ads.txt', './robots.txt', './privacy.html', './manifest.webmanifest', './favicon.svg',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];

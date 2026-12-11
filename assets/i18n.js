@@ -398,7 +398,8 @@
 
     root.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
-      var val = t(key, null);
+      var inline = el.getAttribute("data-" + lang);
+      var val = inline != null ? inline : t(key, null);
       if (val == null) return;
       var attr = el.getAttribute("data-i18n-attr");
       if (attr) el.setAttribute(attr, val);

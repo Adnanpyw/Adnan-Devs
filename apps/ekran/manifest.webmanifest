@@ -1,6 +1,6 @@
 {
   "name": "Ekran Görüntüsü Aracı — Adnan Devs",
-  "short_name": "Ekran",
+  "short_name": "Ekran Görünt",
   "description": "Ekran görüntüsünü kırp, oklarla işaretle, bulanıklaştır ve indir.",
   "start_url": "./index.html",
   "scope": "./",
