@@ -76,11 +76,12 @@
     <section id="fxPanel" class="card hidden">
       <div class="panel-header">
         <h3>Döviz Dönüştürücü</h3>
-        <span id="fxBadge" class="muted tiny">Kur verisi: sabit referans</span>
+        <span id="fxBadge" class="muted tiny">Kur verisi: yükleniyor…</span>
       </div>
       <p class="muted tiny">
-        Güncel kurlar canlı servisten çekilemediğinde aşağıdaki referans değerler kullanılır;
-        kendi kurlarını yazıp kaydedebilirsin. Tüm hesaplar cihazında yapılır.
+        Kurlar <strong>10 saniyede bir</strong> canlı güncellenir (open.er-api.com; yedek frankfurter.dev).
+        Yeşil ▲ yükseliş, kırmızı ▼ düşüş: <strong>son 24 saatteki</strong> değişim, bu cihazda tutulan kur kayıtlarına göre.
+        Bağlantı yoksa son bilinen kurlar kullanılır.
       </p>
       <div class="convert-row">
         <label class="field">
@@ -97,6 +98,10 @@
         </label>
       </div>
       <div class="result-big" id="fxResult">—</div>
+      <div id="fxChanges" class="chg-strip" aria-label="Son 24 saatteki kur değişimi"></div>
+      <div class="action-row">
+        <button id="refreshFxBtn" class="btn btn-secondary" type="button">↻ Şimdi Güncelle</button>
+      </div>
       <details class="rate-editor">
         <summary>Kurları düzenle (1 birim = ? TRY)</summary>
         <div id="rateGrid" class="rate-grid"></div>

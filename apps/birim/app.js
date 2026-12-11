@@ -3,6 +3,16 @@
 
   const $ = (id) => document.getElementById(id);
   const RATES_KEY = 'birim_fx_rates_v1';
+  const LIVE_KEY = 'birim_fx_live_v1';
+  const HISTORY_KEY = 'birim_fx_history_v1';
+  const REFRESH_MS = 10000;
+  const HISTORY_MAX_AGE = 24 * 60 * 60 * 1000;
+  // 24 saatten yeni kayıt yoksa değişim, o günkü Frankfurter kuruyla hesaplanır.
+  const DAILY_KEY = (code) => `birim_fx_day_v2_${code}`;
+  const FX_ENDPOINTS = [
+    'https://open.er-api.com/v6/latest/TRY',
+    'https://api.frankfurter.dev/v1/latest?base=TRY&symbols=USD,EUR,GBP,CHF,JPY,AED,SAR'
+  ];
 
   /* ---------------------------- birim tabloları ------------------------ */
   // factor: 1 birim = factor * taban birim
@@ -102,6 +112,9 @@
 
   let activeCat = 'uzunluk';
   let rates = loadRates();
+  let liveState = loadLive();
+  let fxTimer = null;
+  let fxInFlight = false;
 
   /* ------------------------------ yardımcılar ------------------------- */
   function showToast(msg) {
@@ -136,6 +149,159 @@
     } catch {
       return { ...DEFAULT_RATES };
     }
+  }
+
+  /* ------------------------- canlı kur yardımcıları -------------------- */
+  // Kaynaklar 1 TRY = ? döviz verir; uygulama 1 döviz = ? TRY tutar.
+  function loadLive() {
+    try {
+      const raw = localStorage.getItem(LIVE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.rates ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveLive(next) {
+    liveState = next;
+    try { localStorage.setItem(LIVE_KEY, JSON.stringify(next)); } catch { /* yoksay */ }
+  }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      const cutoff = Date.now() - HISTORY_MAX_AGE;
+      const clean = {};
+      Object.entries(parsed || {}).forEach(([code, points]) => {
+        const kept = (Array.isArray(points) ? points : [])
+          .filter((p) => Array.isArray(p) && p[0] >= cutoff && Number.isFinite(p[1]));
+        if (kept.length) clean[code] = kept;
+      });
+      return clean;
+    } catch {
+      return {};
+    }
+  }
+
+  // Her ölçümde son 24 saatin geçmişine bir nokta ekler.
+  function pushHistory(nextRates) {
+    const history = loadHistory();
+    const now = Date.now();
+    Object.entries(nextRates).forEach(([code, value]) => {
+      if (code === 'TRY' || !Number.isFinite(value) || value <= 0) return;
+      const points = history[code] || [];
+      const last = points[points.length - 1];
+      if (last && now - last[0] < 30000 && last[1] === value) return;
+      points.push([now, value]);
+      history[code] = points.slice(-600);
+    });
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(history)); } catch { /* yoksay */ }
+  }
+
+  // 24 saatlik değişim: en eski noktaya (yoksa bir önceki ölçüme) göre.
+  function change24h(code) {
+    const history = loadHistory();
+    const points = history[code];
+    const current = rates[code];
+    if (!Number.isFinite(current) || current <= 0) return null;
+    let base = null;
+    if (points && points.length > 1) {
+      base = points[0][1];
+    } else if (liveState && liveState.previous && Number.isFinite(liveState.previous[code])) {
+      base = liveState.previous[code];
+    }
+    if (!base || base <= 0 || base === current) return null;
+    const diff = current - base;
+    return { diff, pct: (diff / base) * 100, base };
+  }
+
+  /* ------------------- dünkü kur (Frankfurter geçmişi) ---------------- */
+  // Cihazda 24 saatlik kayıt yoksa, dünkü resmî kuru tek sefer çekip saklarız;
+  // böylece siteyi ilk kez açan da yeşil/kırmızı değişimi görür.
+  function yesterdayIso() {
+    const d = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function cachedDay(code) {
+    try {
+      const raw = localStorage.getItem(DAILY_KEY(code));
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      if (!p || p.date !== yesterdayIso() || !Number.isFinite(p.rate) || p.rate <= 0) return null;
+      return p.rate;
+    } catch {
+      return null;
+    }
+  }
+
+  // Yaklaşık (EUR çaprazından türetilmiş) taban mı?
+  function isApproxDay(code) {
+    try {
+      const raw = localStorage.getItem(DAILY_KEY(code));
+      if (!raw) return false;
+      const p = JSON.parse(raw);
+      return !!p && p.exact === false;
+    } catch {
+      return false;
+    }
+  }
+
+  async function fetchDayRates() {
+    const day = yesterdayIso();
+    const need = Object.keys(DEFAULT_RATES).filter((c) => c !== 'TRY' && cachedDay(c) === null);
+    if (!need.length) return;
+
+    const save = (ratesObj, exact) => {
+      let saved = 0;
+      Object.entries(ratesObj || {}).forEach(([code, perTry]) => {
+        if (!Number.isFinite(perTry) || perTry <= 0) return;
+        // Yaklaşık kayıt, elimizdeki kesin kaydın üzerine yazmasın
+        if (!exact && cachedDay(code) !== null && !isApproxDay(code)) return;
+        try {
+          localStorage.setItem(DAILY_KEY(code), JSON.stringify({ date: day, rate: 1 / perTry, exact: !!exact }));
+          saved++;
+        } catch { /* yoksay */ }
+      });
+      return saved;
+    };
+
+    // 1) Doğrudan TRY tabanlı geçmiş (en geniş para birimi listesi)
+    try {
+      const res = await fetch(`https://api.frankfurter.dev/v1/${day}?base=TRY&symbols=${need.join(',')}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        // Kaynak yalnızca birkaç para birimi dönebilir; eksik kalanlar için devam et
+        save(data && data.rates, true);
+        if (!need.some((c) => cachedDay(c) === null)) return;
+      }
+    } catch { /* sıradaki yöntem */ }
+
+    // 2) EUR tabanlı geçmiş → TRY çapraz kuru (ECB: AED/SAR kapsam dışı)
+    try {
+      const res = await fetch(`https://api.frankfurter.dev/v1/${day}?base=EUR&symbols=TRY`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const tryPerEur = data && data.rates && Number(data.rates.TRY);
+      if (!Number.isFinite(tryPerEur) || tryPerEur <= 0) return;
+      const todayTryPerEur = rates.EUR;
+      if (!Number.isFinite(todayTryPerEur) || todayTryPerEur <= 0) return;
+      // ECB geçmişi yalnızca TRY/EUR verir; diğerleri için EUR'nun dünkü hareketini uygula
+      const shift = tryPerEur / todayTryPerEur;
+      const approx = {};
+      need.forEach((code) => { approx[code] = (1 / rates[code]) * shift; });
+      save(approx, false);
+    } catch { /* geçmiş kur alınamadı */ }
+  }
+
+  // Değişim tabanı: önce cihazdaki 24 saatlik kayıtlar, sonra dünkü resmî kur.
+  function baseRate(code) {
+    const ch = change24h(code);
+    if (ch) return ch.base;
+    return cachedDay(code);
   }
 
   /* -------------------------- sıcaklık formülleri ---------------------- */
@@ -259,15 +425,116 @@
       toSel.value = 'TRY';
     }
     renderRateGrid();
+    renderFxBadge();
     updateFx();
+  }
+
+  function changeHtml(code) {
+    const current = rates[code];
+    const base = baseRate(code);
+    if (!Number.isFinite(current) || !base || base <= 0 || base === current) {
+      return '<span class="chg flat" title="24 saatlik değişim için henüz veri yok">—</span>';
+    }
+    const diff = current - base;
+    const pct = (diff / base) * 100;
+    const up = diff > 0;
+    const cls = up ? 'up' : diff < 0 ? 'down' : 'flat';
+    const arrow = up ? '▲' : diff < 0 ? '▼' : '•';
+    const sign = up ? '+' : '';
+    const approx = isApproxDay(code) && !change24h(code) ? '~' : '';
+    return `<span class="chg ${cls}" title="24 saatte ${approx}${sign}${fmt(diff, 4)} ₺${approx ? ' (yaklaşık)' : ''}">${arrow} ${approx}${sign}${fmt(pct, 2)}%</span>`;
   }
 
   function renderRateGrid() {
     $('rateGrid').innerHTML = Object.keys(DEFAULT_RATES).map((code) => `
       <label class="rate-item">
-        <span>${code}</span>
+        <span class="rate-top"><span>${code}</span>${changeHtml(code)}</span>
         <input type="text" inputmode="decimal" data-rate="${code}" value="${String(rates[code]).replace('.', ',')}" />
       </label>`).join('');
+    renderChangeStrip();
+  }
+
+  // Döviz panelindeki yeşil/kırmızı 24 saatlik değişim kartları
+  function renderChangeStrip() {
+    const box = $('fxChanges');
+    if (!box) return;
+    box.innerHTML = Object.keys(DEFAULT_RATES)
+      .filter((code) => code !== 'TRY')
+      .map((code) => `<div class="chg-card">
+        <span class="chg-code">${code}</span>
+        <span class="chg-rate">${fmt(rates[code], 4)} ₺</span>
+        ${changeHtml(code)}
+      </div>`).join('');
+  }
+
+  function renderFxBadge() {
+    const badge = $('fxBadge');
+    if (!badge) return;
+    if (!liveState) {
+      badge.textContent = 'Kur verisi: referans (canlı bağlantı yok)';
+      badge.className = 'muted tiny';
+      return;
+    }
+    const when = new Date(liveState.updatedAt).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    if (Date.now() - liveState.updatedAt > 120000) {
+      badge.textContent = `Canlı kur: son güncelleme ${when} · bağlantı bekleniyor`;
+      badge.className = 'muted tiny';
+    } else {
+      badge.textContent = `Canlı kur · ${when} · 10 sn'de bir`;
+      badge.className = 'tiny live-badge';
+    }
+  }
+
+  // Canlı kurları çeker: open.er-api.com (ana), frankfurter.dev (yedek).
+  async function fetchLiveRates() {
+    if (fxInFlight) return false;
+    fxInFlight = true;
+    const timeout = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error('zaman aşımı')), ms));
+
+    for (const url of FX_ENDPOINTS) {
+      try {
+        const res = await Promise.race([fetch(url, { cache: 'no-store' }), timeout(8000)]);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const base = data.base_code || data.base;
+        if (base !== 'TRY' || !data.rates) continue;
+
+        const next = { TRY: 1 };
+        Object.keys(DEFAULT_RATES).forEach((code) => {
+          if (code === 'TRY') return;
+          const perTry = Number(data.rates[code]);
+          if (Number.isFinite(perTry) && perTry > 0) next[code] = 1 / perTry;
+        });
+        if (Object.keys(next).length < 3) continue;
+
+        const previous = (liveState && liveState.rates) || null;
+        pushHistory(next);
+        saveLive({ rates: next, previous, updatedAt: Date.now(), source: url });
+        rates = { ...next };
+        try { localStorage.removeItem(RATES_KEY); } catch { /* yoksay */ }
+        renderRateGrid();
+        renderFxBadge();
+        updateFx();
+        fxInFlight = false;
+        return true;
+      } catch {
+        /* sıradaki kaynağı dene */
+      }
+    }
+
+    fxInFlight = false;
+    renderFxBadge();
+    return false;
+  }
+
+  function startLiveLoop() {
+    fetchDayRates().then(() => { renderRateGrid(); });
+    fetchLiveRates();
+    if (fxTimer) clearInterval(fxTimer);
+    fxTimer = setInterval(() => {
+      if (document.hidden) return; // sekme arkada kalınca boşa istek atma
+      fetchLiveRates();
+    }, REFRESH_MS);
   }
 
   function updateFx() {
@@ -286,7 +553,7 @@
 
   $('fxAmount').addEventListener('input', updateFx);
   $('fxFrom').addEventListener('change', updateFx);
-  $('fxTo').addEventListener('change', updateFx);
+  $('fxTo').addEventListener('change', () => { updateFx(); renderChangeStrip(); });
 
   $('saveRatesBtn').addEventListener('click', () => {
     const next = { ...rates };
@@ -307,15 +574,36 @@
     } catch {
       showToast('Kurlar kaydedilemedi.');
     }
+    renderRateGrid();
     updateFx();
   });
 
   $('resetRatesBtn').addEventListener('click', () => {
-    rates = { ...DEFAULT_RATES };
     try { localStorage.removeItem(RATES_KEY); } catch { /* yoksay */ }
+    try { localStorage.removeItem(LIVE_KEY); } catch { /* yoksay */ }
+    try { localStorage.removeItem(HISTORY_KEY); } catch { /* yoksay */ }
+    liveState = null;
+    rates = { ...DEFAULT_RATES };
     renderRateGrid();
+    renderFxBadge();
     updateFx();
-    showToast('Referans kurlara dönüldü.');
+    startLiveLoop();
+    showToast('Referans kurlara dönüldü; canlı kur yeniden çekiliyor.');
+  });
+
+  const refreshBtn = $('refreshFxBtn');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', async () => {
+      refreshBtn.disabled = true;
+      const ok = await fetchLiveRates();
+      refreshBtn.disabled = false;
+      showToast(ok ? 'Kurlar güncellendi.' : 'Canlı kura ulaşılamadı; son bilinen kurlar kullanılıyor.');
+    });
+  }
+
+  // Sekmeye geri dönünce hemen tazele
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Date.now() - ((liveState && liveState.updatedAt) || 0) > REFRESH_MS) fetchLiveRates();
   });
 
   /* ------------------------------ yakıt ------------------------------- */
@@ -345,4 +633,11 @@
   fillUnitSelects('uzunluk');
   updateConversion();
   $('fxNote').textContent = '';
+
+  // Canlı kur: son bilinen değeri hemen göster, sonra 10 sn'de bir yenile
+  if (liveState && liveState.rates) rates = { ...liveState.rates };
+  renderRateGrid();
+  renderFxBadge();
+  updateFx();
+  startLiveLoop();
 })();
