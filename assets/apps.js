@@ -10,14 +10,15 @@ window.AD_APPS = [
     cat: "security",
     status: "live",
     icon: "./apps/link/icon-192.png",
+    featured: true,
     short: "LINK",
     url: "./apps/link/index.html",
     name: { tr: "Link Okuyucu", en: "Link Inspector" },
     desc: {
-      tr: "Bağlantıyı parçala, güvenlik puanını ölç: marka taklidi, @ hilesi, kısa link, riskli uzantı ve takip parametreleri. Cihazında.",
+      tr: "Link sağlam mı, sahte mi? Güvenlik puanını ölç: oltalama, marka taklidi, @ hilesi, kısa link, riskli uzantı, takip parametreleri. Cihazında.",
       en: "Break a link apart and score it: brand spoofing, @ trick, shorteners, risky TLDs and tracking parameters. On your device."
     },
-    tags: { tr: ["Güvenlik puanı", "Oltalama", "Takip temizle"], en: ["Safety score", "Phishing", "Clean tracking"] }
+    tags: { tr: ["Güvenlik puanı", "Sahte link", "Oltalama"], en: ["Safety score", "Fake link", "Phishing"] }
   },
   /* ---------- BELGE & PDF ---------- */
   {

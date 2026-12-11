@@ -79,7 +79,9 @@
     grid.innerHTML = items.map(function (a) {
       var live = a.status === "live";
       var pill = live
-        ? '<span class="pill pill-live">' + escapeHtml(T("apps.status.live")) + "</span>"
+        ? (a.featured
+            ? '<span class="pill pill-hot">★ ' + escapeHtml(T("apps.featured")) + "</span>"
+            : '<span class="pill pill-live">' + escapeHtml(T("apps.status.live")) + "</span>")
         : '<span class="pill pill-soon">' + escapeHtml(T("apps.status.soon")) + "</span>";
 
       var icon = a.icon
@@ -101,7 +103,7 @@
             escapeHtml(T("apps.soon")) + "</span></div>";
 
       return (
-        '<article class="app-card" data-id="' + escapeHtml(a.id) + '">' +
+        '<article class="app-card' + (a.featured ? " app-card-featured" : "") + '" data-id="' + escapeHtml(a.id) + '">' +
           '<div class="app-card-top">' +
             '<div class="app-icon">' + icon + "</div>" + pill +
           "</div>" +
