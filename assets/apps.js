@@ -4,6 +4,21 @@
    status: "live"   ·   cat: doc|security|dev|image|calc|text
    ============================================================ */
 window.AD_APPS = [
+  /* ---------- GÜVENLİK / ANALİZ ---------- */
+  {
+    id: "link",
+    cat: "security",
+    status: "live",
+    icon: "./apps/link/icon-192.png",
+    short: "LINK",
+    url: "./apps/link/index.html",
+    name: { tr: "Link Okuyucu", en: "Link Inspector" },
+    desc: {
+      tr: "Bağlantıyı parçala, güvenlik puanını ölç: marka taklidi, @ hilesi, kısa link, riskli uzantı ve takip parametreleri. Cihazında.",
+      en: "Break a link apart and score it: brand spoofing, @ trick, shorteners, risky TLDs and tracking parameters. On your device."
+    },
+    tags: { tr: ["Güvenlik puanı", "Oltalama", "Takip temizle"], en: ["Safety score", "Phishing", "Clean tracking"] }
+  },
   /* ---------- BELGE & PDF ---------- */
   {
     id: "pdf",
