@@ -1,18 +1,1 @@
-// Eski kök Service Worker önbelleğini temizler ve kendini kaldırır.
-self.addEventListener('install', () => {
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
-      .then(() => self.registration.unregister())
-      .then(() => self.clients.matchAll({ type: 'window' }))
-      .then((clients) => {
-        clients.forEach((client) => {
-          client.navigate(client.url);
-        });
-      })
-  );
-});
+Ly8gQWRuYW4gRGV2cyBhbmEgc2l0ZXNpIHNlcnZpY2Ugd29ya2VyOiBzYXlmYWxhcsSxIGHEny3Dtm5jZWxpa2xpIMO2bmJlbGxlxJ9lIGFsxLFyLAovLyBiw7Z5bGVjZSBzaXRlIMOnZXZyaW1kxLHFn8SxeWtlbiBkZSBhw6fEsWzEsXIgdmUgZ8O8bmNlbGxlbWVsZXIgYW7EsW5kYSBnZWxpci4KY29uc3QgQ0FDSEVfTkFNRSA9ICdhZG5hbi1kZXZzLXYzJzsKY29uc3QgU0hFTEwgPSBbCiAgJy4vJywKICAnLi9pbmRleC5odG1sJywKICAnLi9zdHlsZXMuY3NzJywKICAnLi9hcHAuanMnLAogICcuL3ByaXZhY3kuaHRtbCcsCiAgJy4vYXBwcy9rYXNhL2ljb24uc3ZnJwpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgKGV2ZW50KSA9PiB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEVfTkFNRSkKICAgICAgLnRoZW4oKGNhY2hlKSA9PiBQcm9taXNlLmFsbFNldHRsZWQoU0hFTEwubWFwKCh1KSA9PiBjYWNoZS5hZGQodSkpKSkKICAgICAgLnRoZW4oKCkgPT4gc2VsZi5za2lwV2FpdGluZygpKQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIChldmVudCkgPT4gewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkKICAgICAgLnRoZW4oKGtleXMpID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKChrKSA9PiBrICE9PSBDQUNIRV9OQU1FKS5tYXAoKGspID0+IGNhY2hlcy5kZWxldGUoaykpKSkKICAgICAgLnRoZW4oKCkgPT4gc2VsZi5jbGllbnRzLmNsYWltKCkpCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2ZldGNoJywgKGV2ZW50KSA9PiB7CiAgY29uc3QgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICBjb25zdCB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwogIGlmICh1cmwub3JpZ2luICE9PSBzZWxmLmxvY2F0aW9uLm9yaWdpbikgcmV0dXJuOwoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGZldGNoKHJlcSkKICAgICAgLnRoZW4oKHJlcykgPT4gewogICAgICAgIGNvbnN0IGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRV9OQU1FKS50aGVuKChjKSA9PiBjLnB1dChyZXEsIGNvcHkpKS5jYXRjaCgoKSA9PiB7fSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkKICAgICAgLmNhdGNoKCgpID0+IGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oKGhpdCkgPT4gaGl0IHx8IGNhY2hlcy5tYXRjaCgnLi9pbmRleC5odG1sJykpKQogICk7Cn0pOwo=
