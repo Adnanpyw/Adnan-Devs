@@ -5,14 +5,47 @@
   const RATES_KEY = 'birim_fx_rates_v1';
   const LIVE_KEY = 'birim_fx_live_v1';
   const HISTORY_KEY = 'birim_fx_history_v1';
-  const APP_VERSION = '2026-12-11-canli-kur-2';
+  const APP_VERSION = '2026-12-11-canli-kur-4';
   const REFRESH_MS = 10000;
   const HISTORY_MAX_AGE = 24 * 60 * 60 * 1000;
   // 24 saatten yeni kayıt yoksa değişim, o günkü Frankfurter kuruyla hesaplanır.
   const DAILY_KEY = (code) => `birim_fx_day_v2_${code}`;
-  const FX_ENDPOINTS = [
-    'https://open.er-api.com/v6/latest/TRY',
-    'https://api.frankfurter.dev/v1/latest?base=TRY&symbols=USD,EUR,GBP,CHF,JPY,AED,SAR'
+  // Canlı kur kaynakları (hepsi CORS destekli, anahtarsız). Sırayla denenir:
+  //   1. currency-api (fawazahmed0) — her gün güncellenir, 200+ para birimi
+  //   2. open.er-api.com — günlük referans
+  //   3. frankfurter.dev (ECB) — yedek
+  const FX_SOURCES = [
+    {
+      name: 'currency-api',
+      url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/try.json',
+      parse(data) {
+        const r = data && data.try;
+        if (!r) return null;
+        const out = {};
+        Object.keys(r).forEach((code) => { out[code.toUpperCase()] = 1 / Number(r[code]); });
+        return out;
+      }
+    },
+    {
+      name: 'open.er-api.com',
+      url: 'https://open.er-api.com/v6/latest/TRY',
+      parse(data) {
+        if (!data || (data.base_code || data.base) !== 'TRY' || !data.rates) return null;
+        const out = {};
+        Object.entries(data.rates).forEach(([code, perTry]) => { out[code] = 1 / Number(perTry); });
+        return out;
+      }
+    },
+    {
+      name: 'frankfurter.dev',
+      url: 'https://api.frankfurter.dev/v1/latest?base=TRY&symbols=USD,EUR,GBP,CHF,JPY,AED,SAR',
+      parse(data) {
+        if (!data || !data.rates) return null;
+        const out = {};
+        Object.entries(data.rates).forEach(([code, perTry]) => { out[code] = 1 / Number(perTry); });
+        return out;
+      }
+    }
   ];
 
   /* ---------------------------- birim tabloları ------------------------ */
@@ -110,12 +143,13 @@
 
   // Yedek (çevrimdışı) kurlar: 11 Aralık 2026, open.er-api.com. Canlı veri gelince
   // bunların yerine gerçek kurlar kullanılır; bayat sabit değer gösterme.
-  const DEFAULT_RATES = { TRY: 1, USD: 51.17, EUR: 55.25, GBP: 66.26, CHF: 59.29, JPY: 0.317, AED: 13.94, SAR: 13.65 };
+  const DEFAULT_RATES = { TRY: 1, USD: 51.09, EUR: 55.40, GBP: 66.45, CHF: 59.45, JPY: 0.317, AED: 13.91, SAR: 13.63 };
   const CURRENCY_NAMES = { TRY: 'Türk Lirası', USD: 'ABD Doları', EUR: 'Euro', GBP: 'İngiliz Sterlini', CHF: 'İsviçre Frangı', JPY: 'Japon Yeni', AED: 'BAE Dirhemi', SAR: 'Suudi Riyali' };
 
   let activeCat = 'uzunluk';
   let rates = loadRates();
   let liveState = loadLive();
+  let manualOverride = (() => { try { return !!localStorage.getItem(RATES_KEY); } catch { return false; } })();
   let fxTimer = null;
   let fxInFlight = false;
 
@@ -477,6 +511,11 @@
   function renderFxBadge() {
     const badge = $('fxBadge');
     if (!badge) return;
+    if (manualOverride) {
+      badge.textContent = 'Elle girilen kurlar kullanılıyor (canlı güncelleme duraklatıldı)';
+      badge.className = 'muted tiny';
+      return;
+    }
     if (!liveState) {
       badge.textContent = 'Yedek kurlar — canlı veri yükleniyor…';
       badge.className = 'muted tiny';
@@ -487,36 +526,43 @@
       badge.textContent = `Canlı kur: son güncelleme ${when} · bağlantı bekleniyor`;
       badge.className = 'muted tiny';
     } else {
-      badge.textContent = `Canlı kur · ${when} · 10 sn'de bir`;
+      const src = liveState.source ? ` · ${liveState.source}` : '';
+      badge.textContent = `Canlı kur · ${when}${src} · 10 sn'de bir`;
       badge.className = 'tiny live-badge';
     }
   }
 
-  // Canlı kurları çeker: open.er-api.com (ana), frankfurter.dev (yedek).
+  // Canlı kurları çeker: currency-api (ana), open.er-api.com, frankfurter.dev (yedek).
   async function fetchLiveRates() {
     if (fxInFlight) return false;
     fxInFlight = true;
     const timeout = (ms) => new Promise((_, rej) => setTimeout(() => rej(new Error('zaman aşımı')), ms));
 
-    for (const url of FX_ENDPOINTS) {
+    for (const src of FX_SOURCES) {
       try {
-        const res = await Promise.race([fetch(url, { cache: 'no-store' }), timeout(8000)]);
+        const res = await Promise.race([fetch(src.url, { cache: 'no-store' }), timeout(8000)]);
         if (!res.ok) continue;
-        const data = await res.json();
-        const base = data.base_code || data.base;
-        if (base !== 'TRY' || !data.rates) continue;
+        const parsed = src.parse(await res.json());
+        if (!parsed) continue;
 
         const next = { TRY: 1 };
         Object.keys(DEFAULT_RATES).forEach((code) => {
           if (code === 'TRY') return;
-          const perTry = Number(data.rates[code]);
-          if (Number.isFinite(perTry) && perTry > 0) next[code] = 1 / perTry;
+          const v = Number(parsed[code]);
+          if (Number.isFinite(v) && v > 0) next[code] = v;
         });
         if (Object.keys(next).length < 3) continue;
 
         const previous = (liveState && liveState.rates) || null;
         pushHistory(next);
-        saveLive({ rates: next, previous, updatedAt: Date.now(), source: url });
+        if (manualOverride) {
+          // Elle girilen kurlar korunur; sadece durum bilgisi güncellenir
+          saveLive({ rates: next, previous, updatedAt: Date.now(), source: src.name });
+          renderFxBadge();
+          fxInFlight = false;
+          return true;
+        }
+        saveLive({ rates: next, previous, updatedAt: Date.now(), source: src.name });
         rates = { ...next };
         try { localStorage.removeItem(RATES_KEY); } catch { /* yoksay */ }
         renderRateGrid();
@@ -582,13 +628,15 @@
       return;
     }
     rates = next;
+    manualOverride = true;
     try {
       localStorage.setItem(RATES_KEY, JSON.stringify(rates));
-      showToast('Kurlar kaydedildi.');
+      showToast('Kurlar kaydedildi. Canlı güncelleme duraklatıldı.');
     } catch {
       showToast('Kurlar kaydedilemedi.');
     }
     renderRateGrid();
+    renderFxBadge();
     updateFx();
   });
 
@@ -597,6 +645,7 @@
     try { localStorage.removeItem(LIVE_KEY); } catch { /* yoksay */ }
     try { localStorage.removeItem(HISTORY_KEY); } catch { /* yoksay */ }
     liveState = null;
+    manualOverride = false;
     rates = { ...DEFAULT_RATES };
     renderRateGrid();
     renderFxBadge();
