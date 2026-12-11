@@ -87,6 +87,71 @@
     return prev[n];
   }
 
+  /* ---------- yeni alan adı (TLD) listeleri ---------- */
+  const KNOWN_TLD = new Set(["com", "net", "org", "edu", "gov", "mil", "int", "info", "biz", "name", "pro",
+    "io", "co", "ai", "app", "dev", "tech", "me", "tv", "fm", "gg", "xyz", "online", "site", "store",
+    "shop", "blog", "cloud", "page", "link", "live", "news", "space", "website", "world", "zone",
+    "tr", "de", "uk", "us", "fr", "nl", "it", "es", "ru", "jp", "cn", "br", "in", "au", "ca", "ch",
+    "se", "no", "dk", "fi", "pl", "gr", "pt", "ie", "be", "at", "cz", "hu", "ro", "bg", "az", "kz",
+    "sa", "ae", "qa", "il", "eg", "ma", "za", "mx", "ar", "cl", "pe", "id", "my", "sg", "th", "vn",
+    "ph", "kr", "tw", "hk", "nz", "ir", "iq", "pk", "bd", "lk", "ua", "by", "lt", "lv", "ee", "hr",
+    "si", "sk", "rs", "mk", "al", "ge", "am", "cy", "mt", "lu", "is", "ng", "ke", "gh", "tn", "dz",
+    "tk", "ml", "ga", "cf", "gq", "top", "work", "click", "loan", "download", "stream", "zip",
+    "mov", "rest", "buzz", "icu", "cyou", "sbs", "cam", "surf", "monster", "quest", "fit", "beauty",
+    "makeup", "skin", "gift", "win", "bid", "date", "review", "party", "racing", "trade", "science"]);
+
+  /* ---------- güvenilir alan adları (canlı doğrulamada derin analiz) ---------- */
+  const TRUSTED = new Set(["google.com", "youtube.com", "wikipedia.org", "facebook.com", "instagram.com",
+    "x.com", "twitter.com", "github.com", "microsoft.com", "apple.com", "amazon.com", "netflix.com",
+    "linkedin.com", "trendyol.com", "hepsiburada.com", "sahibinden.com", "getir.com", "yemeksepeti.com",
+    "turkiye.gov.tr", "gib.gov.tr", "e-devlet.gov.tr", "ziraatbank.com.tr", "garantibbva.com.tr",
+    "akbank.com", "isbank.com.tr", "yapikredi.com.tr", "halkbank.com.tr", "vakifbank.com.tr",
+    "papara.com", "paycell.com.tr", "ptt.gov.tr", "mhrs.gov.tr", "osym.gov.tr"]);
+
+  /* ---------- alan adı biçim kuralları ---------- */
+  function checkDomainSyntax(host, labels) {
+    const problems = [];
+    if (!/^[a-z0-9.-]+$/.test(host.replace(/^\[|\]$/g, "")) && !/[^\x00-\x7F]/.test(host)) {
+      problems.push("Alan adında geçersiz karakter var (boşluk, _ veya özel işaret).");
+    }
+    for (const l of labels) {
+      if (!l.length) problems.push("Alan adında boş etiket var (art arda nokta).");
+      if (l.length > 63) problems.push("Alan adı etiketi 63 karakterden uzun olamaz.");
+      if (/^-|-$/.test(l)) problems.push("Alan adı etiketi tire ile başlayamaz veya bitemez.");
+    }
+    if (labels.length < 2) problems.push("Alan adında uzantı (nokta) yok. Gerçek bir site olmayabilir.");
+    return problems;
+  }
+
+  /* ---------- canlı internet kontrolü (DNS + HTTPS) ---------- */
+  const dnsCache = {};
+  async function resolveLive(host) {
+    if (dnsCache[host] !== undefined) return dnsCache[host];
+    const out = { resolves: null, method: "" };
+    try {
+      const r = await fetch("https://dns.google/resolve?name=" + encodeURIComponent(host) + "&type=A",
+        { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        out.resolves = !!(j.Answer && j.Answer.some((a) => a.type === 1 || a.type === 28));
+        out.method = "dns";
+      }
+    } catch { /* ağ yok ya da engellendi */ }
+    if (out.resolves === null) {
+      // yedek: doğrudan favicon isteği (DNS + TLS birlikte sınanır)
+      out.resolves = await new Promise((res) => {
+        const img = new Image();
+        const t = setTimeout(() => res(null), 4500);
+        img.onload = () => { clearTimeout(t); res(true); };
+        img.onerror = () => { clearTimeout(t); res(null); };
+        img.src = "https://" + host + "/favicon.ico?_=" + Date.now();
+      });
+      out.method = "favicon";
+    }
+    dnsCache[host] = out;
+    return out;
+  }
+
   /* ---------- asıl analiz ---------- */
   function analyze(raw) {
     const findings = [];
@@ -103,7 +168,21 @@
     let input = String(raw || "").trim();
     if (!input) return null;
 
-    // şema yoksa ekle (kullanıcı "google.com" yazdıysa)
+    /* --- 0. adres biçimi: bu gerçekten bir bağlantı mı? --- */
+    const hasScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(input);
+    const looseScheme = input.match(/^([a-z][a-z0-9+.-]*):(\/\/)?/i);
+    if (looseScheme && !hasScheme) {
+      const sch = looseScheme[1].toLowerCase();
+      if (!["mailto", "tel", "ftp"].includes(sch)) {
+        return { invalid: true, input, reason: "format" };
+      }
+    }
+
+    // boşluk içeren "adres" gerçek bir bağlantı değildir
+    if (/\s/.test(input) && !/^(mailto|tel):/i.test(input)) {
+      return { invalid: true, input, reason: "space" };
+    }
+
     let normalized = input;
     if (!/^[a-z][a-z0-9+.-]*:/i.test(normalized)) normalized = "https://" + normalized;
 
@@ -111,7 +190,20 @@
     try {
       u = new URL(normalized);
     } catch {
-      return { invalid: true, input };
+      return { invalid: true, input, reason: "format" };
+    }
+
+    const rawHost0 = (u.hostname || "").toLowerCase();
+
+    // biçim bozuk (ör. 'https:/x' → alan adı '/' gibi) girdiler
+    if (!rawHost0 || /[^a-z0-9.-[]:]/.test(rawHost0)) {
+      return { invalid: true, input, reason: "format" };
+    }
+
+    // noktasız, uzantısız, localhost benzeri girdiler: alan adı değil
+    const isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?)$/.test(rawHost0);
+    if (!isLocal && rawHost0.indexOf(".") === -1) {
+      return { invalid: true, input, reason: "nodot", host: rawHost0 };
     }
 
     info.raw = input;
@@ -134,6 +226,16 @@
     info.tld = tld;
     info.domain = domain;
     info.subdomain = sub;
+
+    /* --- 0b. alan adı biçimi ve uzantı geçerliliği --- */
+    const syntax = checkDomainSyntax(host, labels);
+    if (syntax.length) {
+      add("bad", "Geçersiz alan adı", syntax[0] + " Bu adres gerçek bir siteyi göstermiyor.", 45);
+    }
+    if (labels.length >= 2 && !KNOWN_TLD.has(tld)) {
+      add("bad", "Tanınmayan uzantı: ." + tld,
+        "Bu uzantı gerçek bir alan adı uzantısı değil. '" + domain + "' diye bir site kayıtlı olmayabilir.", 40);
+    }
 
     /* --- 1. protokol --- */
     if (u.protocol === "http:") {
@@ -289,10 +391,9 @@
     /* --- 14. canlı doğrulama için alan adı bilgisi --- */
     info.registered = registered;
 
-    /* --- 15. HTTPS + iyi işaretler --- */
-    if (u.protocol === "https:" && !findings.some((f) => f.level === "bad")) {
-      score = Math.max(score, 70);
-    }
+    /* --- 15. HTTPS tek başına güven vermez --- */
+    // Önceden HTTPS varsa puan en az 70'e çekiliyordu; bu yüzden var olmayan siteler
+    // bile "güvenli" görünüyordu. Artık yalnızca canlı doğrulama puanı yükseltir.
 
     score = Math.max(0, Math.min(100, Math.round(score)));
 
@@ -309,6 +410,7 @@
 
     return {
       info, findings, score, verdict, verdictClass,
+      host, labels, registered, isIP,
       clean: clean.href,
       trackParams: track,
       params: params.map((p) => ({ key: p, value: u.searchParams.get(p) })),
@@ -387,41 +489,119 @@
   }
 
   /* ---------- canlı doğrulama: alan adı yaşı, sertifika, erişim ---------- */
+  /* ---------- canlı doğrulama: DNS + alan adı kaydı + sertifika ---------- */
   const rdapCache = {};
-  async function liveCheck(registered, href) {
+
+  async function rdapLookup(registered) {
+    if (rdapCache[registered] !== undefined) return rdapCache[registered];
     const out = {};
     try {
-      const r = await fetch("https://rdap.org/domain/" + encodeURIComponent(registered), { headers: { Accept: "application/rdap+json" } });
+      const r = await fetch("https://rdap.org/domain/" + encodeURIComponent(registered), {
+        headers: { Accept: "application/rdap+json" }, cache: "no-store"
+      });
       if (r.ok) {
         const j = await r.json();
-        const ev = (j.events || []).find(e => e.eventAction === "registration");
+        out.registeredOk = true;
+        const ev = (j.events || []).find((e) => e.eventAction === "registration");
         if (ev && ev.eventDate) {
           const d = new Date(ev.eventDate);
           out.ageYears = (Date.now() - d.getTime()) / 31557600000;
           out.registeredAt = d.toISOString().slice(0, 10);
-          const exp = (j.events || []).find(e => e.eventAction === "expiration");
-          if (exp) out.expiresAt = exp.eventDate.slice(0, 10);
+          const exp = (j.events || []).find((e) => e.eventAction === "expiration");
+          if (exp) out.expiresAt = String(exp.eventDate).slice(0, 10);
+          const upd = (j.events || []).find((e) => e.eventAction === "last changed");
+          if (upd) out.updatedAt = String(upd.eventDate).slice(0, 10);
         }
-        const registrar = (j.entities || []).find(e => (e.roles || []).includes("registrar"));
-        if (registrar && registrar.vcardArray) {
-          const fn = registrar.vcardArray[1].find(v => v[0] === "fn");
+        const registrar = (j.entities || []).find((e) => (e.roles || []).includes("registrar"));
+        if (registrar && registrar.vcardArray && registrar.vcardArray[1]) {
+          const fn = registrar.vcardArray[1].find((v) => v[0] === "fn");
           if (fn) out.registrar = fn[3];
         }
-      } else out.ageUnknown = true;
-    } catch { out.ageUnknown = true; }
+        const status = j.status || [];
+        out.domainStatus = status;
+        if (status.some((st) => /clientHold|serverHold|pendingDelete|redemptionPeriod/i.test(st))) {
+          out.held = true;
+        }
+      } else if (r.status === 404) {
+        out.registeredOk = false;
+        out.notFound = true;
+      } else {
+        out.ageUnknown = true;
+      }
+    } catch {
+      out.ageUnknown = true;
+    }
+    rdapCache[registered] = out;
+    return out;
+  }
 
-    // sertifika + erişim (yalnızca HEAD, sayfa açılmaz)
+  async function liveCheck(res) {
+    const out = {};
+    const host = res.host;
+    const registered = res.registered;
+
+    // 1) alan adı gerçekten internette var mı? (DNS)
+    if (!res.isIP) {
+      const dns = await resolveLive(host);
+      out.dns = dns;
+      if (dns.resolves === false) {
+        out.noDns = true;
+      }
+    }
+
+    // 2) alan adı kaydı (RDAP): yaş, kayıt firması, durum
+    if (!res.isIP) {
+      const rd = await rdapLookup(registered);
+      Object.assign(out, rd);
+    }
+
+    // 3) sertifika ve erişim (yalnızca HEAD; sayfa açılmaz, çerez gönderilmez)
     try {
-      const r2 = await fetch(href, { method: "HEAD", redirect: "follow", mode: "cors", cache: "no-store" });
+      const r2 = await fetch(res.info.href, {
+        method: "HEAD", redirect: "follow", mode: "cors", cache: "no-store"
+      });
       out.reachable = true;
       out.status = r2.status;
       out.sslValid = r2.url.indexOf("https://") === 0;
       out.finalUrl = r2.url;
+      if (out.finalUrl && out.finalUrl.indexOf(host) === -1) out.redirectedAway = out.finalUrl;
     } catch {
-      // CORS: tarayıcı bu isteği engelledi; site kapalı olduğu anlamına gelmez
       out.corsBlocked = true;
     }
+
     return out;
+  }
+
+  /* canlı sonuçlarla puanı yeniden hesapla */
+  function applyLive(res, live) {
+    res.live = live;
+    let delta = 0;
+
+    if (live.noDns) delta -= 55;                      // alan adı internette yok
+    else if (live.dns && live.dns.resolves === true) delta += 6;
+
+    if (live.notFound) delta -= 40;                   // kayıt servisi: böyle bir alan adı yok
+    if (live.ageYears !== undefined) {
+      if (live.ageYears < 0.5) delta -= 24;
+      else if (live.ageYears < 1) delta -= 12;
+      else if (live.ageYears >= 3) delta += 5;
+    }
+    if (live.held) delta -= 30;
+    if (live.sslValid === false) delta -= 18;
+    if (live.reachable === false && !live.corsBlocked) delta -= 10;
+    if (live.redirectedAway) delta -= 6;
+
+    res.score = Math.max(0, Math.min(100, Math.round(res.score + delta)));
+    setVerdict(res);
+    return res;
+  }
+
+  function setVerdict(res) {
+    const s = res.score;
+    if (s >= 85) { res.verdict = "%" + s + " güvenli"; res.verdictClass = "good"; res.band = "Güvenli"; }
+    else if (s >= 65) { res.verdict = "%" + s + " güvenli — dikkatli ol"; res.verdictClass = "mid"; res.band = "Dikkatli ol"; }
+    else if (s >= 40) { res.verdict = "%" + s + " güvenli — riskli"; res.verdictClass = "warn"; res.band = "Riskli"; }
+    else { res.verdict = "%" + s + " güvenli — tehlikeli"; res.verdictClass = "bad"; res.band = "Tehlikeli"; }
   }
 
   function render(res) {
@@ -429,8 +609,18 @@
     if (!res) { box.innerHTML = ""; return; }
 
     if (res.invalid) {
-      box.innerHTML = `<div class="card"><p class="bad-text">Bu bir bağlantı gibi görünmüyor: <code>${esc(res.input)}</code></p>
-        <p class="tiny muted">Örnek: <code>https://ornek.com/sayfa?x=1</code></p></div>`;
+      const why = res.reason === "nodot"
+        ? "<strong>" + esc(res.host || res.input) + "</strong> bir alan adı değil: uzantısı (nokta ile .com, .tr gibi) yok. Gerçek bir siteyi göstermiyor."
+        : res.reason === "space"
+          ? "Adreste boşluk var. Bir bağlantıda boşluk olamaz — bu bir site adresi değil."
+          : "Bu bir bağlantı gibi görünmüyor.";
+      box.innerHTML = `<div class="card invalid-card">
+        <div class="invalid-head"><span class="invalid-x">✕</span><div>
+          <strong>Geçerli bir bağlantı değil</strong>
+          <p>${why}</p>
+        </div></div>
+        <p class="tiny muted">Puan verilmedi. Örnek: <code>https://ornek.com/sayfa</code> · <code>trendyol.com</code></p>
+      </div>`;
       return;
     }
 
@@ -472,27 +662,27 @@
           <span>${res.score}</span>
         </div>
         <div class="score-text">
-          <strong>${esc(res.verdict)}</strong>
+          <strong>${esc(LANG === "en" ? "%" + res.score + " " + (VERDICT_EN[res.verdictClass] || "") : res.verdict)}</strong>
           <p>${esc(i.host)}</p>
           <p class="tiny">100 üzerinden güvenlik puanı · ${res.findings.filter(f=>f.level==="bad").length} kritik, ${res.findings.filter(f=>f.level==="warn").length} uyarı</p>
         </div>
       </div>
 
       <div class="card">
-        <div class="panel-header"><h3>Puanı oluşturan 10 sebep</h3>
-          <button class="btn mini" id="liveBtn" type="button">Canlı doğrula</button></div>
+        <div class="panel-header"><h3>${T("reasons")}</h3>
+        </div>
         <p class="tiny muted" style="margin:-4px 0 10px">Aşağıdaki her satır puandan düşen ya da ekleyen bir gerekçedir. Sağdaki sayı, o maddenin puana etkisidir.</p>
         <div class="reason-list">${reasonsHtml}</div>
         <p id="liveOut" class="status-line"></p>
       </div>
 
       <div class="card">
-        <div class="panel-header"><h3>Tüm bulgular</h3><span class="tiny muted">${res.findings.length} bulgu</span></div>
+        <div class="panel-header"><h3>${T("findings")}</h3><span class="tiny muted">${res.findings.length} bulgu</span></div>
         <div class="finding-list">${findingsHtml || '<p class="muted tiny">Kayda değer bir sorun bulunmadı.</p>'}</div>
       </div>
 
       <div class="card">
-        <div class="panel-header"><h3>Adres parçaları</h3>
+        <div class="panel-header"><h3>${T("parts")}</h3>
           <button class="btn mini" id="copyPartsBtn" type="button">Tümünü kopyala</button></div>
         <table class="parts">${rows.map((r) => `<tr><th>${esc(r[0])}</th><td><code>${esc(r[1])}</code></td></tr>`).join("")}</table>
       </div>
@@ -514,7 +704,7 @@
       </div>` : ""}
 
       <div class="card">
-        <div class="panel-header"><h3>Kontrol listesi</h3></div>
+        <div class="panel-header"><h3>${T("checklist")}</h3></div>
         <ul class="tips">
           <li>Ödeme/giriş sayfasına gelmeden adres çubuğundaki <strong>alan adını</strong> oku, sadece logoya bakma.</li>
           <li>Kilit simgesi "site güvenli" demek değildir; sadece şifreli demektir. Dolandırıcılar da sertifika alır.</li>
@@ -536,37 +726,6 @@
     const ccb = $("copyCleanBtn");
     if (ccb) ccb.addEventListener("click", () => copy(res.clean, "Temiz bağlantı kopyalandı."));
 
-    const lb = $("liveBtn");
-    if (lb) lb.addEventListener("click", async () => {
-      const out = $("liveOut");
-      lb.disabled = true;
-      out.textContent = "Canlı doğrulanıyor: alan adı kaydı, sertifika, sunucu…";
-      out.className = "status-line";
-      const live = await liveCheck(res.info.registered, res.info.href);
-      res.live = live;
-      // puanı canlı sonuçlarla yeniden hesapla
-      let delta = 0;
-      if (live.ageYears !== undefined) {
-        if (live.ageYears < 0.5) delta -= 24;
-        else if (live.ageYears < 1) delta -= 12;
-        else delta += 3;
-      }
-      if (live.sslValid === false) delta -= 18;
-      if (live.reachable === false && !live.corsBlocked) delta -= 8;
-      res.score = Math.max(0, Math.min(100, res.score + delta));
-      if (res.score >= 85) { res.verdict = "%" + res.score + " güvenli görünüyor"; res.verdictClass = "good"; }
-      else if (res.score >= 65) { res.verdict = "%" + res.score + " güvenli — dikkatli ol"; res.verdictClass = "mid"; }
-      else if (res.score >= 40) { res.verdict = "%" + res.score + " güvenli — riskli"; res.verdictClass = "warn"; }
-      else { res.verdict = "%" + res.score + " güvenli — tehlikeli, açma"; res.verdictClass = "bad"; }
-      render(res);
-      const o2 = $("liveOut");
-      if (o2) {
-        o2.textContent = live.ageUnknown && live.reachable === false
-          ? "Kayıt servisi ve sunucu yanıt vermedi. İnternet bağlantını kontrol edip tekrar dene."
-          : "Canlı doğrulama tamamlandı; puan ve gerekçeler güncellendi.";
-        o2.className = "status-line ok";
-      }
-    });
 
     const rb = $("resolveBtn");
     if (rb) rb.addEventListener("click", async () => {
@@ -585,29 +744,160 @@
     });
   }
 
+
+  /* ---------- tema (karanlık / aydınlık) ---------- */
+  function initTheme() {
+    const root = document.documentElement;
+    const btn = $("themeBtn");
+    const icon = $("themeIcon");
+    const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>';
+    const MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+    const apply = () => {
+      const t = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+      if (icon) icon.innerHTML = t === "light" ? SUN : MOON;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", t === "light" ? "#fbf7f5" : "#120a0c");
+    };
+    try {
+      const saved = localStorage.getItem("ad_theme");
+      root.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+    } catch { root.setAttribute("data-theme", "dark"); }
+    apply();
+    if (btn) btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("ad_theme", next); } catch {}
+      apply();
+    });
+  }
+
+  /* ---------- dil (TR / EN) ---------- */
+  const LANG_KEY = "ad_lang";
+  const DICT = {
+    tr: {
+      brandTag: "Güvenlik puanı · Parçala · Temizle",
+      back: "← Adnan Devs",
+      install: "Uygulamayı İndir",
+      label: "Bağlantıyı yapıştır",
+      ph: "https://ornek.com/sayfa?utm_source=...",
+      check: "Güvenlik puanını ölç",
+      paste: "Panodan yapıştır",
+      clear: "Temizle",
+      privacy: "Hiçbir bağlantı sunucuya gönderilmez. Tüm kontroller cihazında yapılır.",
+      howTitle: "Nasıl puanlanıyor?",
+      howText: "100 puandan başlar; her risk bulgusu puan düşürür. HTTPS yokluğu, marka taklidi, @ hilesi, çalıştırılabilir dosya, kısa link ve riskli uzantı en ağır kesintilerdir. Puan bir tavsiyedir, garanti değil.",
+      invalidTitle: "Geçerli bir bağlantı değil",
+      liveOk: "Canlı doğrulama tamamlandı: DNS, alan adı kaydı ve sertifika sorgulandı.",
+      liveNoDns: "DNS: bu alan adı internette çözümlenmedi — site yok veya kapanmış.",
+      liveNotFound: "Alan adı kayıt servisi: böyle bir alan adı kayıtlı değil.",
+      liveWait: "Canlı doğrulanıyor: alan adı kaydı, DNS ve sertifika sorgulanıyor…",
+      reasons: "Puanı oluşturan 10 sebep",
+      findings: "Tüm bulgular",
+      parts: "Adres parçaları",
+      params: "Parametreler",
+      checklist: "Kontrol listesi",
+      copied: "Kopyalandı.",
+      clean: "Temiz bağlantı kopyalandı.",
+      noPaste: "Panoya erişilemedi; elle yapıştır."
+    },
+    en: {
+      brandTag: "Safety score · Parse · Clean",
+      back: "← Adnan Devs",
+      install: "Install app",
+      label: "Paste a link",
+      ph: "https://example.com/page?utm_source=...",
+      check: "Check safety score",
+      paste: "Paste from clipboard",
+      clear: "Clear",
+      privacy: "No link is sent to a server. Everything runs on your device.",
+      howTitle: "How is it scored?",
+      howText: "It starts at 100; every risk finding lowers it. Missing HTTPS, brand impersonation, the @ trick, executable files, short links and risky TLDs cost the most. The score is advice, not a guarantee.",
+      invalidTitle: "Not a valid link",
+      liveOk: "Live check complete: DNS, domain registration and certificate queried.",
+      liveNoDns: "DNS: this domain does not resolve — the site does not exist or is down.",
+      liveNotFound: "Domain registry: no such domain is registered.",
+      liveWait: "Checking live: registry, DNS and certificate…",
+      reasons: "The 10 reasons behind the score",
+      findings: "All findings",
+      parts: "URL parts",
+      params: "Parameters",
+      checklist: "Checklist",
+      copied: "Copied.",
+      clean: "Clean link copied.",
+      noPaste: "Clipboard access denied; paste manually."
+    }
+  };
+  let LANG = "tr";
+  function T(key) { return (DICT[LANG] && DICT[LANG][key]) || DICT.tr[key] || key; }
+  // verdict cümlesini de dile çevir
+  const VERDICT_EN = { good: "safe", mid: "safe — be careful", warn: "safe — risky", bad: "safe — dangerous" };
+
+  function initLang() {
+    try { LANG = localStorage.getItem(LANG_KEY) === "en" ? "en" : "tr"; } catch { LANG = "tr"; }
+    const btn = $("langBtn");
+    const lab = $("langLabel");
+    const apply = () => {
+      document.documentElement.lang = LANG;
+      if (lab) lab.textContent = LANG === "tr" ? "EN" : "TR";
+    };
+    apply();
+    if (btn) btn.addEventListener("click", () => {
+      const prev = ($("url") && $("url").value) || "";
+      LANG = LANG === "tr" ? "en" : "tr";
+      try { localStorage.setItem(LANG_KEY, LANG); } catch {}
+      apply();
+      init();
+      const v0 = $("url");
+      if (v0) v0.value = prev;
+      const v = $("url");
+      if (v && v.value.trim()) run();
+    });
+  }
+
   /* ---------- çalıştır ---------- */
-  function run() {
+  let runToken = 0;
+  async function run() {
     const val = $("url").value;
-    render(analyze(val));
+    const res = analyze(val);
+    render(res);
+    if (!res || res.invalid) return;
+    const my = ++runToken;
+    const out = $("liveOut");
+    if (out) out.textContent = "Canlı doğrulanıyor: alan adı kaydı, DNS ve sertifika sorgulanıyor…";
+    const live = await liveCheck(res);
+    if (my !== runToken) return;
+    applyLive(res, live);
+    render(res);
+    const o = $("liveOut");
+    if (o) {
+      o.textContent = live.noDns
+        ? "DNS: bu alan adı internette çözümlenmedi — site yok veya kapanmış."
+        : live.notFound
+          ? "Alan adı kayıt servisi: böyle bir alan adı kayıtlı değil."
+          : "Canlı doğrulama tamamlandı: DNS, alan adı kaydı ve sertifika sorgulandı.";
+      o.className = "status-line " + (live.noDns || live.notFound ? "bad" : "ok");
+    }
   }
 
   function init() {
+    initTheme();
+    initLang();
     $("app").innerHTML = `
       <section class="card">
         <label class="field">
-          <span>Bağlantıyı yapıştır</span>
-          <textarea id="url" rows="3" placeholder="https://ornek.com/sayfa?utm_source=..." spellcheck="false"></textarea>
+          <span>${T("label")}</span>
+          <textarea id="url" rows="3" placeholder="${T("ph")}" spellcheck="false"></textarea>
         </label>
         <div class="action-row">
-          <button class="btn btn-primary" id="checkBtn" type="button">Güvenlik puanını ölç</button>
-          <button class="btn btn-secondary" id="pasteBtn" type="button">Panodan yapıştır</button>
-          <button class="btn btn-ghost" id="clearBtn" type="button">Temizle</button>
+          <button class="btn btn-primary" id="checkBtn" type="button">${T("check")}</button>
+          <button class="btn btn-secondary" id="pasteBtn" type="button">${T("paste")}</button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">${T("clear")}</button>
         </div>
-        <p class="tiny muted" style="margin-top:10px">Hiçbir bağlantı sunucuya gönderilmez. Tüm kontroller cihazında yapılır.</p>
+        <p class="tiny muted" style="margin-top:10px">${T("privacy")}</p>
       </section>
       <div id="result"></div>
       <section class="card">
-        <div class="panel-header"><h3>Nasıl puanlanıyor?</h3></div>
+        <div class="panel-header"><h3>${T("howTitle")}</h3></div>
         <p class="tiny muted">100 puandan başlar; her risk bulgusu puan düşürür. HTTPS yokluğu, marka taklidi, @ hilesi,
         şifrelenmemiş form, çalıştırılabilir dosya, kısa link ve riskli uzantı en ağır kesintilerdir.
         Puan bir tavsiyedir, garanti değil: son kararı sen ver.</p>
