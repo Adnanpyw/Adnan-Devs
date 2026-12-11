@@ -565,3 +565,20 @@ a {
     width: 100%;
   }
 }
+
+/* ----------------------------- reklam yuvaları ----------------------------- */
+/* AdSense kodu eklenene kadar yuva görünmez; böylece sayfa boş kutu göstermez. */
+.ad-slot {
+  margin: 22px 0;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.ad-slot:empty { display: none; }
+.ad-slot ins.adsbygoogle { width: 100%; }
+.ad-slot[data-filled="1"] {
+  min-height: 100px;
+  border-radius: 12px;
+  background: rgba(12, 18, 36, 0.55);
+}

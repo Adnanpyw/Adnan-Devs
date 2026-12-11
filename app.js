@@ -42,6 +42,90 @@
       webUrl: './apps/birim/index.html',
       playUrl: '',
       apkUrl: ''
+    },
+    {
+      id: 'qr-kod',
+      name: 'QR Kod Stüdyosu',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'QR',
+      icon: './apps/qr/icon.svg',
+      description:
+        'Link, metin, Wi-Fi, e-posta ve telefon için QR kod üret; PNG indir veya yazdır. Kod cihazında oluşur, hiçbir sunucuya gitmez.',
+      tags: ['Wi-Fi QR', 'PNG İndir', 'Çevrimdışı'],
+      webUrl: './apps/qr/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'parola-uretici',
+      name: 'Güçlü Parola Üretici',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'PÜ',
+      icon: './apps/parola/icon.svg',
+      description:
+        'Kriptografik rastgelelikle güçlü parola ve hatırlanabilir cümle-parola üret. Entropi ölçümü, pano temizleme ve tek tıkla kopyalama.',
+      tags: ['Rastgele', 'Cümle-parola', 'Entropi'],
+      webUrl: './apps/parola/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'gorsel-sikistirici',
+      name: 'Görsel Sıkıştırıcı',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'GS',
+      icon: './apps/gorsel/icon.svg',
+      description:
+        'Fotoğrafları yeniden boyutlandır, kalitesini ayarla ve WebP/JPEG’e çevir. Toplu ZIP indirme; dosya cihazından çıkmaz.',
+      tags: ['WebP', 'Toplu ZIP', 'Boyutlandır'],
+      webUrl: './apps/gorsel/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'metin-araclari',
+      name: 'Metin Araçları',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'MA',
+      icon: './apps/metin/icon.svg',
+      description:
+        'Büyük/küçük harf, Türkçe karakter sadeleştirme, URL slug, JSON biçimlendirme, Base64 ve kelime sayacı tek ekranda.',
+      tags: ['Slug', 'JSON', 'Base64'],
+      webUrl: './apps/metin/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'renk-kontrast',
+      name: 'Renk & Kontrast Aracı',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'RK',
+      icon: './apps/renk/icon.svg',
+      description:
+        'Renk seç, HEX/RGB/HSL kodlarını kopyala, uyumlu palet üret ve WCAG kontrast oranını ölç. Tasarımcılar için hızlı denetim.',
+      tags: ['Palet', 'WCAG', 'HEX/RGB/HSL'],
+      webUrl: './apps/renk/index.html',
+      playUrl: '',
+      apkUrl: ''
+    },
+    {
+      id: 'zaman-hesaplayici',
+      name: 'Gün & Zaman Hesaplayıcı',
+      status: 'live',
+      statusLabel: 'Yayında',
+      shortLabel: 'ZH',
+      icon: './apps/zaman/icon.svg',
+      description:
+        'İki tarih arası gün farkı, yaş hesabı, resmî tatiller hariç iş günü sayısı ve canlı geri sayım. Türkiye tatilleri dahil.',
+      tags: ['Gün Farkı', 'İş Günü', 'Geri Sayım'],
+      webUrl: './apps/zaman/index.html',
+      playUrl: '',
+      apkUrl: ''
     }
   ];
 

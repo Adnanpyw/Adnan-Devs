@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Güçlü parola ve hatırlanabilir cümle-parola üret. Kriptografik rastgelelik, tamamen cihazında." />
+  <title>Güçlü Parola Üretici | Adnan Devs</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="../qr/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="Parola Üretici simgesi" class="brand-icon" />
+        <div>
+          <span class="brand-name">Güçlü Parola Üretici</span>
+          <span class="brand-tag">Rastgele · Cümle-parola · Kopyala</span>
+        </div>
+      </div>
+      <div class="topbar-actions"><a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a></div>
+    </header>
+
+    <section class="card">
+      <div class="panel-header">
+        <h3>Üretilen Parola</h3>
+        <span id="entropyBadge" class="muted tiny">—</span>
+      </div>
+      <div id="output" class="pw-output" aria-live="polite">—</div>
+      <div class="action-row">
+        <button id="copyBtn" class="btn btn-primary" type="button">Kopyala</button>
+        <button id="regenBtn" class="btn btn-secondary" type="button">↻ Yenile</button>
+      </div>
+      <div id="strengthBar" class="strength"><span id="strengthFill"></span></div>
+      <div id="strengthText" class="status-line"></div>
+    </section>
+
+    <section class="card">
+      <div class="panel-header"><h3>Ayarlar</h3></div>
+      <label class="field">
+        <span>Uzunluk: <strong id="lenLabel">20</strong></span>
+        <input id="length" type="range" min="8" max="64" step="1" value="20" />
+      </label>
+      <div class="opt-grid">
+        <label class="check"><input id="useUpper" type="checkbox" checked /> Büyük harf (A-Z)</label>
+        <label class="check"><input id="useLower" type="checkbox" checked /> Küçük harf (a-z)</label>
+        <label class="check"><input id="useDigit" type="checkbox" checked /> Rakam (0-9)</label>
+        <label class="check"><input id="useSymbol" type="checkbox" checked /> Sembol (!@#$…)</label>
+        <label class="check"><input id="noAmbiguous" type="checkbox" /> Karışanları çıkar (l, I, O, 0)</label>
+        <label class="check"><input id="requireEach" type="checkbox" checked /> Her gruptan en az bir karakter</label>
+      </div>
+      <div class="action-row">
+        <button id="phraseBtn" class="btn btn-secondary" type="button">Cümle-parola üret</button>
+      </div>
+      <div id="phraseNote" class="status-line"></div>
+    </section>
+
+    <section class="card">
+      <div class="panel-header"><h3>Güvenlik ipuçları</h3></div>
+      <ul class="tips">
+        <li>Her hesap için ayrı parola kullan; aynı parolayı iki yerde kullanmak en büyük risk.</li>
+        <li>Parolayı kimseye gönderme; tarayıcı yerine Sağlam Kasa ile sakla.</li>
+        <li>60 bit ve üzeri entropi güçlü sayılır; 20 karakterlik rastgele parola bunu rahatça geçer.</li>
+      </ul>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#090d1a" />
   <title>Adnan Devs — Uygulama Merkezi</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <div class="page-wrap">
@@ -28,25 +28,24 @@
     </header>
 
     <section class="hero">
-      <div class="hero-badge">Android • Web • Masaüstü • Reklamla desteklenir</div>
-      <h1>Günlük işlerini kolaylaştıran hızlı ve güvenli araçlar tek merkezde.</h1>
+      <div class="hero-badge">Android • Web • Masaüstü • Tamamen cihazında çalışır</div>
+      <h1>Dokuz günlük araç, tek merkezde. Hepsi cihazında çalışır.</h1>
       <p>
-        PDF birleştir, şifrelerini şifreli kasada sakla, birim ve kur çevir — hepsi tarayıcında
-        açılır, Android ve masaüstüne uygulama olarak kurulabilir. Dosyaların ve şifrelerin
-        cihazından çıkmaz.
+        PDF birleştir, şifrelerini kasada sakla, kur çevir, QR üret, görsel sıkıştır, renk
+        paleti kur — dokuz uygulama tarayıcında açılır, Android ve masaüstüne kurulabilir.
+        Dosyaların ve şifrelerin cihazından çıkmaz, hesap açman gerekmez.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="./apps/kasa/index.html">Sağlam Kasa'yı Aç</a>
+        <a class="btn btn-secondary" href="#uygulamalar">9 uygulamayı gör</a>
         <a class="btn btn-secondary" href="./apps/pdf/index.html">PDF Aracını Aç</a>
-        <a class="btn btn-secondary" href="./apps/birim/index.html">Dönüştürücüyü Aç</a>
       </div>
       <div class="hero-stats" id="heroStats"></div>
     </section>
 
-    <!-- Üst Reklam Alanı (Google AdSense) -->
-    <aside class="ad-banner" aria-label="Üst Reklam Alanı">
-      <span class="ad-tag">REKLAM ALANI</span>
-      <span>Google AdSense Üst Banner Yerleşimi (728×90 / Duyarlı)</span>
+    <!-- Üst reklam yuvası: AdSense kodu eklenince otomatik dolar -->
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="ust">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </aside>
 
     <section id="uygulamalar" class="section">
@@ -68,10 +67,9 @@
       <div id="appsGrid" class="apps-grid"></div>
     </section>
 
-    <!-- Orta Reklam Alanı (Google AdSense) -->
-    <aside class="ad-banner" aria-label="Orta Reklam Alanı">
-      <span class="ad-tag">REKLAM ALANI</span>
-      <span>Google AdSense İçerik Arası Reklam Yerleşimi</span>
+    <!-- Orta reklam yuvası -->
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="orta">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </aside>
 
     <section id="sss" class="section">
@@ -100,6 +98,11 @@
         </details>
       </div>
     </section>
+
+    <!-- Alt reklam yuvası -->
+    <aside class="ad-slot" aria-label="Reklam" data-ad-slot="alt">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </aside>
 
     <section id="nasil-kurulur" class="section info-grid">
       <article class="info-card">
@@ -137,7 +140,26 @@
     </footer>
   </div>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
+  <script>
+    // Google AdSense: ca-pub-XXXXXXXXXXXXXXXX yerine kendi yayıncı kimliğini yazınca
+    // reklamlar otomatik yüklenir. Kimlik girilmeden hiçbir istek atılmaz.
+    (function () {
+      var slots = Array.prototype.slice.call(document.querySelectorAll('.ad-slot ins.adsbygoogle'));
+      var ready = slots.filter(function (el) { return el.dataset.adClient && el.dataset.adClient.indexOf('XXXX') === -1; });
+      if (!ready.length) {
+        // Kimlik yok: yuvaları gizle
+        document.querySelectorAll('.ad-slot').forEach(function (b) { b.style.display = 'none'; });
+        return;
+      }
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ready[0].dataset.adClient;
+      s.crossOrigin = 'anonymous';
+      document.head.appendChild(s);
+      ready.forEach(function (el) { (window.adsbygoogle = window.adsbygoogle || []).push({}); });
+    })();
+  </script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

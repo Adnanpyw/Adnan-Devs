@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <meta name="description" content="Fotoğrafları cihazında küçült, yeniden boyutlandır ve WebP/JPEG'e çevir. Yükleme yok, tamamen yerel." />
+  <title>Görsel Sıkıştırıcı | Adnan Devs</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="../qr/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="Görsel Sıkıştırıcı simgesi" class="brand-icon" />
+        <div>
+          <span class="brand-name">Görsel Sıkıştırıcı</span>
+          <span class="brand-tag">Küçült · Boyutlandır · WebP'e çevir</span>
+        </div>
+      </div>
+      <div class="topbar-actions"><a class="btn btn-ghost" href="../../index.html">← Adnan Devs</a></div>
+    </header>
+
+    <section class="card">
+      <div id="dropZone" class="drop-zone">
+        <strong>Görselleri buraya bırak</strong>
+        <span class="muted tiny">veya tıklayıp seç · PNG, JPG, WebP · birden fazla dosya</span>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+      </div>
+      <div class="entry-grid">
+        <label class="field">
+          <span>En uzun kenar (px)</span>
+          <select id="maxSide">
+            <option value="0">Orijinal boyut</option>
+            <option value="1920">1920</option>
+            <option value="1280" selected>1280</option>
+            <option value="800">800</option>
+            <option value="400">400</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Kalite: <strong id="qualityLabel">80</strong></span>
+          <input id="quality" type="range" min="40" max="95" step="5" value="80" />
+        </label>
+        <label class="field">
+          <span>Biçim</span>
+          <select id="format">
+            <option value="image/webp" selected>WebP (en küçük)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG (kayıpsız)</option>
+          </select>
+        </label>
+      </div>
+      <div class="action-row">
+        <button id="processBtn" class="btn btn-primary" type="button">Sıkıştır</button>
+        <button id="downloadAllBtn" class="btn btn-secondary" type="button" disabled>Hepsini İndir (ZIP)</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button">Temizle</button>
+      </div>
+      <div id="status" class="status-line"></div>
+    </section>
+
+    <section id="listCard" class="card hidden">
+      <div class="panel-header"><h3>Sonuçlar</h3><span id="totalSaved" class="muted tiny"></span></div>
+      <div id="results" class="result-list"></div>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="jszip.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
