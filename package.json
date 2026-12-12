@@ -1,0 +1,12 @@
+{
+  "name": "adnan-devs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Adnan Devs — tarayıcıda çalışan ücretsiz günlük araçlar",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

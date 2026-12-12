@@ -1,14 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://adnanpyw.github.io/Adnan-Devs/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/privacy.html</loc><changefreq>weekly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/link/index.html</loc><priority>1.0</priority></url>
   <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/kasa/index.html</loc><priority>0.9</priority></url>
   <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/pdf/index.html</loc><priority>0.9</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/gorsel/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/parola/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/qr/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/renk/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/metin/index.html</loc><priority>0.7</priority></url>
   <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/birim/index.html</loc><priority>0.9</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/qr/index.html</loc><priority>0.8</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/parola/index.html</loc><priority>0.8</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/gorsel/index.html</loc><priority>0.8</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/metin/index.html</loc><priority>0.8</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/renk/index.html</loc><priority>0.8</priority></url>
-  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/zaman/index.html</loc><priority>0.8</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/zaman/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/imza/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/ocr/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/zip/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/sozlesme/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/2fa/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/guvenlik/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/hash/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/jwt/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/regex/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/json/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/base64/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/favicon/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/ekran/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/arkaplan/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/kucult/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/kredi/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/yuzde/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/bmi/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/vade/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/karakter/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/lorem/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/ceviri/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/sifrele/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/csvjson/index.html</loc><priority>0.7</priority></url>
+  <url><loc>https://adnanpyw.github.io/Adnan-Devs/apps/gokkusagi/index.html</loc><priority>0.7</priority></url>
 </urlset>
