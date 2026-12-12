@@ -4,7 +4,7 @@
   "private": true,
   "description": "Adnan Devs — tarayıcıda çalışan ücretsiz günlük araçlar",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test \"tests/**/*.test.cjs\""
   },
   "engines": {
     "node": ">=20"
